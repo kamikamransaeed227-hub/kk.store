@@ -1,6 +1,0 @@
-[
-  {"id":"p1","name":"Aurora Chrono Watch","price":2999,"oldPrice":3999,"category":"watches","desc":"Premium chronograph, green dial, leather strap","image":"","emoji":"⌚","rating":5,"badge":"Best Seller"},
-  {"id":"p2","name":"Velocity ANC Headphones","price":6499,"oldPrice":7999,"category":"electronics","desc":"Active noise cancelling, 40 hour battery","image":"","emoji":"🎧","rating":5,"badge":"New"},
-  {"id":"p3","name":"Nova 15 Laptop Stand","price":2499,"oldPrice":0,"category":"electronics","desc":"Sleek aluminium stand for 15 inch laptops","image":"","emoji":"💻","rating":4,"badge":""},
-  {"id":"p4","name":"Elite Travel Bag","price":8999,"oldPrice":10999,"category":"fashion","desc":"Genuine-look leather duffel with glowing edge trim","image":"","emoji":"👜","rating":4,"badge":"Sale"}
-]
