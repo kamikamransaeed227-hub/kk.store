@@ -110,7 +110,6 @@ const DEFAULT_REVIEWS = [
   { name: "Ayesha Tariq", stars: 5, text: "Bilkul waisa hi mila jaisa video aur photos mein tha. Zabardast!", date: "5 days ago" }
 ];
 
-// Large Storage Helper (IndexedDB for 150MB+ Videos & Instant Load)
 const IDB_NAME = "kk_store_db";
 const IDB_STORE = "kv";
 const blobUrlCache = {};
@@ -236,14 +235,17 @@ window.kkApp = {
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
+  // 0-Second Instant Render
   renderAll();
   registerPWA();
   setupEventListeners();
   setupSecret10TapAdmin();
 
+  const prevCount = state.products.length;
   await Promise.all([loadSettings(), loadOrders(), loadLocalProductsFast()]);
-  renderAll();
+  if (state.products.length !== prevCount) renderAll();
 
+  // Silent ETag background check (0 KB if unchanged)
   syncFromServerJson();
 });
 
@@ -272,20 +274,9 @@ async function loadProducts() {
 }
 
 async function syncFromServerJson() {
-  const countEl = document.getElementById("productCountText");
-  if (countEl) countEl.textContent = `${state.products.length} items • Updating...`;
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 90000);
-    const res = await fetch(`./products.json?t=${Date.now()}`, {
-      cache: "no-store",
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-    if (!res.ok) {
-      if (countEl) countEl.textContent = `${state.products.length} items available`;
-      return;
-    }
+    const res = await fetch("./products.json", { cache: "no-cache" });
+    if (!res.ok) return;
 
     const text = await res.text();
     const serverProds = JSON.parse(text);
@@ -295,7 +286,7 @@ async function syncFromServerJson() {
     const lastSig = localStorage.getItem(STORAGE_KEYS.SERVER_SIG);
     const isDirty = localStorage.getItem(STORAGE_KEYS.LOCAL_DIRTY) === "1";
 
-    if (serverSig !== lastSig || !isDirty || state.products.length < serverProds.length) {
+    if (serverSig !== lastSig || !isDirty || state.products.length !== serverProds.length) {
       if (isDirty) {
         const serverIds = new Set(serverProds.map(p => p.id));
         const localExtras = state.products.filter(p => !serverIds.has(p.id) && !p.id.startsWith("kk-10"));
@@ -307,13 +298,8 @@ async function syncFromServerJson() {
       await idbSet(STORAGE_KEYS.PRODUCTS, state.products);
       try { localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); } catch {}
       renderAll();
-      showToast(`✓ ${state.products.length} Products Loaded!`);
-    } else if (countEl) {
-      countEl.textContent = `${state.products.length} items available`;
     }
-  } catch {
-    if (countEl) countEl.textContent = `${state.products.length} items available`;
-  }
+  } catch {}
 }
 
 function renderAll() {
@@ -439,7 +425,7 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = list.map((p, idx) => {
+  grid.innerHTML = list.map(p => {
     const isWish = state.wishlist.includes(p.id);
     const thumb = p.image || (p.images && p.images[0]) || DEFAULT_PRODUCTS[0].image;
     const discount = p.oldPrice && p.oldPrice > p.price
@@ -454,7 +440,7 @@ function renderProducts() {
           <button class="card-wish-btn" type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}')">
             ${isWish ? "❤️" : "♡"}
           </button>
-          <img src="${thumb}" alt="${p.title}" ${idx > 3 ? 'loading="lazy"' : ''} />
+          <img src="${thumb}" alt="${p.title}" />
         </div>
         <div class="card-body">
           <div class="card-title-row">
@@ -946,10 +932,16 @@ async function triggerAppInstall() {
     if (outcome === "accepted") { hideInstallButtons(); showToast("Installing kk.store App..."); }
     return;
   }
-  if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-    openInfoModal("kk.store App", `<div style="text-align:center;padding:8px;"><img src="icon.svg" style="width:68px;height:68px;border-radius:16px;margin-bottom:10px;" /><h4>kk.store Official App</h4><p style="font-size:0.88rem;color:#98bdb0;margin:8px 0 12px;">Neeche <b>Share ⎋</b> button dabayein aur <b>"Add to Home Screen"</b> par tap karein.</p></div>`);
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    openInfoModal("Install kk.store App", `<div style="text-align:center;padding:8px;"><img src="icon.svg" style="width:68px;height:68px;border-radius:16px;margin-bottom:10px;" /><h4>kk.store Official App</h4><p style="font-size:0.88rem;color:#98bdb0;margin:8px 0 12px;">Neeche <b>Share ⎋</b> button dabayein aur <b>"Add to Home Screen"</b> par tap karein.</p></div>`);
+  } else if (isMobile) {
+    openInfoModal("Install kk.store App", `<div style="text-align:center;padding:8px;line-height:1.5;"><img src="icon.svg" style="width:64px;height:64px;border-radius:16px;margin-bottom:10px;" /><h4>kk.store App Install Karein</h4><p style="font-size:0.86rem;color:#98bdb0;margin:8px 0;">1. Normal Chrome tab kholein (Incognito mein nahi).<br/>2. Upar right side <b>⋮ (3 dots)</b> dabayein aur <b>"Install app"</b> ya <b>"Add to Home screen"</b> select karein.</p></div>`);
   } else {
-    showToast("Address bar ke Install icon par click karein!");
+    showToast("PC Address bar ke right side Install icon par click karein!");
   }
 }
 
