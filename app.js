@@ -235,7 +235,6 @@ window.kkApp = {
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
-  // 0-Second Instant Render
   renderAll();
   registerPWA();
   setupEventListeners();
@@ -245,8 +244,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await Promise.all([loadSettings(), loadOrders(), loadLocalProductsFast()]);
   if (state.products.length !== prevCount) renderAll();
 
-  // Silent ETag background check (0 KB if unchanged)
-  syncFromServerJson();
+  syncFromServerJson(false);
 });
 
 async function loadSettings() {
@@ -270,24 +268,43 @@ async function loadLocalProductsFast() {
 
 async function loadProducts() {
   await loadLocalProductsFast();
-  await syncFromServerJson();
+  await syncFromServerJson(false);
 }
 
-async function syncFromServerJson() {
-  try {
-    const res = await fetch("./products.json", { cache: "no-cache" });
-    if (!res.ok) return;
+window.forceSyncNow = function () {
+  localStorage.removeItem(STORAGE_KEYS.SERVER_SIG);
+  localStorage.removeItem(STORAGE_KEYS.LOCAL_DIRTY);
+  showToast("Syncing products...");
+  syncFromServerJson(true);
+};
 
-    const text = await res.text();
+async function fetchJsonText(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return await res.text();
+}
+
+async function syncFromServerJson(showResult = false) {
+  try {
+    let text = "";
+    try {
+      text = await fetchJsonText(`./products.json?t=${Date.now()}`);
+    } catch {
+      text = await fetchJsonText(`https://raw.githubusercontent.com/kamikamransaeed227-hub/kk.store/main/products.json?t=${Date.now()}`);
+    }
+
     const serverProds = JSON.parse(text);
-    if (!Array.isArray(serverProds) || serverProds.length === 0) return;
+    if (!Array.isArray(serverProds) || serverProds.length === 0) {
+      if (showResult) showToast("Server products.json empty hai!");
+      return;
+    }
 
     const serverSig = `${text.length}:${text.slice(0, 80)}:${text.slice(-80)}`;
     const lastSig = localStorage.getItem(STORAGE_KEYS.SERVER_SIG);
     const isDirty = localStorage.getItem(STORAGE_KEYS.LOCAL_DIRTY) === "1";
 
-    if (serverSig !== lastSig || !isDirty || state.products.length !== serverProds.length) {
-      if (isDirty) {
+    if (showResult || serverSig !== lastSig || !isDirty || state.products.length !== serverProds.length) {
+      if (isDirty && !showResult) {
         const serverIds = new Set(serverProds.map(p => p.id));
         const localExtras = state.products.filter(p => !serverIds.has(p.id) && !p.id.startsWith("kk-10"));
         state.products = [...localExtras, ...serverProds];
@@ -298,8 +315,13 @@ async function syncFromServerJson() {
       await idbSet(STORAGE_KEYS.PRODUCTS, state.products);
       try { localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); } catch {}
       renderAll();
+      if (showResult || state.products.length > 5) {
+        showToast(`✓ ${state.products.length} Products Loaded!`);
+      }
     }
-  } catch {}
+  } catch (err) {
+    if (showResult) showToast("Sync Error: " + (err.message || "Check Internet"));
+  }
 }
 
 function renderAll() {
@@ -418,7 +440,9 @@ function renderProducts() {
   if (!grid) return;
 
   const list = getFilteredProducts();
-  if (countEl) countEl.textContent = `${list.length} items available`;
+  if (countEl) {
+    countEl.innerHTML = `${list.length} items available <button type="button" onclick="forceSyncNow()" style="margin-left:8px;background:rgba(30,242,149,0.16);color:#1ef295;border:1px solid rgba(30,242,149,0.4);padding:2px 9px;border-radius:999px;font-size:0.72rem;font-weight:800;cursor:pointer;">↻ Sync</button>`;
+  }
 
   if (!list.length) {
     grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:30px;color:#98bdb0;">No products found.</p>`;
