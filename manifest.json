@@ -1,0 +1,27 @@
+{
+  "id": "/kk.store/",
+  "name": "kk.store — Online Shopping",
+  "short_name": "kk.store",
+  "description": "Shop Shoes, Electronics, Fashion, Watches & Daily Deals on kk.store",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f8f6",
+  "theme_color": "#0d3b2e",
+  "categories": ["shopping"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
