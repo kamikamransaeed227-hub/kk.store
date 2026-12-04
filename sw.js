@@ -1,11 +1,10 @@
-const CACHE_NAME = "kk-store-v9";
+const CACHE_NAME = "kk-store-v11";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=9",
-  "./app.js?v=9",
-  "./admin.js?v=9",
-  "./products.json",
+  "./style.css?v=11",
+  "./app.js?v=11",
+  "./admin.js?v=11",
   "./manifest.json",
   "./icon.svg"
 ];
@@ -35,19 +34,13 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  if (event.request.url.includes("products.json") || event.request.url.includes("raw.githubusercontent.com")) return;
+
   event.respondWith(
     (async () => {
       try {
-        if (event.request.url.includes("products.json")) {
-          const netRes = await fetch(event.request, { cache: "no-store" });
-          if (netRes && netRes.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            cache.put("./products.json", netRes.clone()).catch(() => {});
-          }
-          return netRes;
-        }
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 6000);
+        const timer = setTimeout(() => controller.abort(), 8000);
         const networkRes = await fetch(event.request, { signal: controller.signal });
         clearTimeout(timer);
         if (networkRes && networkRes.ok) {
