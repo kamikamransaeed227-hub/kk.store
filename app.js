@@ -272,12 +272,20 @@ async function loadProducts() {
 }
 
 async function syncFromServerJson() {
+  const countEl = document.getElementById("productCountText");
+  if (countEl) countEl.textContent = `${state.products.length} items • Updating...`;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
-    const res = await fetch(`./products.json?t=${Date.now()}`, { signal: controller.signal });
+    const timer = setTimeout(() => controller.abort(), 90000);
+    const res = await fetch(`./products.json?t=${Date.now()}`, {
+      cache: "no-store",
+      signal: controller.signal
+    });
     clearTimeout(timer);
-    if (!res.ok) return;
+    if (!res.ok) {
+      if (countEl) countEl.textContent = `${state.products.length} items available`;
+      return;
+    }
 
     const text = await res.text();
     const serverProds = JSON.parse(text);
@@ -287,7 +295,7 @@ async function syncFromServerJson() {
     const lastSig = localStorage.getItem(STORAGE_KEYS.SERVER_SIG);
     const isDirty = localStorage.getItem(STORAGE_KEYS.LOCAL_DIRTY) === "1";
 
-    if (serverSig !== lastSig || !isDirty) {
+    if (serverSig !== lastSig || !isDirty || state.products.length < serverProds.length) {
       if (isDirty) {
         const serverIds = new Set(serverProds.map(p => p.id));
         const localExtras = state.products.filter(p => !serverIds.has(p.id) && !p.id.startsWith("kk-10"));
@@ -299,8 +307,13 @@ async function syncFromServerJson() {
       await idbSet(STORAGE_KEYS.PRODUCTS, state.products);
       try { localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); } catch {}
       renderAll();
+      showToast(`✓ ${state.products.length} Products Loaded!`);
+    } else if (countEl) {
+      countEl.textContent = `${state.products.length} items available`;
     }
-  } catch {}
+  } catch {
+    if (countEl) countEl.textContent = `${state.products.length} items available`;
+  }
 }
 
 function renderAll() {
@@ -910,7 +923,9 @@ function registerPWA() {
     ctx.fillStyle = "#1ef295"; ctx.font = "bold 76px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("kk", 90, 92);
     const link = document.createElement("link"); link.rel = "apple-touch-icon"; link.href = c.toDataURL("image/png"); document.head.appendChild(link);
   } catch {}
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").then(reg => reg.update().catch(() => {})).catch(() => {});
+  }
   if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) hideInstallButtons();
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); state.deferredPrompt = e; });
   window.addEventListener("appinstalled", () => { state.deferredPrompt = null; hideInstallButtons(); showToast("✓ kk.store App Installed!"); });
