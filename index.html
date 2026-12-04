@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0D3B2E" />
+  <title>kk.store — Online Shopping App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top App Header (PC & Mobile Responsive) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-only" id="menuToggleBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <!-- 10-Tap Secret Admin Trigger on kk.store -->
+        <div id="brandLogo" class="brand-text" title="kk.store">kk.store</div>
+      </div>
+
+      <!-- Desktop Search -->
+      <div class="desktop-search">
+        <input type="text" id="desktopSearchInput" placeholder="Search shoes, electronics, fashion, watches..." />
+        <button id="desktopSearchBtn">Search</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="downloadAppBtn" class="download-app-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>kk.store App</span>
+        </button>
+
+        <button class="icon-btn desktop-only" id="desktopWishlistBtn" title="Wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="badge-dot" id="desktopWishCount">0</span>
+        </button>
+
+        <button class="cart-pill-btn desktop-only" id="desktopCartBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>Cart (<span id="desktopCartCount">0</span>)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="mobile-search-wrap" id="mobileSearchWrap">
+      <input type="text" id="mobileSearchInput" placeholder="Search in kk.store (Daraz & Amazon style)..." />
+    </div>
+  </header>
+
+  <!-- Mobile App Download Banner -->
+  <div class="app-install-strip mobile-only" id="mobileAppStrip">
+    <div>
+      <strong>kk.store Official App</strong>
+      <small>Fast shopping & instant WhatsApp orders</small>
+    </div>
+    <button id="mobileStripInstallBtn" class="strip-btn">Download App</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Hero Banner (Matches Screenshot Theme) -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-tag">MEGA DEALS • KK.STORE</span>
+          <h1>Shop Better.<br>Live Smarter.</h1>
+          <p>Shoes, Electronics, Fashion, Watches &amp; Daily Deals across Pakistan.</p>
+          <div class="hero-btns">
+            <a href="#productsSection" class="hero-shop-btn">Shop Now</a>
+            <button id="heroAppBtn" class="hero-secondary-btn mobile-only">Get the App</button>
+          </div>
+          <div class="hero-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img id="heroShowcaseImg" src="" alt="Featured Product" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Bar (Daraz + Amazon + Screenshot Pills) -->
+    <section class="categories-section">
+      <div class="categories-scroll" id="categoryBar">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="section-header" id="productsSection">
+      <div>
+        <h2 id="currentCategoryTitle">Top Picks</h2>
+        <span class="sub-count" id="productCountText">Loading products...</span>
+      </div>
+      <div class="filter-controls">
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="products-grid" id="productsGrid">
+      <!-- Product Cards Rendered Here -->
+    </section>
+
+    <!-- Payment Info Footer -->
+    <footer class="store-footer">
+      <div class="footer-grid">
+        <div>
+          <h3>kk.store</h3>
+          <p>Pakistan's modern multi-category store. Fast delivery, easy WhatsApp ordering &amp; secure payments.</p>
+        </div>
+        <div>
+          <h4>Accepted Payments</h4>
+          <p><strong>Easypaisa:</strong> 03297104332</p>
+          <p><strong>JazzCash:</strong> 03034340995</p>
+          <p><strong>Cash on Delivery (COD)</strong> Available</p>
+        </div>
+      </div>
+      <p class="copyright">© 2026 kk.store — All Rights Reserved</p>
+    </footer>
+  </main>
+
+  <!-- Mobile Curved Bottom Navigation (Matches Screenshot) -->
+  <nav class="mobile-bottom-nav">
+    <button class="nav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </button>
+    <button class="nav-item" data-nav="search">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <button class="nav-center-btn" id="mobileCartBtn" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="mobile-cart-badge" id="mobileCartCount">0</span>
+    </button>
+    <button class="nav-item" data-nav="wishlist">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </button>
+    <button class="nav-item" data-nav="orders">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- PRODUCT DETAIL MODAL (Matches Right Phone Screen in Image) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="product-detail-sheet">
+      <div class="detail-top-bar">
+        <button class="circle-icon-btn" id="closeProductModal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="circle-icon-btn" id="shareProductBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-stage">
+          <div class="detail-header-text">
+            <h2 id="detailTitle">Product Name</h2>
+            <p id="detailCategory">Category</p>
+          </div>
+          <img id="detailImage" src="" alt="Product" />
+        </div>
+
+        <div class="detail-info-card">
+          <div class="price-rating-row">
+            <div>
+              <span class="price-label">Price</span>
+              <div class="price-val-wrap">
+                <span class="detail-price" id="detailPrice">Rs. 0</span>
+                <span class="detail-old-price" id="detailOldPrice"></span>
+              </div>
+            </div>
+            <div class="rating-pill" id="detailRating">★ 4.8 (128)</div>
+          </div>
+
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p id="detailDesc"></p>
+          </div>
+
+          <div class="detail-block" id="colorBlock">
+            <h4>Select Color</h4>
+            <div class="swatch-list" id="detailColors"></div>
+          </div>
+
+          <div class="detail-block" id="sizeBlock">
+            <h4>Select Size / Variant</h4>
+            <div class="size-list" id="detailSizes"></div>
+          </div>
+
+          <div class="detail-bottom-actions">
+            <button class="wish-square-btn" id="detailWishBtn">♡</button>
+            <button class="add-cart-pill" id="detailAddToCartBtn">Add to Cart</button>
+            <button class="wa-quick-btn" id="detailQuickWaBtn">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>Your Cart &amp; Checkout</h3>
+        <button class="circle-icon-btn" id="closeCartModal">✕</button>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="checkout-panel" id="checkoutPanel">
+        <div class="total-row">
+          <span>Total Payable:</span>
+          <strong id="cartTotalAmount">Rs. 0</strong>
+        </div>
+
+        <div class="payment-methods">
+          <h4>Payment Method</h4>
+          <label class="pay-option">
+            <input type="radio" name="paymentMethod" value="Easypaisa" checked />
+            <div class="pay-box">
+              <div class="pay-top">
+                <strong>Easypaisa</strong>
+                <button type="button" class="copy-num-btn" data-copy="03297104332">Copy: 03297104332</button>
+              </div>
+              <small>Send payment to <b>03297104332</b> &amp; enter TID below</small>
+            </div>
+          </label>
+
+          <label class="pay-option">
+            <input type="radio" name="paymentMethod" value="JazzCash" />
+            <div class="pay-box">
+              <div class="pay-top">
+                <strong>JazzCash</strong>
+                <button type="button" class="copy-num-btn" data-copy="03034340995">Copy: 03034340995</button>
+              </div>
+              <small>Send payment to <b>03034340995</b> &amp; enter TID below</small>
+            </div>
+          </label>
+
+          <label class="pay-option">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+            <div class="pay-box">
+              <strong>Cash on Delivery (COD)</strong>
+              <small>Pay cash when your parcel arrives</small>
+            </div>
+          </label>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <input type="text" id="custName" placeholder="Full Name *" required />
+          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
+          <input type="text" id="custAddress" placeholder="Complete Delivery Address &amp; City *" required />
+          <input type="text" id="custTid" placeholder="Easypaisa / JazzCash Transaction ID (Optional for COD)" />
+          <button type="submit" class="whatsapp-order-btn">
+            Order Now on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE / PROFILE & ORDERS MODAL -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="info-card-modal">
+      <div class="drawer-header">
+        <h3 id="infoModalTitle">Menu</h3>
+        <button class="circle-icon-btn" id="closeInfoModal">✕</button>
+      </div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- HIDDEN ADMIN PANEL MODAL (Opens ONLY on 10 Taps on "kk.store") -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="admin-panel-box">
+      <div class="drawer-header">
+        <div>
+          <h3>kk.store Admin Panel</h3>
+          <small>Direct GitHub Product Manager</small>
+        </div>
+        <button class="circle-icon-btn" id="closeAdminModal">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="productsTab">Products</button>
+        <button class="admin-tab" data-tab="githubTab">GitHub Setup</button>
+        <button class="admin-tab" data-tab="settingsTab">Store Info</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS -->
+      <div class="admin-tab-content active" id="productsTab">
+        <form id="adminProductForm" class="admin-form">
+          <input type="hidden" id="editProductId" />
+          <div class="form-grid-2">
+            <input type="text" id="admTitle" placeholder="Product Name *" required />
+            <select id="admCategory" required>
+              <option value="Shoes">Shoes</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Watches">Watches</option>
+              <option value="Home">Home &amp; Living</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Sports">Sports</option>
+            </select>
+            <input type="number" id="admPrice" placeholder="Sale Price (Rs.) *" required />
+            <input type="number" id="admOldPrice" placeholder="Original Price (Rs.)" />
+            <input type="text" id="admColors" placeholder="Colors (comma sep: Black,Green,White)" />
+            <input type="text" id="admSizes" placeholder="Sizes (comma sep: S,M,L or 7,8,9)" />
+          </div>
+          <textarea id="admDesc" rows="2" placeholder="Product Description..."></textarea>
+
+          <div class="image-upload-row">
+            <input type="url" id="admImageUrl" placeholder="Image URL (or upload file ->)" />
+            <label class="upload-file-btn">
+              Upload Photo
+              <input type="file" id="admImageFile" accept="image/*" hidden />
+            </label>
+          </div>
+          <div id="admUploadStatus" class="status-msg"></div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="admin-primary-btn" id="admSaveBtn">Save &amp; Push to GitHub</button>
+            <button type="button" class="admin-sec-btn" id="admResetBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-list-header">
+          <h4>All Products (<span id="admProductCount">0</span>)</h4>
+          <button id="admSyncGithubBtn" class="admin-sec-btn">Sync from GitHub</button>
+        </div>
+        <div id="adminProductsList" class="admin-products-list"></div>
+      </div>
+
+      <!-- TAB 2: GITHUB API SETUP -->
+      <div class="admin-tab-content" id="githubTab">
+        <p class="admin-hint">
+          Apna GitHub Token aur Repo details yahan save karein. Is ke baad aap jo bhi product add/delete karenge wo direct GitHub ke <code>products.json</code> mein update ho jayega!
+        </p>
+        <form id="githubConfigForm" class="admin-form">
+          <input type="text" id="ghOwner" placeholder="GitHub Username (e.g. kamran123)" required />
+          <input type="text" id="ghRepo" placeholder="Repository Name (e.g. kk-store)" required />
+          <input type="text" id="ghBranch" placeholder="Branch (default: main)" value="main" required />
+          <input type="text" id="ghPath" placeholder="JSON Path (default: products.json)" value="products.json" required />
+          <input type="password" id="ghToken" placeholder="GitHub Personal Access Token (ghp_...)" required />
+          <button type="submit" class="admin-primary-btn">Save GitHub Connection</button>
+        </form>
+        <div id="ghStatusMsg" class="status-msg"></div>
+      </div>
+
+      <!-- TAB 3: STORE SETTINGS -->
+      <div class="admin-tab-content" id="settingsTab">
+        <form id="storeSettingsForm" class="admin-form">
+          <label>Order Receiving WhatsApp Number (with 92)</label>
+          <input type="text" id="setWaNumber" placeholder="923297104332" required />
+          <label>Easypaisa Number</label>
+          <input type="text" id="setEasypaisa" value="03297104332" required />
+          <label>JazzCash Number</label>
+          <input type="text" id="setJazzcash" value="03034340995" required />
+          <button type="submit" class="admin-primary-btn">Save Store Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
