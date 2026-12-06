@@ -12,7 +12,9 @@
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       window.__kkInstallPrompt = e;
-      try { localStorage.removeItem("kk_pwa_installed"); } catch (err) {}
+      if (document.body && !document.body.classList.contains("is-pwa")) {
+        document.body.classList.add("can-install");
+      }
     });
   </script>
   <link rel="manifest" href="manifest.json" />
@@ -55,6 +57,13 @@
     .app-install-strip strong{font-size:.84rem;color:#fff}
     .app-install-strip small{display:block;color:var(--muted);font-size:.72rem}
     .strip-btn{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 14px;border-radius:999px;font-weight:900;font-size:.78rem;cursor:pointer;white-space:nowrap}
+
+    /* Install buttons ONLY show when direct 1-click install is ready, and auto-hide once installed */
+    .install-trigger-btn{display:none!important}
+    body.can-install .install-trigger-btn{display:inline-flex!important}
+    body.can-install .app-install-strip.install-trigger-btn{display:flex!important}
+    body.is-pwa .install-trigger-btn{display:none!important}
+
     .main-container{max-width:1320px;margin:0 auto;padding:12px 14px}
     .hero-card{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 58%,rgba(40,255,135,.45) 0%,rgba(14,165,82,.2) 34%,transparent 62%),linear-gradient(118deg,#03150d 0%,#072919 42%,#0a3c24 72%,#04180f 100%);border:1px solid var(--primary);border-radius:24px;padding:18px 16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 28px rgba(40,255,135,.25)}
     .hero-card::before{content:"";position:absolute;top:-40%;right:12%;width:260px;height:220%;background:linear-gradient(90deg,transparent,rgba(40,255,135,.14),transparent);transform:rotate(26deg);pointer-events:none}
@@ -194,7 +203,7 @@
     .desktop-only{display:none!important}
     @media (min-width:768px){
       body{padding-bottom:36px}
-      .mobile-only,.mobile-search-wrap,.mobile-bottom-nav{display:none!important}
+      body.can-install .mobile-only,.mobile-only,.mobile-search-wrap,.mobile-bottom-nav{display:none!important}
       .desktop-only{display:flex!important;align-items:center;justify-content:center}
       .desktop-search{display:flex}
       .hero-card{padding:34px 44px}
@@ -615,11 +624,17 @@
 
     function getProductImages(p) { return Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean))); }
     function escHtml(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-    function isAppInstalled() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || localStorage.getItem("kk_pwa_installed") === "1";
-    }
-    function hideInstallUI() {
-      document.querySelectorAll(".install-trigger-btn").forEach(el => el.style.setProperty("display", "none", "important"));
+    function isRunningPWA() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+    function isIOSSafari() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone; }
+    function syncInstallVisibility() {
+      if (isRunningPWA()) {
+        document.body.classList.add("is-pwa");
+        document.body.classList.remove("can-install");
+      } else if (window.__kkInstallPrompt || isIOSSafari()) {
+        document.body.classList.add("can-install");
+      } else {
+        document.body.classList.remove("can-install");
+      }
     }
     function parseCatalogPayload(data) {
       if (Array.isArray(data)) return { products: data, settings: null };
@@ -627,19 +642,16 @@
       return { products: [], settings: null };
     }
 
-    // Generate crisp high-res PNG icon for Apple/PWA from SVG
     function initAppIconPNG() {
       try {
         const link = document.getElementById("favIconLink");
         if (!link) return;
         const img = new Image();
         img.onload = () => {
-          const c = document.createElement("canvas");
-          c.width = 512; c.height = 512;
+          const c = document.createElement("canvas"); c.width = 512; c.height = 512;
           c.getContext("2d").drawImage(img, 0, 0, 512, 512);
-          const png = c.toDataURL("image/png");
           const apple = document.getElementById("appleIconLink");
-          if (apple) apple.href = png;
+          if (apple) apple.href = c.toDataURL("image/png");
         };
         img.src = link.href;
       } catch {}
@@ -683,7 +695,7 @@
       init: async function () {
         initAppIconPNG();
         this.registerPWA();
-        if (isAppInstalled()) hideInstallUI();
+        syncInstallVisibility();
         this.state.settings = { ...this.state.settings, ...safeLsGet("kk_settings", {}) };
         this.loadUserData();
         this.applySettingsUI();
@@ -695,24 +707,17 @@
 
       registerPWA: function () {
         if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+        window.addEventListener("beforeinstallprompt", () => syncInstallVisibility());
         window.addEventListener("appinstalled", () => {
           window.__kkInstallPrompt = null;
-          localStorage.setItem("kk_pwa_installed", "1");
-          hideInstallUI();
+          document.body.classList.add("is-pwa");
+          document.body.classList.remove("can-install");
           this.showToast("✓ KK.STORE App Installed!");
         });
-        if (navigator.getInstalledRelatedApps) {
-          navigator.getInstalledRelatedApps().then(apps => {
-            if (apps && apps.length > 0) {
-              localStorage.setItem("kk_pwa_installed", "1");
-              hideInstallUI();
-            }
-          }).catch(() => {});
-        }
       },
 
       loadProductsFast: async function () {
-        const adminEdited = localStorage.getItem("kk_admin_edited") === "v18";
+        const adminEdited = localStorage.getItem("kk_admin_edited") === "v19";
         const cachedIdb = await idbGet("kk_products");
         const cachedLs = safeLsGet("kk_products", null);
         const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
@@ -766,7 +771,7 @@
 
       saveProducts: async function (products) {
         this.state.products = products;
-        localStorage.setItem("kk_admin_edited", "v18");
+        localStorage.setItem("kk_admin_edited", "v19");
         await idbSet("kk_products", products);
         try {
           const j = JSON.stringify(products);
@@ -1014,7 +1019,6 @@
               users[phone] = loggedUser;
               safeLsSet("kk_users", users);
               safeLsSet("kk_current_user", loggedUser);
-              // Migrate guest cart/orders if user had none yet
               const guestCart = safeLsGet("kk_cart", []);
               if (guestCart.length && !safeLsGet(`kk_cart_${phone}`, []).length) safeLsSet(`kk_cart_${phone}`, guestCart);
               const guestOrders = safeLsGet("kk_orders", []);
@@ -1032,7 +1036,7 @@
             <button type="button" class="info-menu-btn" id="menuSyncBtn"><span>↻ Sync Latest Products</span><span>→</span></button>
             <button type="button" class="info-menu-btn" id="menuWishlistBtn"><span>♥ My Wishlist (${this.state.wishlist.length})</span><span>→</span></button>
             <button type="button" class="info-menu-btn" id="menuOrdersBtn"><span>📦 My Orders (${this.state.orders.length})</span><span>→</span></button>
-            ${!isAppInstalled() ? `<button type="button" class="info-menu-btn install-trigger-btn" id="menuInstallBtn"><span>📲 Install KK.STORE App</span><span>→</span></button>` : ""}
+            <button type="button" class="info-menu-btn install-trigger-btn" id="menuInstallBtn"><span>📲 Install KK.STORE App</span><span>→</span></button>
           </div>`;
           document.getElementById("menuAccBtn").onclick = () => this.openInfoModal("account");
           document.getElementById("menuSyncBtn").onclick = () => { modal.classList.remove("open"); this.syncFromGitHub(); };
@@ -1089,18 +1093,12 @@
           promptEvt.prompt();
           const choice = await promptEvt.userChoice;
           if (choice && choice.outcome === "accepted") {
-            localStorage.setItem("kk_pwa_installed", "1");
-            hideInstallUI();
+            document.body.classList.remove("can-install");
+            document.body.classList.add("is-pwa");
+            window.__kkInstallPrompt = null;
           }
-          window.__kkInstallPrompt = null;
-        } else {
-          this.openInfoModal("installHelp");
-          document.getElementById("infoModalTitle").textContent = "Install KK.STORE App";
-          document.getElementById("infoModalBody").innerHTML = `
-            <div class="adm-info-box">
-              <strong>App Install Karne Ka Tareeqa:</strong>
-              <p style="margin-top:6px;">• <b>Android Chrome:</b> Upar corner mein <b>⋮ (3 dots)</b> dabain → <b>"Install app"</b> ya <b>"Add to Home screen"</b> par tap karein.<br><br>• <b>iPhone Safari:</b> Neeche <b>Share</b> button dabain → <b>"Add to Home Screen"</b>.<br><br>• <b>Laptop / PC:</b> Address bar ke right side <b>Install (⊕)</b> icon par click karein.</p>
-            </div>`;
+        } else if (isIOSSafari()) {
+          this.showToast("iPhone par Share ⬆ → Add to Home Screen dabain!");
         }
       },
 
@@ -1192,7 +1190,7 @@
     /* ================= ADMIN MODULE ================= */
     let adminMedia = { images: [], video: "" }, tempHeroVideo = "";
     const MAX_EMBED_VIDEO_BYTES = 4 * 1024 * 1024;
-    const MAX_IDB_VIDEO_BYTES = 1024 * 1024 * 1024; // 1GB gallery video support
+    const MAX_IDB_VIDEO_BYTES = 1024 * 1024 * 1024;
 
     window.openAdminPanel = function () { loadSettingsForm(); renderAdminProducts(); document.getElementById("adminModal").classList.add("open"); };
 
