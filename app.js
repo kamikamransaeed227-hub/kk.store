@@ -1,493 +1,881 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#04150f" />
-  <title>kk.store — Luxury Online Shopping</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="kk.store" />
-  <link rel="stylesheet" href="style.css?v=14" />
-</head>
-<body>
+(function () {
+  const DEFAULT_PRODUCTS = [
+    {
+      id: "kk-101",
+      title: "Ultra Run Pro Shoes",
+      category: "Shoes",
+      price: 4500,
+      oldPrice: 6200,
+      rating: 4.9,
+      reviews: 128,
+      colors: ["Mint/White", "Jet Black", "Sky Blue"],
+      sizes: ["7", "8", "8.5", "9", "10"],
+      desc: "Built for speed and endurance. Superior cushioning, breathability, and support.",
+      image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><path d='M30 110 C60 115, 160 115, 210 95 C220 90, 215 118, 195 122 C135 130, 55 128, 25 118 Z' fill='%231db978'/><path d='M35 108 L65 65 L98 78 C125 88, 160 68, 195 82 L208 96 C165 112, 75 112, 35 108 Z' fill='%23ffffff' stroke='%230d3b2e' stroke-width='4'/></svg>"
+    },
+    {
+      id: "kk-103",
+      title: "kk Pro ANC Wireless Earbuds",
+      category: "Electronics",
+      price: 2850,
+      oldPrice: 4000,
+      rating: 4.7,
+      reviews: 210,
+      colors: ["Emerald", "White", "Matte Black"],
+      sizes: ["Standard"],
+      desc: "Active noise cancellation, 36-hour battery backup & deep bass.",
+      image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='50' y='35' width='100' height='90' rx='26' fill='%230d3b2e'/><rect x='50' y='35' width='100' height='30' rx='15' fill='%231db978'/><circle cx='100' cy='88' r='6' fill='%23ffffff'/></svg>"
+    },
+    {
+      id: "kk-104",
+      title: "AMOLED Smart Watch Series 9",
+      category: "Watches",
+      price: 5400,
+      oldPrice: 7500,
+      rating: 4.9,
+      reviews: 165,
+      colors: ["Dark Green", "Silver", "Black"],
+      sizes: ["44mm", "46mm"],
+      desc: "Bluetooth calling, heart rate monitor, waterproof IP68.",
+      image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='80' y='12' width='40' height='136' rx='10' fill='%230d3b2e'/><rect x='62' y='40' width='76' height='80' rx='20' fill='%2318231f' stroke='%231db978' stroke-width='4'/><text x='100' y='86' font-size='20' font-weight='bold' text-anchor='middle' fill='%235ef0ad'>12:45</text></svg>"
+    },
+    {
+      id: "kk-106",
+      title: "LED Touch Desk Lamp & Organizer",
+      category: "Home",
+      price: 1750,
+      oldPrice: 2400,
+      rating: 4.7,
+      reviews: 53,
+      colors: ["White", "Mint"],
+      sizes: ["Standard"],
+      desc: "Eye-care rechargeable LED lamp with 3 brightness levels.",
+      image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='60' y='122' width='80' height='16' rx='8' fill='%230d3b2e'/><path d='M95 122 L95 55 L135 45' stroke='%231db978' stroke-width='8' fill='none' stroke-linecap='round'/><rect x='115' y='35' width='40' height='14' rx='7' fill='%230d3b2e'/></svg>"
+    }
+  ];
 
-  <!-- Top Luxury Strip -->
-  <div class="top-promo-bar">
-    DISCOVER ULTRA-LUXURY COLLECTION <span>• KK.STORE OFFICIAL</span>
-  </div>
+  const CATEGORIES = [
+    { key: "All", label: "⚡ NEW ARRIVALS" },
+    { key: "Shoes", label: "👟 SHOES" },
+    { key: "Electronics", label: "🎧 ELECTRONICS" },
+    { key: "Fashion", label: "👕 FASHION" },
+    { key: "Watches", label: "⌚ WATCHES" },
+    { key: "Home", label: "🏠 HOME" },
+    { key: "Beauty", label: "✨ BEAUTY" },
+    { key: "Sports", label: "🏆 SPORTS" }
+  ];
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <button class="icon-btn mobile-only" id="menuToggleBtn" type="button" aria-label="Menu">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="15" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
+  const DB_NAME = "kk_store_db";
+  const STORE_NAME = "kv";
+  let dbPromise = null;
+  let deferredInstallPrompt = null;
+  let activeDetailProduct = null;
+  let selectedColor = "";
+  let selectedSize = "";
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(resolve => {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+            req.result.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  async function idbGet(key) {
+    const db = await openDB();
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result ?? null);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbSet(key, val) {
+    const db = await openDB();
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  function safeLsGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function safeLsSet(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function getYoutubeEmbed(url) {
+    if (!url) return "";
+    const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&rel=0` : "";
+  }
+
+  function getProductImages(p) {
+    const raw = [p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean);
+    return Array.from(new Set(raw));
+  }
+
+  function escHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  window.kkApp = {
+    DEFAULT_PRODUCTS,
+    idbGet,
+    idbSet,
+    state: {
+      products: [],
+      cart: [],
+      wishlist: [],
+      orders: [],
+      currentCategory: "All",
+      searchQuery: "",
+      sortBy: "featured",
+      settings: {
+        whatsapp: "923297104332",
+        easypaisa: "03297104332",
+        jazzcash: "03034340995",
+        heroVideo: ""
+      }
+    },
+
+    init: async function () {
+      this.registerSW();
+      this.state.settings = { ...this.state.settings, ...safeLsGet("kk_settings", {}) };
+      this.state.cart = safeLsGet("kk_cart", []);
+      this.state.wishlist = safeLsGet("kk_wishlist", []);
+      this.state.orders = safeLsGet("kk_orders", []);
+
+      this.updateBadges();
+      this.applySettingsUI();
+      this.renderCategories();
+      this.bindEvents();
+
+      await this.loadProductsFast();
+      this.renderHeroMedia();
+    },
+
+    registerSW: function () {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    },
+
+    loadProductsFast: async function () {
+      const adminEdited = localStorage.getItem("kk_admin_edited") === "v14";
+      const cachedIdb = await idbGet("kk_products");
+      const cachedLs = safeLsGet("kk_products", null);
+      const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
+
+      if (localData && localData.length) {
+        this.state.products = localData;
+        this.renderProducts();
+        if (adminEdited) return;
+      }
+
+      try {
+        const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            this.state.products = data;
+            await idbSet("kk_products", data);
+            this.renderProducts();
+            return;
+          }
+        }
+      } catch {}
+
+      if (!this.state.products.length) {
+        this.state.products = [...DEFAULT_PRODUCTS];
+        this.renderProducts();
+      }
+    },
+
+    syncFromGitHub: async function () {
+      this.showToast("Syncing products...");
+      try {
+        const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          localStorage.removeItem("kk_admin_edited");
+          this.state.products = data;
+          await idbSet("kk_products", data);
+          this.renderProducts();
+          this.renderHeroMedia();
+          this.showToast(`✓ Synced ${data.length} products!`);
+          return;
+        }
+      } catch {
+        this.showToast("Online products.json load nahi ho saki");
+      }
+    },
+
+    saveProducts: async function (products) {
+      this.state.products = products;
+      localStorage.setItem("kk_admin_edited", "v14");
+      await idbSet("kk_products", products);
+      try {
+        const json = JSON.stringify(products);
+        if (json.length < 2500000) localStorage.setItem("kk_products", json);
+        else localStorage.removeItem("kk_products");
+      } catch {}
+      this.renderProducts();
+      this.renderHeroMedia();
+    },
+
+    saveSettings: async function (newSettings) {
+      this.state.settings = { ...this.state.settings, ...newSettings };
+      safeLsSet("kk_settings", this.state.settings);
+      this.applySettingsUI();
+      this.renderHeroMedia();
+    },
+
+    applySettingsUI: function () {
+      const s = this.state.settings;
+      document.querySelectorAll(".copy-num-btn").forEach(btn => {
+        if (btn.closest(".pay-box")?.innerHTML.includes("Easypaisa")) {
+          btn.dataset.copy = s.easypaisa;
+          btn.textContent = `Copy: ${s.easypaisa}`;
+        } else if (btn.closest(".pay-box")?.innerHTML.includes("JazzCash")) {
+          btn.dataset.copy = s.jazzcash;
+          btn.textContent = `Copy: ${s.jazzcash}`;
+        }
+      });
+    },
+
+    renderHeroMedia: async function () {
+      const videoEl = document.getElementById("heroPromoVideo");
+      const iframeEl = document.getElementById("heroPromoIframe");
+      const imgEl = document.getElementById("heroShowcaseImg");
+      const muteBtn = document.getElementById("heroMuteBtn");
+      if (!videoEl || !iframeEl || !imgEl) return;
+
+      videoEl.style.display = "none";
+      iframeEl.style.display = "none";
+      imgEl.style.display = "none";
+      if (muteBtn) muteBtn.style.display = "none";
+
+      const hv = (this.state.settings.heroVideo || "").trim();
+      const yt = getYoutubeEmbed(hv);
+
+      if (yt) {
+        iframeEl.src = yt;
+        iframeEl.style.display = "block";
+        return;
+      }
+
+      if (hv) {
+        let src = hv;
+        if (hv.startsWith("idb://")) {
+          const blob = await idbGet(hv);
+          if (blob) src = URL.createObjectURL(blob);
+          else src = "";
+        }
+        if (src) {
+          videoEl.src = src;
+          videoEl.muted = true;
+          videoEl.style.display = "block";
+          if (muteBtn) {
+            muteBtn.style.display = "block";
+            muteBtn.textContent = "🔇";
+          }
+          videoEl.play().catch(() => {});
+          return;
+        }
+      }
+
+      const firstProd = this.state.products[0];
+      const imgs = firstProd ? getProductImages(firstProd) : [];
+      if (imgs[0]) {
+        imgEl.src = imgs[0];
+        imgEl.style.display = "block";
+      }
+    },
+
+    renderCategories: function () {
+      const bar = document.getElementById("categoryBar");
+      if (!bar) return;
+      bar.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="cat-pill ${this.state.currentCategory === c.key ? "active" : ""}" data-category="${c.key}">
+          ${c.label}
         </button>
-        <!-- 10-Tap Secret Admin Panel Trigger -->
-        <div id="brandLogo" class="brand-text" role="button" tabindex="0">kk<span>.store</span></div>
-      </div>
+      `).join("");
 
-      <div class="desktop-search">
-        <input type="text" id="desktopSearchInput" placeholder="Search watches, shoes, electronics, fashion..." />
-        <button id="desktopSearchBtn" type="button">Search</button>
-      </div>
+      bar.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          this.state.currentCategory = btn.dataset.category;
+          this.renderCategories();
+          this.renderProducts();
+        });
+      });
+    },
 
-      <div class="header-actions">
-        <button id="downloadAppBtn" class="download-app-btn" type="button">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Install App</span>
-        </button>
+    renderProducts: function () {
+      const grid = document.getElementById("productsGrid");
+      const title = document.getElementById("currentCategoryTitle");
+      const countText = document.getElementById("productCountText");
+      if (!grid) return;
 
-        <button class="icon-btn desktop-only" id="desktopOrdersBtn" type="button" title="Order History">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-            <rect x="9" y="3" width="6" height="4" rx="1"/>
-            <line x1="9" y1="12" x2="15" y2="12"/>
-            <line x1="9" y1="16" x2="13" y2="16"/>
-          </svg>
-          <span class="badge-dot" id="desktopOrdersCount">0</span>
-        </button>
+      let list = [...this.state.products];
 
-        <button class="icon-btn desktop-only" id="desktopWishlistBtn" type="button" title="Wishlist">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-          <span class="badge-dot" id="desktopWishCount">0</span>
-        </button>
+      if (this.state.currentCategory !== "All") {
+        list = list.filter(p => (p.category || "").toLowerCase() === this.state.currentCategory.toLowerCase());
+      }
+      if (this.state.searchQuery) {
+        const q = this.state.searchQuery.toLowerCase();
+        list = list.filter(p =>
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q) ||
+          (p.desc || "").toLowerCase().includes(q)
+        );
+      }
 
-        <button class="cart-pill-btn desktop-only" id="desktopCartBtn" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"/>
-            <circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span>Cart (<span id="desktopCartCount">0</span>)</span>
-        </button>
-      </div>
-    </div>
+      if (this.state.sortBy === "low") list.sort((a, b) => Number(a.price) - Number(b.price));
+      else if (this.state.sortBy === "high") list.sort((a, b) => Number(b.price) - Number(a.price));
+      else if (this.state.sortBy === "rating") list.sort((a, b) => (b.rating || 5) - (a.rating || 5));
 
-    <div class="mobile-search-wrap">
-      <input type="text" id="mobileSearchInput" placeholder="Search in kk.store..." />
-    </div>
-  </header>
+      if (title) title.textContent = this.state.currentCategory === "All" ? "Featured Collection" : this.state.currentCategory;
 
-  <!-- Mobile App Install Strip -->
-  <div class="app-install-strip mobile-only">
-    <div>
-      <strong>kk.store Official App</strong>
-      <small>Install karein — 1-Click luxury shopping</small>
-    </div>
-    <button id="mobileStripInstallBtn" class="strip-btn" type="button">Install App</button>
-  </div>
+      if (countText) {
+        countText.innerHTML = `<span class="sub-count-wrap"><span>${list.length} items available</span> <button type="button" id="syncProductsBtn" class="sync-pill-btn">↻ Sync</button></span>`;
+        document.getElementById("syncProductsBtn")?.addEventListener("click", () => this.syncFromGitHub());
+      }
 
-  <!-- Main Storefront -->
-  <main class="main-container">
-    <!-- Hero Banner + Video -->
-    <section class="hero-section">
-      <div class="hero-card">
-        <div class="hero-content">
-          <span class="hero-tag">ULTRA-LUXURY COLLECTION</span>
-          <h1>Shop Better.<br>Live Smarter.</h1>
-          <p>Watches, Shoes, Electronics &amp; Fashion with fast delivery across Pakistan.</p>
-          <div class="hero-btns">
-            <button type="button" id="heroShopBtn" class="hero-shop-btn">SHOP NOW</button>
-            <button type="button" id="heroAppBtn" class="hero-secondary-btn mobile-only">Install App</button>
-          </div>
-        </div>
-        <div class="hero-visual" id="heroVisualBox">
-          <video id="heroPromoVideo" autoplay muted loop playsinline style="display:none;"></video>
-          <iframe id="heroPromoIframe" allow="autoplay; encrypted-media" allowfullscreen style="display:none;"></iframe>
-          <img id="heroShowcaseImg" src="" alt="" style="display:none;" onerror="this.style.display='none'" />
-          <button type="button" id="heroMuteBtn" class="hero-mute-btn" style="display:none;" title="Mute/Unmute">🔇</button>
-        </div>
-      </div>
-    </section>
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:34px 16px;color:var(--muted);">Koi product nahi mila! "Sync" ya doosri category try karein.</div>`;
+        return;
+      }
 
-    <!-- Categories -->
-    <section class="categories-section">
-      <div class="categories-scroll" id="categoryBar"></div>
-    </section>
+      grid.innerHTML = list.map(p => {
+        const price = Number(p.price) || 0;
+        const oldPrice = Number(p.oldPrice) || 0;
+        const discount = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+        const imgs = getProductImages(p);
+        const mainImg = imgs[0] || DEFAULT_PRODUCTS[0].image;
+        const wished = this.state.wishlist.includes(p.id);
 
-    <!-- Products Section -->
-    <section class="section-header" id="productsSection">
-      <div>
-        <h2 id="currentCategoryTitle">Featured Collection</h2>
-        <span class="sub-count" id="productCountText">Loading...</span>
-      </div>
-      <div class="filter-controls">
-        <select id="sortSelect" aria-label="Sort products">
-          <option value="featured">Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-          <option value="rating">Top Rated</option>
-        </select>
-      </div>
-    </section>
-
-    <section class="products-grid" id="productsGrid"></section>
-
-    <!-- Footer -->
-    <footer class="store-footer">
-      <div class="footer-strip">
-        <span class="footer-heading">FEATURED DEALS</span>
-        <span>🚚 FAST DELIVERY ALL PAKISTAN</span>
-        <span>🛡️ SECURE PAYMENT (COD / EASYPAISA / JAZZCASH)</span>
-      </div>
-      <div class="footer-grid">
-        <div>
-          <h3>kk.store</h3>
-          <p>Pakistan's luxury multi-category store. Instant WhatsApp checkout &amp; verified quality products.</p>
-        </div>
-        <div>
-          <h4>Accepted Payments</h4>
-          <p><strong>Easypaisa:</strong> 03297104332</p>
-          <p><strong>JazzCash:</strong> 03034340995</p>
-          <p><strong>Cash on Delivery (COD)</strong> Available</p>
-        </div>
-      </div>
-      <p class="copyright">© 2026 kk.store — All Rights Reserved</p>
-    </footer>
-  </main>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-bottom-nav">
-    <button class="nav-item active" data-nav="home" type="button" aria-label="Home">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        <polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-    </button>
-    <button class="nav-item" data-nav="search" type="button" aria-label="Search">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-    </button>
-    <button class="nav-center-btn" id="mobileCartBtn" type="button" aria-label="Cart">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <path d="M16 10a4 4 0 0 1-8 0"/>
-      </svg>
-      <span class="mobile-cart-badge" id="mobileCartCount">0</span>
-    </button>
-    <button class="nav-item" data-nav="wishlist" type="button" aria-label="Wishlist">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-      </svg>
-    </button>
-    <button class="nav-item" data-nav="orders" type="button" aria-label="Orders">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
-      </svg>
-    </button>
-  </nav>
-
-  <!-- PRODUCT DETAIL MODAL -->
-  <div class="modal-overlay" id="productModal">
-    <div class="product-detail-sheet">
-      <div class="detail-top-bar">
-        <button class="circle-icon-btn" id="closeProductModal" type="button">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <button class="circle-icon-btn" id="shareProductBtn" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-            <polyline points="16 6 12 2 8 6"/>
-            <line x1="12" y1="2" x2="12" y2="15"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="detail-layout">
-        <div class="detail-stage">
-          <div class="detail-header-text">
-            <h2 id="detailTitle">Product Name</h2>
-            <p id="detailCategory">Category</p>
-          </div>
-          <div id="detailMediaStage" class="detail-media-stage">
-            <img id="detailImage" src="" alt="Product" />
-          </div>
-          <div id="detailThumbs" class="detail-thumbs"></div>
-        </div>
-
-        <div class="detail-info-card">
-          <div class="price-rating-row">
-            <div>
-              <span class="price-label">Price</span>
-              <div class="price-val-wrap">
-                <span class="detail-price" id="detailPrice">Rs. 0</span>
-                <span class="detail-old-price" id="detailOldPrice"></span>
+        return `
+          <article class="product-card" data-id="${escHtml(p.id)}">
+            <div class="card-media">
+              ${discount ? `<span class="discount-badge">-${discount}%</span>` : ""}
+              ${p.video ? `<span class="video-tag">▶ Video</span>` : ""}
+              <img src="${mainImg}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" />
+              <button type="button" class="card-wish-btn ${wished ? "wished" : ""}" data-wish="${escHtml(p.id)}" aria-label="Wishlist">${wished ? "♥" : "♡"}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${escHtml(p.title)}</div>
+              <div class="card-price-row">
+                <span class="card-price">Rs. ${price.toLocaleString()}</span>
+                ${oldPrice > price ? `<span class="card-old-price">Rs. ${oldPrice.toLocaleString()}</span>` : ""}
+              </div>
+              <div class="card-meta-row">
+                <div class="card-stars">★ ${p.rating || 4.8} <span>(${p.reviews || 45})</span></div>
+                <div class="card-cat">${escHtml(p.category)}</div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-buy-now" data-buy="${escHtml(p.id)}">BUY NOW</button>
+                <button type="button" class="btn-add-cart" data-add="${escHtml(p.id)}">Add to Cart</button>
               </div>
             </div>
-            <div class="rating-pill" id="detailRating">★ 4.8 (128)</div>
-          </div>
+          </article>
+        `;
+      }).join("");
+    },
 
-          <div class="detail-block">
-            <h4>Description</h4>
-            <p id="detailDesc"></p>
-          </div>
+    openProductDetails: async function (id) {
+      const p = this.state.products.find(x => x.id === id);
+      if (!p) return;
+      activeDetailProduct = p;
 
-          <div class="detail-block">
-            <h4>Select Color</h4>
-            <div class="swatch-list" id="detailColors"></div>
-          </div>
+      const imgs = getProductImages(p);
+      const colors = p.colors?.length ? p.colors : ["Standard"];
+      const sizes = p.sizes?.length ? p.sizes : ["Standard"];
+      selectedColor = colors[0];
+      selectedSize = sizes[0];
 
-          <div class="detail-block">
-            <h4>Select Size / Variant</h4>
-            <div class="size-list" id="detailSizes"></div>
-          </div>
+      document.getElementById("detailTitle").textContent = p.title;
+      document.getElementById("detailCategory").textContent = p.category;
+      document.getElementById("detailPrice").textContent = `Rs. ${Number(p.price).toLocaleString()}`;
+      document.getElementById("detailOldPrice").textContent = p.oldPrice && Number(p.oldPrice) > Number(p.price)
+        ? `Rs. ${Number(p.oldPrice).toLocaleString()}` : "";
+      document.getElementById("detailRating").textContent = `★ ${p.rating || 4.8} (${p.reviews || 45})`;
+      document.getElementById("detailDesc").textContent = p.desc || "Premium verified quality product with fast delivery.";
 
-          <div class="detail-bottom-actions">
-            <button class="wish-square-btn" id="detailWishBtn" type="button">♡</button>
-            <button class="add-cart-pill" id="detailAddToCartBtn" type="button">Add to Cart</button>
-            <button class="wa-quick-btn" id="detailQuickWaBtn" type="button">Buy Now</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+      const wishBtn = document.getElementById("detailWishBtn");
+      const wished = this.state.wishlist.includes(p.id);
+      wishBtn.textContent = wished ? "♥" : "♡";
+      wishBtn.style.color = wished ? "#ff5e7e" : "#fff";
 
-  <!-- CART & WHATSAPP CHECKOUT -->
-  <div class="modal-overlay" id="cartModal">
-    <div class="cart-drawer">
-      <div class="drawer-header">
-        <h3>Your Cart &amp; Checkout</h3>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" id="clearCartBtn" class="admin-sec-btn" style="padding:6px 10px;font-size:0.75rem;color:#ff6b6b;">Clear</button>
-          <button class="circle-icon-btn" id="closeCartModal" type="button">✕</button>
-        </div>
-      </div>
+      const colorWrap = document.getElementById("detailColors");
+      colorWrap.innerHTML = colors.map((c, i) => `<button type="button" class="swatch-pill ${i === 0 ? "active" : ""}">${escHtml(c)}</button>`).join("");
+      colorWrap.querySelectorAll(".swatch-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          colorWrap.querySelectorAll(".swatch-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedColor = btn.textContent;
+        });
+      });
 
-      <div class="cart-items-list" id="cartItemsList"></div>
+      const sizeWrap = document.getElementById("detailSizes");
+      sizeWrap.innerHTML = sizes.map((s, i) => `<button type="button" class="size-pill ${i === 0 ? "active" : ""}">${escHtml(s)}</button>`).join("");
+      sizeWrap.querySelectorAll(".size-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sizeWrap.querySelectorAll(".size-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize = btn.textContent;
+        });
+      });
 
-      <div class="checkout-panel" id="checkoutPanel">
-        <div class="total-row">
-          <span>Total Payable:</span>
-          <strong id="cartTotalAmount">Rs. 0</strong>
-        </div>
+      const stage = document.getElementById("detailMediaStage");
+      const thumbs = document.getElementById("detailThumbs");
+      const showImage = src => {
+        stage.innerHTML = `<img id="detailImage" src="${src}" alt="${escHtml(p.title)}" />`;
+      };
+      const showVideo = async vid => {
+        const yt = getYoutubeEmbed(vid);
+        if (yt) {
+          stage.innerHTML = `<iframe src="${yt}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else {
+          let src = vid;
+          if (vid.startsWith("idb://")) {
+            const blob = await idbGet(vid);
+            if (blob) src = URL.createObjectURL(blob);
+          }
+          stage.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+        }
+      };
 
-        <div class="payment-methods">
-          <h4>Payment Method</h4>
-          <label class="pay-option">
-            <input type="radio" name="paymentMethod" value="Easypaisa" checked />
-            <div class="pay-box">
-              <div class="pay-top">
-                <strong>Easypaisa</strong>
-                <button type="button" class="copy-num-btn" data-copy="03297104332">Copy: 03297104332</button>
+      showImage(imgs[0] || DEFAULT_PRODUCTS[0].image);
+      let thumbHtml = imgs.map((src, i) => `
+        <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-type="img" data-idx="${i}">
+          <img src="${src}" alt="" />
+        </button>
+      `).join("");
+      if (p.video) {
+        thumbHtml += `<button type="button" class="thumb-btn" data-type="vid">▶ Video</button>`;
+      }
+      thumbs.innerHTML = thumbHtml;
+      thumbs.querySelectorAll(".thumb-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          thumbs.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (btn.dataset.type === "vid") showVideo(p.video);
+          else showImage(imgs[Number(btn.dataset.idx)]);
+        });
+      });
+
+      document.getElementById("productModal").classList.add("open");
+    },
+
+    addToCart: function (id, color = "Default", size = "Standard") {
+      const p = this.state.products.find(x => x.id === id);
+      if (!p) return;
+      const cVal = color === "Default" ? (p.colors?.[0] || "Standard") : color;
+      const sVal = size === "Standard" ? (p.sizes?.[0] || "Standard") : size;
+      const key = `${p.id}|${cVal}|${sVal}`;
+      const existing = this.state.cart.find(x => x.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        this.state.cart.push({
+          key,
+          id: p.id,
+          title: p.title,
+          price: Number(p.price),
+          image: getProductImages(p)[0] || "",
+          color: cVal,
+          size: sVal,
+          qty: 1
+        });
+      }
+      safeLsSet("kk_cart", this.state.cart);
+      this.updateBadges();
+      this.showToast("Added to Cart!");
+    },
+
+    openCart: function () {
+      const list = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalAmount");
+      document.getElementById("waFallbackBox").style.display = "none";
+      document.getElementById("waErrorMsg").style.display = "none";
+
+      if (!this.state.cart.length) {
+        list.innerHTML = `<p style="text-align:center;padding:22px;color:var(--muted);">Aapka cart khali hai!</p>`;
+        totalEl.textContent = "Rs. 0";
+      } else {
+        let total = 0;
+        list.innerHTML = this.state.cart.map((item, idx) => {
+          total += item.price * item.qty;
+          return `
+            <div class="cart-item">
+              <img src="${item.image}" alt="" />
+              <div class="cart-item-info">
+                <h5>${escHtml(item.title)}</h5>
+                <small>${escHtml(item.color)} / ${escHtml(item.size)} • Rs. ${item.price.toLocaleString()}</small>
               </div>
-              <small>Send payment to <b>03297104332</b> &amp; enter TID below</small>
-            </div>
-          </label>
-
-          <label class="pay-option">
-            <input type="radio" name="paymentMethod" value="JazzCash" />
-            <div class="pay-box">
-              <div class="pay-top">
-                <strong>JazzCash</strong>
-                <button type="button" class="copy-num-btn" data-copy="03034340995">Copy: 03034340995</button>
+              <div class="qty-controls">
+                <button type="button" data-qty-idx="${idx}" data-diff="-1">-</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-idx="${idx}" data-diff="1">+</button>
+                <button type="button" class="remove-item-btn" data-qty-idx="${idx}" data-diff="-999">✕</button>
               </div>
-              <small>Send payment to <b>03034340995</b> &amp; enter TID below</small>
             </div>
-          </label>
+          `;
+        }).join("");
+        totalEl.textContent = `Rs. ${total.toLocaleString()}`;
+      }
+      document.getElementById("cartModal").classList.add("open");
+    },
 
-          <label class="pay-option">
-            <input type="radio" name="paymentMethod" value="Cash on Delivery" />
-            <div class="pay-box">
-              <strong>Cash on Delivery (COD)</strong>
-              <small>Pay cash when your parcel arrives</small>
-            </div>
-          </label>
-        </div>
+    submitOrderWhatsApp: function () {
+      const errBox = document.getElementById("waErrorMsg");
+      if (!this.state.cart.length) {
+        errBox.textContent = "Pehlay kam az kam 1 product cart mein add karein!";
+        errBox.style.display = "block";
+        return;
+      }
 
-        <div id="checkoutForm" class="checkout-form">
-          <input type="text" id="custName" placeholder="Full Name *" />
-          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" />
-          <input type="text" id="custAddress" placeholder="Complete Delivery Address &amp; City *" />
-          <input type="text" id="custTid" placeholder="Easypaisa / JazzCash Transaction ID (Optional)" />
-          <div id="waErrorMsg" class="wa-error-msg" style="display:none;"></div>
-          <button type="button" id="waSubmitBtn" class="whatsapp-order-btn">Order Now on WhatsApp</button>
-        </div>
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const tid = document.getElementById("custTid").value.trim();
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || "Cash on Delivery";
 
-        <div id="waFallbackBox" class="wa-fallback-box" style="display:none;">
-          <p>Order Ready! Agar WhatsApp khud na khule to neeche tap karein:</p>
-          <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="wa-direct-btn">Open WhatsApp Now</a>
-          <button type="button" id="waCopyOrderBtn" class="admin-sec-btn" style="width:100%;margin-top:6px;">Copy Order Message</button>
-        </div>
-      </div>
-    </div>
-  </div>
+      if (!name || !phone || !address) {
+        errBox.textContent = "Name, Phone Number aur Delivery Address likhna zaroori hai!";
+        errBox.style.display = "block";
+        return;
+      }
+      errBox.style.display = "none";
 
-  <!-- INFO / ORDER HISTORY MODAL -->
-  <div class="modal-overlay" id="infoModal">
-    <div class="info-card-modal">
-      <div class="drawer-header">
-        <h3 id="infoModalTitle">Menu</h3>
-        <button class="circle-icon-btn" id="closeInfoModal" type="button">✕</button>
-      </div>
-      <div id="infoModalBody" class="info-modal-body"></div>
-    </div>
-  </div>
+      let total = 0;
+      const itemsText = this.state.cart.map((i, idx) => {
+        total += i.price * i.qty;
+        return `${idx + 1}. ${i.title} (${i.color}/${i.size}) x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`;
+      }).join("\n");
 
-  <!-- ADMIN PANEL MODAL (10 Taps on "kk.store") -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="admin-panel-box">
-      <div class="drawer-header">
-        <div>
-          <h3>kk.store Admin Panel</h3>
-          <small>Unlimited Photos, Large Videos, Hero Video &amp; Download products.json</small>
-        </div>
-        <button class="circle-icon-btn" id="closeAdminModal" type="button">✕</button>
-      </div>
+      const msg = `*NEW ORDER — kk.store*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Payment:* ${method}${tid ? ` (TID: ${tid})` : ""}\n\n*Products:*\n${itemsText}\n\n*Total Payable:* Rs. ${total.toLocaleString()}`;
 
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="productsTab" type="button">Products &amp; Media</button>
-        <button class="admin-tab" data-tab="exportTab" type="button">Download / Upload</button>
-        <button class="admin-tab" data-tab="settingsTab" type="button">Hero Video &amp; WA</button>
-      </div>
+      const waNum = (this.state.settings.whatsapp || "923297104332").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
-      <div class="admin-tab-content active" id="productsTab">
-        <form id="adminProductForm" class="admin-form">
-          <input type="hidden" id="editProductId" />
+      this.state.orders.unshift({
+        id: `ORD-${Date.now().toString().slice(-5)}`,
+        date: new Date().toLocaleDateString(),
+        total,
+        method,
+        itemsCount: this.state.cart.reduce((s, x) => s + x.qty, 0)
+      });
+      safeLsSet("kk_orders", this.state.orders);
+      this.updateBadges();
 
-          <div class="form-grid-2">
-            <div>
-              <label class="adm-lbl">Product Name *</label>
-              <input type="text" id="admTitle" placeholder="Product name" required />
-            </div>
-            <div>
-              <label class="adm-lbl">Category *</label>
-              <select id="admCategory" required>
-                <option value="Shoes">Shoes</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Fashion">Fashion</option>
-                <option value="Watches">Watches</option>
-                <option value="Home">Home &amp; Living</option>
-                <option value="Beauty">Beauty</option>
-                <option value="Sports">Sports</option>
-              </select>
-            </div>
-            <div>
-              <label class="adm-lbl">Sale Price (Rs.) *</label>
-              <input type="number" id="admPrice" placeholder="3500" required />
-            </div>
-            <div>
-              <label class="adm-lbl">Old Price (Rs.)</label>
-              <input type="number" id="admOldPrice" placeholder="5000" />
-            </div>
-            <div>
-              <label class="adm-lbl">Colors</label>
-              <input type="text" id="admColors" placeholder="Black, Green, White" />
-            </div>
-            <div>
-              <label class="adm-lbl">Sizes / Variants</label>
-              <input type="text" id="admSizes" placeholder="7, 8, 9 or S, M, L" />
-            </div>
+      document.getElementById("waDirectLink").href = waUrl;
+      document.getElementById("waFallbackBox").style.display = "block";
+      document.getElementById("waCopyOrderBtn").onclick = () => {
+        navigator.clipboard?.writeText(msg);
+        this.showToast("Order message copied!");
+      };
+      window.open(waUrl, "_blank");
+    },
+
+    toggleWishlist: function (id) {
+      if (this.state.wishlist.includes(id)) {
+        this.state.wishlist = this.state.wishlist.filter(x => x !== id);
+        this.showToast("Removed from Wishlist");
+      } else {
+        this.state.wishlist.push(id);
+        this.showToast("Saved to Wishlist ♥");
+      }
+      safeLsSet("kk_wishlist", this.state.wishlist);
+      this.updateBadges();
+      this.renderProducts();
+      if (activeDetailProduct?.id === id) {
+        const w = this.state.wishlist.includes(id);
+        const btn = document.getElementById("detailWishBtn");
+        btn.textContent = w ? "♥" : "♡";
+        btn.style.color = w ? "#ff5e7e" : "#fff";
+      }
+    },
+
+    openInfoModal: function (mode) {
+      const title = document.getElementById("infoModalTitle");
+      const body = document.getElementById("infoModalBody");
+      const modal = document.getElementById("infoModal");
+
+      if (mode === "menu") {
+        title.textContent = "kk.store Menu";
+        body.innerHTML = `
+          <div class="info-menu-list">
+            <button type="button" class="info-menu-btn" id="menuSyncBtn">
+              <span>↻ Sync Latest Products</span><span>→</span>
+            </button>
+            <button type="button" class="info-menu-btn" id="menuWishlistBtn">
+              <span>♥ My Wishlist (${this.state.wishlist.length})</span><span>→</span>
+            </button>
+            <button type="button" class="info-menu-btn" id="menuOrdersBtn">
+              <span>📦 My Orders (${this.state.orders.length})</span><span>→</span>
+            </button>
+            <button type="button" class="info-menu-btn" id="menuInstallBtn">
+              <span>📲 Install kk.store App</span><span>→</span>
+            </button>
           </div>
-
-          <div>
-            <label class="adm-lbl">Description</label>
-            <textarea id="admDesc" rows="2" placeholder="Product details..."></textarea>
-          </div>
-
-          <div class="adm-media-box">
-            <label class="adm-lbl">Photos (Jitni marzi photos lagayein)</label>
-            <div class="image-upload-row">
-              <input type="url" id="admPhotoUrlInput" placeholder="Photo URL paste karein..." />
-              <button type="button" id="admAddPhotoUrlBtn" class="admin-sec-btn">+ URL</button>
-              <label class="upload-file-btn">
-                📷 Gallery Photos
-                <input type="file" id="admImageFiles" accept="image/*" multiple hidden />
-              </label>
+        `;
+        document.getElementById("menuSyncBtn").onclick = () => {
+          modal.classList.remove("open");
+          this.syncFromGitHub();
+        };
+        document.getElementById("menuWishlistBtn").onclick = () => this.openInfoModal("wishlist");
+        document.getElementById("menuOrdersBtn").onclick = () => this.openInfoModal("orders");
+        document.getElementById("menuInstallBtn").onclick = () => this.triggerInstall();
+      } else if (mode === "wishlist") {
+        title.textContent = `My Wishlist (${this.state.wishlist.length})`;
+        const wishedProds = this.state.products.filter(p => this.state.wishlist.includes(p.id));
+        body.innerHTML = wishedProds.length ? wishedProds.map(p => `
+          <div class="cart-item" style="cursor:pointer;" data-open-prod="${escHtml(p.id)}">
+            <img src="${getProductImages(p)[0] || ""}" alt="" />
+            <div class="cart-item-info">
+              <h5>${escHtml(p.title)}</h5>
+              <small>Rs. ${Number(p.price).toLocaleString()}</small>
             </div>
-            <div id="admPhotosPreviewList" class="adm-thumbs-grid"></div>
+            <button type="button" class="admin-sec-btn" data-remove-wish="${escHtml(p.id)}">Remove</button>
           </div>
-
-          <div class="adm-media-box">
-            <label class="adm-lbl">Product Video (Up to 500MB Upload ya YouTube/MP4 URL)</label>
-            <div class="image-upload-row">
-              <input type="url" id="admVideoUrl" placeholder="YouTube ya MP4 video link..." />
-              <label class="upload-file-btn">
-                🎥 Video File
-                <input type="file" id="admVideoFile" accept="video/*" hidden />
-              </label>
-            </div>
-            <div id="admVideoStatus" class="status-msg"></div>
+        `).join("") : `<p style="text-align:center;padding:24px;color:var(--muted);">Wishlist khali hai.</p>`;
+        body.querySelectorAll("[data-open-prod]").forEach(el => {
+          el.addEventListener("click", e => {
+            if (e.target.dataset.removeWish) {
+              this.toggleWishlist(e.target.dataset.removeWish);
+              this.openInfoModal("wishlist");
+              return;
+            }
+            modal.classList.remove("open");
+            this.openProductDetails(el.dataset.openProd);
+          });
+        });
+      } else if (mode === "orders") {
+        title.textContent = `Order History (${this.state.orders.length})`;
+        body.innerHTML = this.state.orders.length ? this.state.orders.map(o => `
+          <div class="adm-info-box">
+            <strong>${o.id} • Rs. ${Number(o.total).toLocaleString()}</strong>
+            <div>${o.itemsCount} item(s) • ${escHtml(o.method)} • ${escHtml(o.date)}</div>
           </div>
+        `).join("") : `<p style="text-align:center;padding:24px;color:var(--muted);">Abhi tak koi order nahi hua.</p>`;
+      }
+      modal.classList.add("open");
+    },
 
-          <div id="admUploadStatus" class="status-msg"></div>
+    triggerInstall: async function () {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        this.showToast("Browser menu (⋮) se 'Add to Home screen' dabain!");
+      }
+    },
 
-          <div class="admin-form-actions">
-            <button type="submit" class="admin-primary-btn">Save Product</button>
-            <button type="button" class="admin-sec-btn" id="admResetBtn">Clear</button>
-          </div>
-        </form>
+    updateBadges: function () {
+      const cartQty = this.state.cart.reduce((s, x) => s + x.qty, 0);
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt("desktopCartCount", cartQty);
+      setTxt("mobileCartCount", cartQty);
+      setTxt("desktopWishCount", this.state.wishlist.length);
+      setTxt("desktopOrdersCount", this.state.orders.length);
+    },
 
-        <div class="admin-list-header">
-          <h4>All Products (<span id="admProductCount">0</span>)</h4>
-          <button id="admQuickDownloadBtn" class="admin-primary-btn" style="flex:none;padding:8px 14px;" type="button">⬇ Download products.json</button>
-        </div>
-        <div id="adminProductsList" class="admin-products-list"></div>
-      </div>
+    showToast: function (msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    },
 
-      <div class="admin-tab-content" id="exportTab">
-        <div class="adm-info-box">
-          <strong>Sab Products Ek Sath Download Karein:</strong>
-          <p>Is file mein aapke <b>purane aur naye saare products</b> shamil honge. Isay download karke GitHub par upload kar dein.</p>
-        </div>
-        <div class="admin-form">
-          <button type="button" id="admDownloadJsonBtn" class="admin-primary-btn">⬇ Download Full products.json</button>
-          <label class="admin-sec-btn" style="text-align:center;cursor:pointer;">
-            📂 Purani products.json Load Karein
-            <input type="file" id="admImportJsonFile" accept=".json,application/json" hidden />
-          </label>
-          <button type="button" id="admRestoreDefaultsBtn" class="admin-sec-btn" style="color:#ff6b6b;">↻ Reset Default Sample Products</button>
-        </div>
-      </div>
+    bindEvents: function () {
+      const handleSearch = val => {
+        this.state.searchQuery = val.trim();
+        this.renderProducts();
+      };
+      document.getElementById("desktopSearchInput")?.addEventListener("input", e => handleSearch(e.target.value));
+      document.getElementById("mobileSearchInput")?.addEventListener("input", e => handleSearch(e.target.value));
+      document.getElementById("desktopSearchBtn")?.addEventListener("click", () => {
+        handleSearch(document.getElementById("desktopSearchInput").value);
+        document.getElementById("productsSection")?.scrollIntoView({ behavior: "smooth" });
+      });
 
-      <div class="admin-tab-content" id="settingsTab">
-        <form id="storeSettingsForm" class="admin-form">
-          <div class="adm-media-box">
-            <label class="adm-lbl">Shop Now Ke Samnay Hero Video (Up to 500MB ya YouTube/MP4 URL)</label>
-            <div class="image-upload-row">
-              <input type="url" id="setHeroVideoUrl" placeholder="Hero MP4 ya YouTube video link..." />
-              <label class="upload-file-btn">
-                🎥 Video
-                <input type="file" id="setHeroVideoFile" accept="video/*" hidden />
-              </label>
-            </div>
-          </div>
-          <label class="adm-lbl">WhatsApp Order Number (92 ke sath)</label>
-          <input type="text" id="setWaNumber" value="923297104332" required />
-          <label class="adm-lbl">Easypaisa Number</label>
-          <input type="text" id="setEasypaisa" value="03297104332" required />
-          <label class="adm-lbl">JazzCash Number</label>
-          <input type="text" id="setJazzcash" value="03034340995" required />
-          <button type="submit" class="admin-primary-btn">Save Settings</button>
-        </form>
-        <div id="settingsStatusMsg" class="status-msg" style="margin-top:8px;"></div>
-      </div>
-    </div>
-  </div>
+      document.getElementById("sortSelect")?.addEventListener("change", e => {
+        this.state.sortBy = e.target.value;
+        this.renderProducts();
+      });
 
-  <div id="toast" class="toast"></div>
+      document.getElementById("heroShopBtn")?.addEventListener("click", () => {
+        document.getElementById("productsSection")?.scrollIntoView({ behavior: "smooth" });
+      });
 
-  <script src="app.js?v=14"></script>
-  <script src="admin.js?v=14"></script>
-</body>
-</html>
+      document.getElementById("heroMuteBtn")?.addEventListener("click", () => {
+        const v = document.getElementById("heroPromoVideo");
+        v.muted = !v.muted;
+        document.getElementById("heroMuteBtn").textContent = v.muted ? "🔇" : "🔊";
+      });
+
+      document.getElementById("productsGrid")?.addEventListener("click", e => {
+        const wishId = e.target.closest("[data-wish]")?.dataset.wish;
+        if (wishId) { e.stopPropagation(); this.toggleWishlist(wishId); return; }
+
+        const buyId = e.target.closest("[data-buy]")?.dataset.buy;
+        if (buyId) { e.stopPropagation(); this.addToCart(buyId); this.openCart(); return; }
+
+        const addId = e.target.closest("[data-add]")?.dataset.add;
+        if (addId) { e.stopPropagation(); this.addToCart(addId); return; }
+
+        const cardId = e.target.closest(".product-card")?.dataset.id;
+        if (cardId) this.openProductDetails(cardId);
+      });
+
+      document.getElementById("closeProductModal")?.addEventListener("click", () => {
+        document.getElementById("productModal").classList.remove("open");
+        document.getElementById("detailMediaStage").innerHTML = `<img id="detailImage" src="" alt="" />`;
+      });
+      document.getElementById("detailWishBtn")?.addEventListener("click", () => {
+        if (activeDetailProduct) this.toggleWishlist(activeDetailProduct.id);
+      });
+      document.getElementById("detailAddToCartBtn")?.addEventListener("click", () => {
+        if (activeDetailProduct) this.addToCart(activeDetailProduct.id, selectedColor, selectedSize);
+      });
+      document.getElementById("detailQuickWaBtn")?.addEventListener("click", () => {
+        if (activeDetailProduct) {
+          this.addToCart(activeDetailProduct.id, selectedColor, selectedSize);
+          document.getElementById("productModal").classList.remove("open");
+          this.openCart();
+        }
+      });
+      document.getElementById("shareProductBtn")?.addEventListener("click", () => {
+        if (!activeDetailProduct) return;
+        const text = `${activeDetailProduct.title} - Rs. ${activeDetailProduct.price} on kk.store`;
+        if (navigator.share) navigator.share({ title: activeDetailProduct.title, text, url: location.href }).catch(() => {});
+        else { navigator.clipboard?.writeText(`${text} ${location.href}`); this.showToast("Link copied!"); }
+      });
+
+      document.getElementById("desktopCartBtn")?.addEventListener("click", () => this.openCart());
+      document.getElementById("mobileCartBtn")?.addEventListener("click", () => this.openCart());
+      document.getElementById("closeCartModal")?.addEventListener("click", () => document.getElementById("cartModal").classList.remove("open"));
+      document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+        this.state.cart = [];
+        safeLsSet("kk_cart", []);
+        this.updateBadges();
+        this.openCart();
+      });
+      document.getElementById("cartItemsList")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-qty-idx]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.qtyIdx);
+        const diff = Number(btn.dataset.diff);
+        if (!this.state.cart[idx]) return;
+        this.state.cart[idx].qty += diff;
+        if (this.state.cart[idx].qty <= 0) this.state.cart.splice(idx, 1);
+        safeLsSet("kk_cart", this.state.cart);
+        this.updateBadges();
+        this.openCart();
+      });
+      document.querySelectorAll(".copy-num-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          navigator.clipboard?.writeText(btn.dataset.copy);
+          this.showToast(`Copied: ${btn.dataset.copy}`);
+        });
+      });
+      document.getElementById("waSubmitBtn")?.addEventListener("click", () => this.submitOrderWhatsApp());
+
+      document.getElementById("menuToggleBtn")?.addEventListener("click", () => this.openInfoModal("menu"));
+      document.getElementById("desktopWishlistBtn")?.addEventListener("click", () => this.openInfoModal("wishlist"));
+      document.getElementById("desktopOrdersBtn")?.addEventListener("click", () => this.openInfoModal("orders"));
+      document.getElementById("closeInfoModal")?.addEventListener("click", () => document.getElementById("infoModal").classList.remove("open"));
+      document.getElementById("downloadAppBtn")?.addEventListener("click", () => this.triggerInstall());
+      document.getElementById("mobileStripInstallBtn")?.addEventListener("click", () => this.triggerInstall());
+      document.getElementById("heroAppBtn")?.addEventListener("click", () => this.triggerInstall());
+
+      document.querySelectorAll(".mobile-bottom-nav .nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mobile-bottom-nav .nav-item").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const nav = btn.dataset.nav;
+          if (nav === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+          else if (nav === "search") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(() => document.getElementById("mobileSearchInput")?.focus(), 200);
+          } else if (nav === "wishlist") this.openInfoModal("wishlist");
+          else if (nav === "orders") this.openInfoModal("orders");
+        });
+      });
+
+      // Strictly 10-Tap Secret Admin Trigger on "kk.store"
+      let taps = 0;
+      let tapTimer = null;
+      document.getElementById("brandLogo")?.addEventListener("click", () => {
+        taps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { taps = 0; }, 2500);
+        if (taps >= 10) {
+          taps = 0;
+          clearTimeout(tapTimer);
+          window.openAdminPanel?.();
+        }
+      });
+
+      document.querySelectorAll(".modal-overlay").forEach(overlay => {
+        overlay.addEventListener("click", e => {
+          if (e.target === overlay) overlay.classList.remove("open");
+        });
+      });
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    window.kkApp.init();
+  });
+})();
