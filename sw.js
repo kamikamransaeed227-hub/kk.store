@@ -1,10 +1,10 @@
-const CACHE_NAME = "kk-store-v11";
+const CACHE_NAME = "kk-store-v14";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=11",
-  "./app.js?v=11",
-  "./admin.js?v=11",
+  "./style.css?v=14",
+  "./app.js?v=14",
+  "./admin.js?v=14",
   "./manifest.json",
   "./icon.svg"
 ];
@@ -59,3 +59,4 @@ self.addEventListener("fetch", event => {
     })()
   );
 });
+```
