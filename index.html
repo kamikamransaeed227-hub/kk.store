@@ -1,17 +1,898 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#04150f" />
-  <title>kk.store — Luxury Online Shopping</title>
+  <meta name="theme-color" content="#03120c" />
+  <title>KK.STORE — Shop Smart • Live Better</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338ff8c'/%3E%3Cstop offset='1' stop-color='%23047a35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 18h8l5 22h22l5-15H23' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='48' r='4' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='48' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="kk.store" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <meta name="apple-mobile-web-app-title" content="KK.STORE" />
+  <style>
+    :root {
+      --bg: #02110a;
+      --bg-deep: #010704;
+      --surface: #061d14;
+      --surface-2: #0a2a1d;
+      --primary: #28ff87;
+      --primary-dark: #0ec966;
+      --gold: #f0d77d;
+      --text: #f4fdf8;
+      --muted: #93bfb0;
+      --border: rgba(40, 255, 135, 0.34);
+      --glow: 0 0 26px rgba(40, 255, 135, 0.36);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body, button, a, input, select, .brand-wrap, .product-card, .cat-pill {
+      touch-action: manipulation;
+    }
+
+    svg { pointer-events: none; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(40, 255, 135, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(14, 201, 102, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #041910 0%, var(--bg) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      padding-bottom: 92px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #020b07; }
+    ::-webkit-scrollbar-thumb { background: #176944; border-radius: 999px; }
+
+    /* Top Strip */
+    .top-promo-bar {
+      background: #020c07;
+      border-bottom: 1px solid rgba(40, 255, 135, 0.16);
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+    .top-promo-bar span { color: var(--gold); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(3, 18, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 4px;
+    }
+    .brand-icon-svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 12px rgba(40, 255, 135, 0.7));
+    }
+    .brand-text {
+      font-size: 1.42rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(40, 255, 135, 0.25);
+    }
+    .brand-text span { color: var(--primary); }
+
+    .desktop-search {
+      display: none;
+      flex: 1;
+      max-width: 530px;
+      background: rgba(2, 14, 9, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 3px;
+      box-shadow: inset 0 0 14px rgba(40, 255, 135, 0.1), 0 0 14px rgba(40, 255, 135, 0.1);
+    }
+    .desktop-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      outline: none;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .desktop-search input::placeholder { color: var(--muted); }
+    .desktop-search button {
+      background: linear-gradient(180deg, #54ff9f 0%, var(--primary-dark) 100%);
+      color: #021a0d;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(40, 255, 135, 0.45);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+
+    .download-app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(40, 255, 135, 0.12);
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(40, 255, 135, 0.25);
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 12px rgba(40, 255, 135, 0.35); }
+
+    .badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--primary);
+      color: #021a0d;
+      font-size: 10px;
+      font-weight: 900;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    .cart-pill-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(180deg, #54ff9f 0%, var(--primary-dark) 100%);
+      color: #021a0d;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--glow);
+    }
+
+    .mobile-search-wrap { padding: 0 14px 10px; }
+    .mobile-search-wrap input {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #020e08;
+      color: var(--text);
+      outline: none;
+      font-size: 0.88rem;
+    }
+
+    .app-install-strip {
+      max-width: 1320px;
+      margin: 8px 14px 0;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #062115 0%, #0b3322 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-install-strip strong { font-size: 0.84rem; color: #fff; }
+    .app-install-strip small { display: block; color: var(--muted); font-size: 0.72rem; }
+    .strip-btn {
+      background: linear-gradient(180deg, #54ff9f 0%, var(--primary-dark) 100%);
+      color: #021a0d;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .main-container { max-width: 1320px; margin: 0 auto; padding: 12px 14px; }
+
+    /* HERO BANNER WITH NEON LIGHT BEAMS & 3D PODIUM */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 58%, rgba(40, 255, 135, 0.45) 0%, rgba(14, 165, 82, 0.2) 34%, transparent 62%),
+        linear-gradient(118deg, #03150d 0%, #072919 42%, #0a3c24 72%, #04180f 100%);
+      border: 1px solid var(--primary);
+      border-radius: 24px;
+      padding: 18px 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 28px rgba(40, 255, 135, 0.25);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: 12%;
+      width: 260px;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(40, 255, 135, 0.14), transparent);
+      transform: rotate(26deg);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; flex: 1; min-width: 0; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(4, 24, 15, 0.78);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 9px;
+      box-shadow: 0 0 12px rgba(40, 255, 135, 0.25);
+    }
+    .hero-content h1 {
+      font-size: 1.55rem;
+      line-height: 1.08;
+      margin-bottom: 7px;
+      color: #fff;
+      font-weight: 900;
+    }
+    .hero-content h1 span {
+      color: #46ff96;
+      text-shadow: 0 0 22px rgba(40, 255, 135, 0.55);
+    }
+    .hero-content p {
+      font-size: 0.8rem;
+      color: #cde8dc;
+      margin-bottom: 14px;
+      line-height: 1.38;
+    }
+    .hero-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-shop-btn {
+      background: linear-gradient(180deg, #5cff9f 0%, #16cf68 100%);
+      color: #021a0d;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(40, 255, 135, 0.55);
+    }
+    .hero-secondary-btn {
+      background: rgba(2, 16, 10, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* 3D Glowing Podium Stage */
+    .hero-stage-wrap {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      width: 118px;
+      height: 118px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 60%, rgba(40, 255, 135, 0.25) 0%, #03120b 82%);
+      border: 1.5px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7), 0 0 24px rgba(40, 255, 135, 0.35);
+    }
+    .hero-podium-glow {
+      width: 112%;
+      height: 18px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #4fff9e 0%, #10b85b 55%, transparent 78%);
+      box-shadow: 0 0 24px rgba(40, 255, 135, 0.85);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hero-visual img { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.65)); }
+    .hero-visual video, .hero-visual iframe { width: 100%; height: 100%; object-fit: cover; border: none; }
+    .hero-mute-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(3, 15, 10, 0.88);
+      color: #fff;
+      font-size: 0.76rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* Categories */
+    .categories-section { margin: 16px 0 10px; border-bottom: 1px solid rgba(40, 255, 135, 0.16); padding-bottom: 12px; }
+    .categories-scroll { display: flex; gap: 9px; overflow-x: auto; scrollbar-width: none; }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #08271a 0%, #04170f 100%);
+      border: 1px solid rgba(40, 255, 135, 0.28);
+      cursor: pointer;
+      color: #e4f8ee;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .cat-pill.active {
+      background: linear-gradient(180deg, #5cff9f 0%, #14ce67 100%);
+      color: #021a0d;
+      border-color: #82ffba;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(40, 255, 135, 0.55);
+    }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; gap: 10px; flex-wrap: wrap; }
+    .section-header h2 { font-size: 1.18rem; color: #fff; display: flex; align-items: center; gap: 7px; font-weight: 900; }
+    .section-header h2 span { color: var(--primary); text-shadow: 0 0 12px rgba(40, 255, 135, 0.6); }
+    .sub-count-wrap { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .sub-count { font-size: 0.76rem; color: var(--muted); }
+    .sync-pill-btn {
+      background: rgba(40, 255, 135, 0.14);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-controls select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #82ffba;
+      background: linear-gradient(180deg, #5cff9f 0%, #14ce67 100%);
+      color: #021a0d;
+      font-weight: 900;
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(40, 255, 135, 0.4);
+    }
+    .filter-controls select option {
+      background: #041910;
+      color: #ffffff;
+    }
+
+    /* DARAZ-STYLE UNIFORM GLOWING SPOTLIGHT PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #072217 0%, #03120b 100%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(40, 255, 135, 0.36);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(40, 255, 135, 0.38);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background:
+        radial-gradient(ellipse at 50% 94%, rgba(45, 255, 140, 0.72) 0%, rgba(16, 150, 75, 0.35) 45%, #04160e 82%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-bottom: 2px solid rgba(40, 255, 135, 0.55);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+    }
+    .discount-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: linear-gradient(180deg, #5cff9f 0%, #14ce67 100%);
+      color: #021a0d;
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 0 10px rgba(40, 255, 135, 0.5);
+    }
+    .video-tag {
+      position: absolute;
+      bottom: 7px;
+      left: 7px;
+      background: rgba(2, 16, 10, 0.9);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .card-wish-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(3, 15, 10, 0.72);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .card-wish-btn.wished { color: #ff5e7e; border-color: #ff5e7e; }
+
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.15em;
+    }
+    .card-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .card-price { font-size: 0.98rem; font-weight: 900; color: var(--primary); }
+    .card-old-price { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; }
+    .card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .card-stars { color: #f6c445; font-size: 0.72rem; font-weight: 700; }
+    .card-stars span { color: var(--muted); font-weight: 500; }
+    .card-cat { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .card-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .btn-buy-now {
+      flex: 1;
+      background: linear-gradient(180deg, #5cff9f 0%, var(--primary-dark) 100%);
+      color: #021a0d;
+      border: none;
+      padding: 8px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-add-cart {
+      flex: 1;
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      padding: 8px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .store-footer { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; }
+    .footer-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 0.74rem; font-weight: 700; }
+    .footer-heading { color: var(--primary); font-weight: 900; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .store-footer h3, .store-footer h4 { color: var(--primary); margin-bottom: 6px; }
+    .store-footer p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .copyright { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(40, 255, 135, 0.14); text-align: center; font-size: 0.74rem; color: var(--muted); }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      height: 60px;
+      background: #062116;
+      border: 1px solid var(--primary);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+      overflow: visible;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), var(--glow);
+      z-index: 70;
+    }
+    .nav-item { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 12px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-center-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid #03120c;
+      background: linear-gradient(180deg, #5cff9f 0%, var(--primary-dark) 100%);
+      color: #021a0d;
+      transform: translateY(-13px);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 75;
+      box-shadow: 0 6px 20px rgba(40, 255, 135, 0.55);
+    }
+    .mobile-cart-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #03120c;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-size: 10px;
+      font-weight: 900;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 8, 5, 0.9);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .product-detail-sheet {
+      width: 100%;
+      max-width: 920px;
+      max-height: 92dvh;
+      background: #061c14;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
+    .circle-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .detail-layout { display: grid; grid-template-columns: 1fr; flex: 1; }
+    .detail-stage { padding: 0 14px 12px; text-align: center; }
+    .detail-header-text { text-align: left; margin-bottom: 8px; }
+    .detail-header-text h2 { font-size: 1.25rem; color: #fff; }
+    .detail-header-text p { color: var(--primary); font-size: 0.84rem; font-weight: 700; }
+    .detail-media-stage {
+      min-height: 180px;
+      max-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 90%, rgba(40, 255, 135, 0.35) 0%, #03100a 75%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .detail-media-stage img {
+      max-width: 100%;
+      max-height: 195px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .detail-media-stage video, .detail-media-stage iframe {
+      width: 100%;
+      max-width: 360px;
+      height: 200px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .detail-thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .thumb-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #03100a;
+      padding: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .thumb-btn.active { border-color: var(--primary); box-shadow: var(--glow); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+
+    .detail-info-card {
+      background: #09241a;
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price-rating-row { display: flex; justify-content: space-between; align-items: center; }
+    .price-label { font-size: 0.76rem; color: var(--muted); }
+    .detail-price { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+    .detail-old-price { font-size: 0.84rem; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+    .rating-pill { background: rgba(40, 255, 135, 0.14); color: var(--gold); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+
+    .detail-block h4 { font-size: 0.85rem; margin-bottom: 5px; color: #fff; }
+    .detail-block p { font-size: 0.83rem; color: var(--muted); line-height: 1.45; white-space: pre-line; }
+    .swatch-list, .size-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch-pill, .size-pill { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: #03120c; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .swatch-pill.active, .size-pill.active { background: var(--primary); color: #021a0d; border-color: var(--primary); }
+
+    .detail-bottom-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .wish-square-btn { width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--border); background: #03120c; color: #fff; font-size: 1.25rem; cursor: pointer; }
+    .add-cart-pill { flex: 1; background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.5); border-radius: 14px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .wa-quick-btn { flex: 1; background: linear-gradient(180deg, #5cff9f 0%, var(--primary-dark) 100%); color: #021a0d; border: none; border-radius: 14px; font-weight: 900; font-size: 0.88rem; cursor: pointer; box-shadow: var(--glow); }
+
+    .cart-drawer, .admin-panel-box, .info-card-modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92dvh;
+      background: #071e15;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .admin-panel-box { max-width: 780px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+
+    .cart-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(40, 255, 135, 0.12); }
+    .cart-item img { width: 52px; height: 52px; object-fit: contain; background: #03100a; border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h5 { font-size: 0.88rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-info small { color: var(--muted); font-size: 0.75rem; }
+    .qty-controls { display: flex; align-items: center; gap: 5px; }
+    .qty-controls button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: #03120c; color: #fff; cursor: pointer; font-weight: 800; }
+    .remove-item-btn { background: rgba(255, 82, 82, 0.18) !important; color: #ff8a80 !important; border-color: rgba(255, 82, 82, 0.4) !important; }
+
+    .total-row { display: flex; justify-content: space-between; font-size: 1.08rem; margin: 12px 0; color: #fff; }
+    .total-row strong { color: var(--primary); }
+    .payment-methods { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .payment-methods h4 { font-size: 0.9rem; color: #fff; }
+    .pay-option { display: flex; align-items: flex-start; gap: 10px; padding: 10px; background: #03120c; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
+    .pay-box { flex: 1; }
+    .pay-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pay-box small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
+    .copy-num-btn { background: rgba(40, 255, 135, 0.16); color: var(--primary); border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+
+    .checkout-form, .admin-form { display: flex; flex-direction: column; gap: 9px; }
+    .checkout-form input, .admin-form input, .admin-form select, .admin-form textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #03100a;
+      outline: none;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+    .checkout-form input::placeholder, .admin-form input::placeholder { color: var(--muted); }
+    .wa-error-msg { background: rgba(255, 82, 82, 0.18); border: 1px solid #ff6b6b; color: #ffcdd2; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; }
+    .whatsapp-order-btn { background: linear-gradient(180deg, #5cff9f 0%, var(--primary-dark) 100%); color: #021a0d; border: none; padding: 14px; border-radius: 14px; font-weight: 900; font-size: 0.98rem; cursor: pointer; box-shadow: var(--glow); }
+    .wa-fallback-box { margin-top: 12px; padding: 12px; background: #03120c; border: 1px solid var(--primary); border-radius: 14px; text-align: center; }
+    .wa-fallback-box p { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .wa-direct-btn { display: block; background: #25d366; color: #021a0d; text-decoration: none; padding: 11px; border-radius: 12px; font-weight: 900; }
+
+    .info-menu-list { display: flex; flex-direction: column; gap: 8px; }
+    .info-menu-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #03120c;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .admin-tab { flex: 1; padding: 9px; border-radius: 12px; border: 1px solid var(--border); background: #03120c; color: var(--muted); font-weight: 700; cursor: pointer; }
+    .admin-tab.active { background: var(--primary); color: #021a0d; border-color: var(--primary); }
+    .admin-tab-content { display: none; }
+    .admin-tab-content.active { display: block; }
+    .adm-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .adm-info-box { background: #03120c; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; font-size: 0.84rem; line-height: 1.5; }
+    .adm-media-box { background: #04160f; padding: 10px; border-radius: 14px; border: 1px solid var(--border); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .image-upload-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .image-upload-row input { flex: 1; min-width: 140px; }
+    .upload-file-btn { background: rgba(40, 255, 135, 0.16); color: var(--primary); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .adm-thumbs-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .adm-thumb-item { position: relative; width: 62px; height: 62px; border-radius: 10px; border: 1px solid var(--border); background: #03100a; padding: 3px; }
+    .adm-thumb-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 7px; }
+    .adm-thumb-del { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: none; background: #e53935; color: #fff; font-size: 11px; cursor: pointer; }
+    .admin-form-actions { display: flex; gap: 8px; }
+    .admin-primary-btn { flex: 1; background: var(--primary); color: #021a0d; border: none; padding: 11px; border-radius: 12px; font-weight: 900; cursor: pointer; }
+    .admin-sec-btn { background: #03120c; color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .admin-list-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; gap: 8px; flex-wrap: wrap; }
+    .admin-products-list { max-height: 280px; overflow-y: auto; }
+    .admin-prod-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: #03120c; }
+    .admin-prod-row img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #071e15; }
+    .status-msg { font-size: 0.8rem; color: var(--primary); font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: #021a0d;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 250;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .desktop-only { display: none !important; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 36px; }
+      .mobile-only, .mobile-search-wrap, .mobile-bottom-nav { display: none !important; }
+      .desktop-only { display: flex !important; align-items: center; justify-content: center; }
+      .desktop-search { display: flex; }
+      .hero-card { padding: 34px 44px; }
+      .hero-content h1 { font-size: 2.85rem; }
+      .hero-visual { width: 340px; height: 215px; border-radius: 22px; }
+      .hero-podium-glow { height: 26px; margin-top: -10px; }
+      .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+      .card-title { font-size: 0.88rem; }
+      .card-price { font-size: 1.04rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .detail-layout { grid-template-columns: 1fr 1.1fr; align-items: stretch; }
+      .detail-media-stage { min-height: 240px; max-height: 300px; }
+      .detail-media-stage img { max-height: 260px; }
+      .detail-info-card { border-radius: 22px 0 0 22px; border-top: none; border-left: 1px solid var(--border); }
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+      #cartModal.open { justify-content: flex-end; padding: 0; }
+      #cartModal .cart-drawer {
+        height: 100vh;
+        max-height: 100vh;
+        max-width: 440px;
+        border-radius: 24px 0 0 24px;
+        padding: 22px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -25,14 +906,30 @@
     <div class="header-inner">
       <div class="header-left">
         <button class="icon-btn mobile-only" id="menuToggleBtn" type="button" aria-label="Menu">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="15" y2="12"/>
             <line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
+
         <!-- 10-Tap Secret Admin Panel Trigger -->
-        <div id="brandLogo" class="brand-text" role="button" tabindex="0">kk<span>.store</span></div>
+        <div id="brandLogo" class="brand-wrap" role="button" tabindex="0">
+          <svg class="brand-icon-svg" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="kkLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#54ff9f"/>
+                <stop offset="1" stop-color="#048a3e"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#kkLogoGrad)"/>
+            <path d="M10 22h7M8 28h10M11 34h8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+            <path d="M16 17h6l4 21h22l4-14H24" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="29" cy="46" r="3.8" fill="#021a0d" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="44" cy="46" r="3.8" fill="#021a0d" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+          <div class="brand-text">KK<span>.STORE</span></div>
+        </div>
       </div>
 
       <div class="desktop-search">
@@ -41,7 +938,7 @@
       </div>
 
       <div class="header-actions">
-        <button id="downloadAppBtn" class="download-app-btn" type="button">
+        <button id="downloadAppBtn" class="download-app-btn install-trigger-btn" type="button">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -68,7 +965,7 @@
         </button>
 
         <button class="cart-pill-btn desktop-only" id="desktopCartBtn" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="9" cy="21" r="1"/>
             <circle cx="20" cy="21" r="1"/>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
@@ -79,14 +976,14 @@
     </div>
 
     <div class="mobile-search-wrap">
-      <input type="text" id="mobileSearchInput" placeholder="Search in kk.store..." />
+      <input type="text" id="mobileSearchInput" placeholder="Search watches, shoes, electronics..." />
     </div>
   </header>
 
-  <!-- Mobile App Install Strip -->
-  <div class="app-install-strip mobile-only">
+  <!-- Mobile App Install Strip (Auto-Hides when installed) -->
+  <div class="app-install-strip mobile-only install-trigger-btn">
     <div>
-      <strong>kk.store Official App</strong>
+      <strong>KK.STORE Official App</strong>
       <small>Install karein — 1-Click luxury shopping</small>
     </div>
     <button id="mobileStripInstallBtn" class="strip-btn" type="button">Install App</button>
@@ -94,23 +991,26 @@
 
   <!-- Main Storefront -->
   <main class="main-container">
-    <!-- Hero Banner + Video -->
+    <!-- Hero Banner + 3D Neon Podium + Video -->
     <section class="hero-section">
       <div class="hero-card">
         <div class="hero-content">
-          <span class="hero-tag">ULTRA-LUXURY COLLECTION</span>
-          <h1>Shop Better.<br>Live Smarter.</h1>
+          <span class="hero-tag">👑 ULTRA LUXURY COLLECTION</span>
+          <h1>Shop Better.<br><span>Live Smarter.</span></h1>
           <p>Watches, Shoes, Electronics &amp; Fashion with fast delivery across Pakistan.</p>
           <div class="hero-btns">
-            <button type="button" id="heroShopBtn" class="hero-shop-btn">SHOP NOW</button>
-            <button type="button" id="heroAppBtn" class="hero-secondary-btn mobile-only">Install App</button>
+            <button type="button" id="heroShopBtn" class="hero-shop-btn">Shop Now &gt;</button>
+            <button type="button" id="heroAppBtn" class="hero-secondary-btn mobile-only install-trigger-btn">Install App</button>
           </div>
         </div>
-        <div class="hero-visual" id="heroVisualBox">
-          <video id="heroPromoVideo" autoplay muted loop playsinline style="display:none;"></video>
-          <iframe id="heroPromoIframe" allow="autoplay; encrypted-media" allowfullscreen style="display:none;"></iframe>
-          <img id="heroShowcaseImg" src="" alt="Featured Product" />
-          <button type="button" id="heroMuteBtn" class="hero-mute-btn" style="display:none;" title="Mute/Unmute">🔇</button>
+        <div class="hero-stage-wrap">
+          <div class="hero-visual" id="heroVisualBox">
+            <video id="heroPromoVideo" autoplay muted loop playsinline style="display:none;"></video>
+            <iframe id="heroPromoIframe" allow="autoplay; encrypted-media" allowfullscreen style="display:none;"></iframe>
+            <img id="heroShowcaseImg" src="" alt="" style="display:none;" onerror="this.style.display='none'" />
+            <button type="button" id="heroMuteBtn" class="hero-mute-btn" style="display:none;" title="Mute/Unmute">🔇</button>
+          </div>
+          <div class="hero-podium-glow"></div>
         </div>
       </div>
     </section>
@@ -123,7 +1023,7 @@
     <!-- Products Section -->
     <section class="section-header" id="productsSection">
       <div>
-        <h2 id="currentCategoryTitle">Featured Collection</h2>
+        <h2 id="currentCategoryTitle"><span>★</span> Featured Collection</h2>
         <span class="sub-count" id="productCountText">Loading...</span>
       </div>
       <div class="filter-controls">
@@ -147,17 +1047,17 @@
       </div>
       <div class="footer-grid">
         <div>
-          <h3>kk.store</h3>
+          <h3>KK.STORE</h3>
           <p>Pakistan's luxury multi-category store. Instant WhatsApp checkout &amp; verified quality products.</p>
         </div>
         <div>
           <h4>Accepted Payments</h4>
-          <p><strong>Easypaisa:</strong> 03297104332</p>
-          <p><strong>JazzCash:</strong> 03034340995</p>
+          <p><strong>Easypaisa:</strong> <span id="footerEp">03297104332</span></p>
+          <p><strong>JazzCash:</strong> <span id="footerJc">03034340995</span></p>
           <p><strong>Cash on Delivery (COD)</strong> Available</p>
         </div>
       </div>
-      <p class="copyright">© 2026 kk.store — All Rights Reserved</p>
+      <p class="copyright">© 2026 KK.STORE — All Rights Reserved</p>
     </footer>
   </main>
 
@@ -289,9 +1189,9 @@
             <div class="pay-box">
               <div class="pay-top">
                 <strong>Easypaisa</strong>
-                <button type="button" class="copy-num-btn" data-copy="03297104332">Copy: 03297104332</button>
+                <button type="button" class="copy-num-btn" id="epCopyBtn" data-copy="03297104332">Copy: 03297104332</button>
               </div>
-              <small>Send payment to <b>03297104332</b> &amp; enter TID below</small>
+              <small>Send payment to <b id="epNumText">03297104332</b> &amp; enter TID below</small>
             </div>
           </label>
 
@@ -300,9 +1200,9 @@
             <div class="pay-box">
               <div class="pay-top">
                 <strong>JazzCash</strong>
-                <button type="button" class="copy-num-btn" data-copy="03034340995">Copy: 03034340995</button>
+                <button type="button" class="copy-num-btn" id="jcCopyBtn" data-copy="03034340995">Copy: 03034340995</button>
               </div>
-              <small>Send payment to <b>03034340995</b> &amp; enter TID below</small>
+              <small>Send payment to <b id="jcNumText">03034340995</b> &amp; enter TID below</small>
             </div>
           </label>
 
@@ -344,13 +1244,13 @@
     </div>
   </div>
 
-  <!-- ADMIN PANEL MODAL (10 Taps on "kk.store") -->
+  <!-- ADMIN PANEL MODAL (Strictly 10 Taps on "KK.STORE") -->
   <div class="modal-overlay" id="adminModal">
     <div class="admin-panel-box">
       <div class="drawer-header">
         <div>
-          <h3>kk.store Admin Panel</h3>
-          <small>Photos, 150MB Videos, Hero Video &amp; Download products.json</small>
+          <h3>KK.STORE Admin Panel</h3>
+          <small>Photos, Videos, Hero Video &amp; Download products.json</small>
         </div>
         <button class="circle-icon-btn" id="closeAdminModal" type="button">✕</button>
       </div>
@@ -377,7 +1277,7 @@
                 <option value="Electronics">Electronics</option>
                 <option value="Fashion">Fashion</option>
                 <option value="Watches">Watches</option>
-                <option value="Home">Home &amp; Living</option>
+                <option value="Home">Home</option>
                 <option value="Beauty">Beauty</option>
                 <option value="Sports">Sports</option>
               </select>
@@ -406,7 +1306,7 @@
           </div>
 
           <div class="adm-media-box">
-            <label class="adm-lbl">Photos (Bahut sari photos laga sakte hain)</label>
+            <label class="adm-lbl">Photos (Jitni marzi photos lagayein)</label>
             <div class="image-upload-row">
               <input type="url" id="admPhotoUrlInput" placeholder="Photo URL paste karein..." />
               <button type="button" id="admAddPhotoUrlBtn" class="admin-sec-btn">+ URL</button>
@@ -419,7 +1319,7 @@
           </div>
 
           <div class="adm-media-box">
-            <label class="adm-lbl">Product Video (Up to 150MB Upload ya URL)</label>
+            <label class="adm-lbl">Product Video (YouTube/MP4 URL ya Video File)</label>
             <div class="image-upload-row">
               <input type="url" id="admVideoUrl" placeholder="YouTube ya MP4 video link..." />
               <label class="upload-file-btn">
@@ -447,8 +1347,8 @@
 
       <div class="admin-tab-content" id="exportTab">
         <div class="adm-info-box">
-          <strong>Sab Products Ek Sath Download Karein:</strong>
-          <p>Is file mein aapke <b>purane aur naye saare products</b> shamil honge. Isay download karke GitHub par upload kar dein.</p>
+          <strong>Sab Products + Hero Video Ek Sath Download Karein:</strong>
+          <p>Is <b>products.json</b> file mein aapke saare products aur Hero Video/Settings shamil honge. Isay GitHub par upload karte hi har mobile aur PC par sab ko dikhega!</p>
         </div>
         <div class="admin-form">
           <button type="button" id="admDownloadJsonBtn" class="admin-primary-btn">⬇ Download Full products.json</button>
@@ -463,14 +1363,15 @@
       <div class="admin-tab-content" id="settingsTab">
         <form id="storeSettingsForm" class="admin-form">
           <div class="adm-media-box">
-            <label class="adm-lbl">Shop Now Ke Samnay Hero Video (Up to 150MB ya URL)</label>
+            <label class="adm-lbl">Hero Video (YouTube/MP4 URL ya File — Download ke sath sab ko dikhegi)</label>
             <div class="image-upload-row">
-              <input type="url" id="setHeroVideoUrl" placeholder="Hero MP4 ya YouTube video link..." />
+              <input type="text" id="setHeroVideoUrl" placeholder="YouTube ya MP4 video link paste karein..." />
               <label class="upload-file-btn">
                 🎥 Video
                 <input type="file" id="setHeroVideoFile" accept="video/*" hidden />
               </label>
             </div>
+            <small style="color:var(--muted);font-size:0.72rem;display:block;margin-top:5px;">Note: 4MB tak video file direct products.json mein save hokar sab ko dikhti hai. Bari video sab ko dikhane ke liye YouTube/MP4 link paste karein.</small>
           </div>
           <label class="adm-lbl">WhatsApp Order Number (92 ke sath)</label>
           <input type="text" id="setWaNumber" value="923297104332" required />
@@ -487,7 +1388,1274 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="app.js?v=11"></script>
-  <script src="admin.js?v=11"></script>
+  <script>
+  (function () {
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "kk-101",
+        title: "Ultra Run Pro Shoes",
+        category: "Shoes",
+        price: 4500,
+        oldPrice: 6200,
+        rating: 4.9,
+        reviews: 128,
+        colors: ["Mint/White", "Jet Black", "Sky Blue"],
+        sizes: ["7", "8", "8.5", "9", "10"],
+        desc: "Built for speed and endurance. Superior cushioning & breathability.",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><path d='M30 110 C60 115, 160 115, 210 95 C220 90, 215 118, 195 122 C135 130, 55 128, 25 118 Z' fill='%2328ff87'/><path d='M35 108 L65 65 L98 78 C125 88, 160 68, 195 82 L208 96 C165 112, 75 112, 35 108 Z' fill='%23ffffff' stroke='%230d3b2e' stroke-width='4'/></svg>"
+      },
+      {
+        id: "kk-103",
+        title: "kk Pro ANC Wireless Earbuds",
+        category: "Electronics",
+        price: 2850,
+        oldPrice: 4000,
+        rating: 4.7,
+        reviews: 210,
+        colors: ["Emerald", "White", "Matte Black"],
+        sizes: ["Standard"],
+        desc: "Active noise cancellation, 36-hour battery backup & deep bass.",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='50' y='35' width='100' height='90' rx='26' fill='%230d3b2e'/><rect x='50' y='35' width='100' height='30' rx='15' fill='%2328ff87'/><circle cx='100' cy='88' r='6' fill='%23ffffff'/></svg>"
+      },
+      {
+        id: "kk-104",
+        title: "AMOLED Smart Watch Series 9",
+        category: "Watches",
+        price: 5400,
+        oldPrice: 7500,
+        rating: 4.9,
+        reviews: 165,
+        colors: ["Dark Green", "Silver", "Black"],
+        sizes: ["44mm", "46mm"],
+        desc: "Bluetooth calling, heart rate monitor, waterproof IP68.",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='80' y='12' width='40' height='136' rx='10' fill='%230d3b2e'/><rect x='62' y='40' width='76' height='80' rx='20' fill='%2318231f' stroke='%2328ff87' stroke-width='4'/><text x='100' y='86' font-size='20' font-weight='bold' text-anchor='middle' fill='%2328ff87'>12:45</text></svg>"
+      },
+      {
+        id: "kk-106",
+        title: "LED Touch Desk Lamp & Organizer",
+        category: "Home",
+        price: 1750,
+        oldPrice: 2400,
+        rating: 4.7,
+        reviews: 53,
+        colors: ["White", "Mint"],
+        sizes: ["Standard"],
+        desc: "Eye-care rechargeable LED lamp with 3 brightness levels.",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='60' y='122' width='80' height='16' rx='8' fill='%230d3b2e'/><path d='M95 122 L95 55 L135 45' stroke='%2328ff87' stroke-width='8' fill='none' stroke-linecap='round'/><rect x='115' y='35' width='40' height='14' rx='7' fill='%230d3b2e'/></svg>"
+      }
+    ];
+
+    const CATEGORIES = [
+      { key: "All", label: "⊞ All Categories" },
+      { key: "Shoes", label: "👟 Shoes" },
+      { key: "Electronics", label: "🖥 Electronics" },
+      { key: "Fashion", label: "👕 Fashion" },
+      { key: "Watches", label: "⌚ Watches" },
+      { key: "Home", label: "🏠 Home" },
+      { key: "Beauty", label: "✨ Beauty" },
+      { key: "Sports", label: "⚽ Sports" }
+    ];
+
+    const DB_NAME = "kk_store_db";
+    const STORE_NAME = "kv";
+    let dbPromise = null;
+    let deferredInstallPrompt = null;
+    let activeDetailProduct = null;
+    let selectedColor = "";
+    let selectedSize = "";
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise(resolve => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+              req.result.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+      return dbPromise;
+    }
+
+    async function idbGet(key) {
+      const db = await openDB();
+      if (!db) return null;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function idbSet(key, val) {
+      const db = await openDB();
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    function safeLsGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeLsSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function getYoutubeEmbed(url) {
+      if (!url) return "";
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&rel=0` : "";
+    }
+
+    function getProductImages(p) {
+      const raw = [p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean);
+      return Array.from(new Set(raw));
+    }
+
+    function escHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function isAppInstalled() {
+      return window.matchMedia("(display-mode: standalone)").matches ||
+             window.navigator.standalone === true ||
+             localStorage.getItem("kk_pwa_installed") === "1";
+    }
+
+    function hideInstallUI() {
+      document.querySelectorAll(".install-trigger-btn").forEach(el => {
+        el.style.setProperty("display", "none", "important");
+      });
+    }
+
+    function parseCatalogPayload(data) {
+      if (Array.isArray(data)) return { products: data, settings: null };
+      if (data && Array.isArray(data.products)) {
+        return { products: data.products, settings: data.settings || null };
+      }
+      return { products: [], settings: null };
+    }
+
+    window.kkApp = {
+      DEFAULT_PRODUCTS,
+      idbGet,
+      idbSet,
+      state: {
+        products: [],
+        cart: [],
+        wishlist: [],
+        orders: [],
+        currentCategory: "All",
+        searchQuery: "",
+        sortBy: "featured",
+        settings: {
+          whatsapp: "923297104332",
+          easypaisa: "03297104332",
+          jazzcash: "03034340995",
+          heroVideo: ""
+        }
+      },
+
+      init: async function () {
+        this.registerPWA();
+        if (isAppInstalled()) hideInstallUI();
+
+        this.state.settings = { ...this.state.settings, ...safeLsGet("kk_settings", {}) };
+        this.state.cart = safeLsGet("kk_cart", []);
+        this.state.wishlist = safeLsGet("kk_wishlist", []);
+        this.state.orders = safeLsGet("kk_orders", []);
+
+        this.updateBadges();
+        this.applySettingsUI();
+        this.renderCategories();
+        this.bindEvents();
+
+        await this.loadProductsFast();
+        this.renderHeroMedia();
+      },
+
+      registerPWA: function () {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+        window.addEventListener("beforeinstallprompt", e => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (localStorage.getItem("kk_pwa_installed") === "1") {
+            localStorage.removeItem("kk_pwa_installed");
+          }
+        });
+        window.addEventListener("appinstalled", () => {
+          deferredInstallPrompt = null;
+          localStorage.setItem("kk_pwa_installed", "1");
+          hideInstallUI();
+          this.showToast("✓ KK.STORE App Installed!");
+        });
+        if (navigator.getInstalledRelatedApps) {
+          navigator.getInstalledRelatedApps().then(apps => {
+            if (apps && apps.length > 0) hideInstallUI();
+          }).catch(() => {});
+        }
+      },
+
+      loadProductsFast: async function () {
+        const adminEdited = localStorage.getItem("kk_admin_edited") === "v17";
+        const cachedIdb = await idbGet("kk_products");
+        const cachedLs = safeLsGet("kk_products", null);
+        const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
+
+        if (localData && localData.length) {
+          this.state.products = localData;
+          this.renderProducts();
+          if (adminEdited) return;
+        }
+
+        try {
+          const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            const raw = await res.json();
+            const parsed = parseCatalogPayload(raw);
+            if (parsed.settings) {
+              this.state.settings = { ...this.state.settings, ...parsed.settings };
+              safeLsSet("kk_settings", this.state.settings);
+              this.applySettingsUI();
+            }
+            if (parsed.products.length) {
+              this.state.products = parsed.products;
+              await idbSet("kk_products", parsed.products);
+              this.renderProducts();
+              this.renderHeroMedia();
+              return;
+            }
+          }
+        } catch {}
+
+        if (!this.state.products.length) {
+          this.state.products = [...DEFAULT_PRODUCTS];
+          this.renderProducts();
+        }
+      },
+
+      syncFromGitHub: async function () {
+        this.showToast("Syncing store...");
+        try {
+          const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("Fetch failed");
+          const raw = await res.json();
+          const parsed = parseCatalogPayload(raw);
+          if (parsed.products.length) {
+            localStorage.removeItem("kk_admin_edited");
+            if (parsed.settings) {
+              this.state.settings = { ...this.state.settings, ...parsed.settings };
+              safeLsSet("kk_settings", this.state.settings);
+              this.applySettingsUI();
+            }
+            this.state.products = parsed.products;
+            await idbSet("kk_products", parsed.products);
+            this.renderProducts();
+            this.renderHeroMedia();
+            this.showToast(`✓ Synced ${parsed.products.length} products!`);
+            return;
+          }
+        } catch {
+          this.showToast("Online products.json load nahi ho saki");
+        }
+      },
+
+      saveProducts: async function (products) {
+        this.state.products = products;
+        localStorage.setItem("kk_admin_edited", "v17");
+        await idbSet("kk_products", products);
+        try {
+          const json = JSON.stringify(products);
+          if (json.length < 2500000) localStorage.setItem("kk_products", json);
+          else localStorage.removeItem("kk_products");
+        } catch {}
+        this.renderProducts();
+        this.renderHeroMedia();
+      },
+
+      saveSettings: async function (newSettings) {
+        this.state.settings = { ...this.state.settings, ...newSettings };
+        safeLsSet("kk_settings", this.state.settings);
+        this.applySettingsUI();
+        this.renderHeroMedia();
+      },
+
+      applySettingsUI: function () {
+        const s = this.state.settings;
+        const ep = s.easypaisa || "03297104332";
+        const jc = s.jazzcash || "03034340995";
+        const elEpBtn = document.getElementById("epCopyBtn");
+        const elJcBtn = document.getElementById("jcCopyBtn");
+        if (elEpBtn) { elEpBtn.dataset.copy = ep; elEpBtn.textContent = `Copy: ${ep}`; }
+        if (elJcBtn) { elJcBtn.dataset.copy = jc; elJcBtn.textContent = `Copy: ${jc}`; }
+        if (document.getElementById("epNumText")) document.getElementById("epNumText").textContent = ep;
+        if (document.getElementById("jcNumText")) document.getElementById("jcNumText").textContent = jc;
+        if (document.getElementById("footerEp")) document.getElementById("footerEp").textContent = ep;
+        if (document.getElementById("footerJc")) document.getElementById("footerJc").textContent = jc;
+      },
+
+      renderHeroMedia: async function () {
+        const videoEl = document.getElementById("heroPromoVideo");
+        const iframeEl = document.getElementById("heroPromoIframe");
+        const imgEl = document.getElementById("heroShowcaseImg");
+        const muteBtn = document.getElementById("heroMuteBtn");
+        if (!videoEl || !iframeEl || !imgEl) return;
+
+        videoEl.style.display = "none";
+        iframeEl.style.display = "none";
+        imgEl.style.display = "none";
+        if (muteBtn) muteBtn.style.display = "none";
+
+        const hv = (this.state.settings.heroVideo || "").trim();
+        const yt = getYoutubeEmbed(hv);
+
+        if (yt) {
+          iframeEl.src = yt;
+          iframeEl.style.display = "block";
+          return;
+        }
+
+        if (hv) {
+          let src = hv;
+          if (hv.startsWith("idb://")) {
+            const blob = await idbGet(hv);
+            if (blob) src = URL.createObjectURL(blob);
+            else src = "";
+          }
+          if (src) {
+            videoEl.src = src;
+            videoEl.muted = true;
+            videoEl.style.display = "block";
+            if (muteBtn) {
+              muteBtn.style.display = "block";
+              muteBtn.textContent = "🔇";
+            }
+            videoEl.play().catch(() => {});
+            return;
+          }
+        }
+
+        const firstProd = this.state.products[0];
+        const imgs = firstProd ? getProductImages(firstProd) : [];
+        if (imgs[0]) {
+          imgEl.src = imgs[0];
+          imgEl.style.display = "block";
+        }
+      },
+
+      renderCategories: function () {
+        const bar = document.getElementById("categoryBar");
+        if (!bar) return;
+        bar.innerHTML = CATEGORIES.map(c => `
+          <button type="button" class="cat-pill ${this.state.currentCategory === c.key ? "active" : ""}" data-category="${c.key}">
+            ${c.label}
+          </button>
+        `).join("");
+
+        bar.querySelectorAll(".cat-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            this.state.currentCategory = btn.dataset.category;
+            this.renderCategories();
+            this.renderProducts();
+          });
+        });
+      },
+
+      renderProducts: function () {
+        const grid = document.getElementById("productsGrid");
+        const title = document.getElementById("currentCategoryTitle");
+        const countText = document.getElementById("productCountText");
+        if (!grid) return;
+
+        let list = [...this.state.products];
+
+        if (this.state.currentCategory !== "All") {
+          list = list.filter(p => (p.category || "").toLowerCase() === this.state.currentCategory.toLowerCase());
+        }
+        if (this.state.searchQuery) {
+          const q = this.state.searchQuery.toLowerCase();
+          list = list.filter(p =>
+            (p.title || "").toLowerCase().includes(q) ||
+            (p.category || "").toLowerCase().includes(q) ||
+            (p.desc || "").toLowerCase().includes(q)
+          );
+        }
+
+        if (this.state.sortBy === "low") list.sort((a, b) => Number(a.price) - Number(b.price));
+        else if (this.state.sortBy === "high") list.sort((a, b) => Number(b.price) - Number(a.price));
+        else if (this.state.sortBy === "rating") list.sort((a, b) => (b.rating || 5) - (a.rating || 5));
+
+        if (title) {
+          title.innerHTML = `<span>★</span> ${this.state.currentCategory === "All" ? "Featured Collection" : escHtml(this.state.currentCategory)}`;
+        }
+
+        if (countText) {
+          countText.innerHTML = `<span class="sub-count-wrap"><span>Best Deals. Best Quality. (${list.length} items)</span> <button type="button" id="syncProductsBtn" class="sync-pill-btn">↻ Sync</button></span>`;
+          document.getElementById("syncProductsBtn")?.addEventListener("click", () => this.syncFromGitHub());
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:34px 16px;color:var(--muted);">Koi product nahi mila! "Sync" ya doosri category try karein.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const price = Number(p.price) || 0;
+          const oldPrice = Number(p.oldPrice) || 0;
+          const discount = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+          const imgs = getProductImages(p);
+          const mainImg = imgs[0] || DEFAULT_PRODUCTS[0].image;
+          const wished = this.state.wishlist.includes(p.id);
+
+          return `
+            <article class="product-card" data-id="${escHtml(p.id)}">
+              <div class="card-media">
+                ${discount ? `<span class="discount-badge">-${discount}%</span>` : ""}
+                ${p.video ? `<span class="video-tag">▶ Video</span>` : ""}
+                <img src="${mainImg}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" />
+                <button type="button" class="card-wish-btn ${wished ? "wished" : ""}" data-wish="${escHtml(p.id)}" aria-label="Wishlist">${wished ? "♥" : "♡"}</button>
+              </div>
+              <div class="card-body">
+                <div class="card-title">${escHtml(p.title)}</div>
+                <div class="card-price-row">
+                  <span class="card-price">Rs. ${price.toLocaleString()}</span>
+                  ${oldPrice > price ? `<span class="card-old-price">Rs. ${oldPrice.toLocaleString()}</span>` : ""}
+                </div>
+                <div class="card-meta-row">
+                  <div class="card-stars">★ ${p.rating || 4.8} <span>(${p.reviews || 45})</span></div>
+                  <div class="card-cat">${escHtml(p.category)}</div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-buy-now" data-buy="${escHtml(p.id)}">BUY NOW</button>
+                  <button type="button" class="btn-add-cart" data-add="${escHtml(p.id)}">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      },
+
+      openProductDetails: async function (id) {
+        const p = this.state.products.find(x => x.id === id);
+        if (!p) return;
+        activeDetailProduct = p;
+
+        const imgs = getProductImages(p);
+        const colors = p.colors?.length ? p.colors : ["Standard"];
+        const sizes = p.sizes?.length ? p.sizes : ["Standard"];
+        selectedColor = colors[0];
+        selectedSize = sizes[0];
+
+        document.getElementById("detailTitle").textContent = p.title;
+        document.getElementById("detailCategory").textContent = p.category;
+        document.getElementById("detailPrice").textContent = `Rs. ${Number(p.price).toLocaleString()}`;
+        document.getElementById("detailOldPrice").textContent = p.oldPrice && Number(p.oldPrice) > Number(p.price)
+          ? `Rs. ${Number(p.oldPrice).toLocaleString()}` : "";
+        document.getElementById("detailRating").textContent = `★ ${p.rating || 4.8} (${p.reviews || 45})`;
+        document.getElementById("detailDesc").textContent = p.desc || "Premium verified quality product with fast delivery.";
+
+        const wishBtn = document.getElementById("detailWishBtn");
+        const wished = this.state.wishlist.includes(p.id);
+        wishBtn.textContent = wished ? "♥" : "♡";
+        wishBtn.style.color = wished ? "#ff5e7e" : "#fff";
+
+        const colorWrap = document.getElementById("detailColors");
+        colorWrap.innerHTML = colors.map((c, i) => `<button type="button" class="swatch-pill ${i === 0 ? "active" : ""}">${escHtml(c)}</button>`).join("");
+        colorWrap.querySelectorAll(".swatch-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            colorWrap.querySelectorAll(".swatch-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedColor = btn.textContent;
+          });
+        });
+
+        const sizeWrap = document.getElementById("detailSizes");
+        sizeWrap.innerHTML = sizes.map((s, i) => `<button type="button" class="size-pill ${i === 0 ? "active" : ""}">${escHtml(s)}</button>`).join("");
+        sizeWrap.querySelectorAll(".size-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            sizeWrap.querySelectorAll(".size-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedSize = btn.textContent;
+          });
+        });
+
+        const stage = document.getElementById("detailMediaStage");
+        const thumbs = document.getElementById("detailThumbs");
+        const showImage = src => {
+          stage.innerHTML = `<img id="detailImage" src="${src}" alt="${escHtml(p.title)}" />`;
+        };
+        const showVideo = async vid => {
+          const yt = getYoutubeEmbed(vid);
+          if (yt) {
+            stage.innerHTML = `<iframe src="${yt}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          } else {
+            let src = vid;
+            if (vid.startsWith("idb://")) {
+              const blob = await idbGet(vid);
+              if (blob) src = URL.createObjectURL(blob);
+            }
+            stage.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+          }
+        };
+
+        showImage(imgs[0] || DEFAULT_PRODUCTS[0].image);
+        let thumbHtml = imgs.map((src, i) => `
+          <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-type="img" data-idx="${i}">
+            <img src="${src}" alt="" />
+          </button>
+        `).join("");
+        if (p.video) {
+          thumbHtml += `<button type="button" class="thumb-btn" data-type="vid">▶ Video</button>`;
+        }
+        thumbs.innerHTML = thumbHtml;
+        thumbs.querySelectorAll(".thumb-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            thumbs.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (btn.dataset.type === "vid") showVideo(p.video);
+            else showImage(imgs[Number(btn.dataset.idx)]);
+          });
+        });
+
+        document.getElementById("productModal").classList.add("open");
+      },
+
+      addToCart: function (id, color = "Default", size = "Standard") {
+        const p = this.state.products.find(x => x.id === id);
+        if (!p) return;
+        const cVal = color === "Default" ? (p.colors?.[0] || "Standard") : color;
+        const sVal = size === "Default" ? (p.sizes?.[0] || "Standard") : size;
+        const key = `${p.id}|${cVal}|${sVal}`;
+        const existing = this.state.cart.find(x => x.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          this.state.cart.push({
+            key,
+            id: p.id,
+            title: p.title,
+            price: Number(p.price),
+            image: getProductImages(p)[0] || "",
+            color: cVal,
+            size: sVal,
+            qty: 1
+          });
+        }
+        safeLsSet("kk_cart", this.state.cart);
+        this.updateBadges();
+        this.showToast("Added to Cart!");
+      },
+
+      openCart: function () {
+        const list = document.getElementById("cartItemsList");
+        const totalEl = document.getElementById("cartTotalAmount");
+        document.getElementById("waFallbackBox").style.display = "none";
+        document.getElementById("waErrorMsg").style.display = "none";
+
+        if (!this.state.cart.length) {
+          list.innerHTML = `<p style="text-align:center;padding:22px;color:var(--muted);">Aapka cart khali hai!</p>`;
+          totalEl.textContent = "Rs. 0";
+        } else {
+          let total = 0;
+          list.innerHTML = this.state.cart.map((item, idx) => {
+            total += item.price * item.qty;
+            return `
+              <div class="cart-item">
+                <img src="${item.image}" alt="" />
+                <div class="cart-item-info">
+                  <h5>${escHtml(item.title)}</h5>
+                  <small>${escHtml(item.color)} / ${escHtml(item.size)} • Rs. ${item.price.toLocaleString()}</small>
+                </div>
+                <div class="qty-controls">
+                  <button type="button" data-qty-idx="${idx}" data-diff="-1">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-qty-idx="${idx}" data-diff="1">+</button>
+                  <button type="button" class="remove-item-btn" data-qty-idx="${idx}" data-diff="-999">✕</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+          totalEl.textContent = `Rs. ${total.toLocaleString()}`;
+        }
+        document.getElementById("cartModal").classList.add("open");
+      },
+
+      submitOrderWhatsApp: function () {
+        const errBox = document.getElementById("waErrorMsg");
+        if (!this.state.cart.length) {
+          errBox.textContent = "Pehlay kam az kam 1 product cart mein add karein!";
+          errBox.style.display = "block";
+          return;
+        }
+
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const address = document.getElementById("custAddress").value.trim();
+        const tid = document.getElementById("custTid").value.trim();
+        const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || "Cash on Delivery";
+
+        if (!name || !phone || !address) {
+          errBox.textContent = "Name, Phone Number aur Delivery Address likhna zaroori hai!";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+
+        let total = 0;
+        const itemsText = this.state.cart.map((i, idx) => {
+          total += i.price * i.qty;
+          return `${idx + 1}. ${i.title} (${i.color}/${i.size}) x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`;
+        }).join("\n");
+
+        const msg = `*NEW ORDER — KK.STORE*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Payment:* ${method}${tid ? ` (TID: ${tid})` : ""}\n\n*Products:*\n${itemsText}\n\n*Total Payable:* Rs. ${total.toLocaleString()}`;
+
+        const waNum = (this.state.settings.whatsapp || "923297104332").replace(/\D/g, "");
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+
+        this.state.orders.unshift({
+          id: `ORD-${Date.now().toString().slice(-5)}`,
+          date: new Date().toLocaleDateString(),
+          total,
+          method,
+          itemsCount: this.state.cart.reduce((s, x) => s + x.qty, 0)
+        });
+        safeLsSet("kk_orders", this.state.orders);
+        this.updateBadges();
+
+        document.getElementById("waDirectLink").href = waUrl;
+        document.getElementById("waFallbackBox").style.display = "block";
+        document.getElementById("waCopyOrderBtn").onclick = () => {
+          navigator.clipboard?.writeText(msg);
+          this.showToast("Order message copied!");
+        };
+        window.open(waUrl, "_blank");
+      },
+
+      toggleWishlist: function (id) {
+        if (this.state.wishlist.includes(id)) {
+          this.state.wishlist = this.state.wishlist.filter(x => x !== id);
+          this.showToast("Removed from Wishlist");
+        } else {
+          this.state.wishlist.push(id);
+          this.showToast("Saved to Wishlist ♥");
+        }
+        safeLsSet("kk_wishlist", this.state.wishlist);
+        this.updateBadges();
+        this.renderProducts();
+        if (activeDetailProduct?.id === id) {
+          const w = this.state.wishlist.includes(id);
+          const btn = document.getElementById("detailWishBtn");
+          btn.textContent = w ? "♥" : "♡";
+          btn.style.color = w ? "#ff5e7e" : "#fff";
+        }
+      },
+
+      openInfoModal: function (mode) {
+        const title = document.getElementById("infoModalTitle");
+        const body = document.getElementById("infoModalBody");
+        const modal = document.getElementById("infoModal");
+
+        if (mode === "menu") {
+          title.textContent = "KK.STORE Menu";
+          body.innerHTML = `
+            <div class="info-menu-list">
+              <button type="button" class="info-menu-btn" id="menuSyncBtn">
+                <span>↻ Sync Latest Products</span><span>→</span>
+              </button>
+              <button type="button" class="info-menu-btn" id="menuWishlistBtn">
+                <span>♥ My Wishlist (${this.state.wishlist.length})</span><span>→</span>
+              </button>
+              <button type="button" class="info-menu-btn" id="menuOrdersBtn">
+                <span>📦 My Orders (${this.state.orders.length})</span><span>→</span>
+              </button>
+              ${!isAppInstalled() ? `<button type="button" class="info-menu-btn install-trigger-btn" id="menuInstallBtn"><span>📲 Install KK.STORE App</span><span>→</span></button>` : ""}
+            </div>
+          `;
+          document.getElementById("menuSyncBtn").onclick = () => {
+            modal.classList.remove("open");
+            this.syncFromGitHub();
+          };
+          document.getElementById("menuWishlistBtn").onclick = () => this.openInfoModal("wishlist");
+          document.getElementById("menuOrdersBtn").onclick = () => this.openInfoModal("orders");
+          document.getElementById("menuInstallBtn")?.addEventListener("click", () => this.triggerInstall());
+        } else if (mode === "wishlist") {
+          title.textContent = `My Wishlist (${this.state.wishlist.length})`;
+          const wishedProds = this.state.products.filter(p => this.state.wishlist.includes(p.id));
+          body.innerHTML = wishedProds.length ? wishedProds.map(p => `
+            <div class="cart-item" style="cursor:pointer;" data-open-prod="${escHtml(p.id)}">
+              <img src="${getProductImages(p)[0] || ""}" alt="" />
+              <div class="cart-item-info">
+                <h5>${escHtml(p.title)}</h5>
+                <small>Rs. ${Number(p.price).toLocaleString()}</small>
+              </div>
+              <button type="button" class="admin-sec-btn" data-remove-wish="${escHtml(p.id)}">Remove</button>
+            </div>
+          `).join("") : `<p style="text-align:center;padding:24px;color:var(--muted);">Wishlist khali hai.</p>`;
+          body.querySelectorAll("[data-open-prod]").forEach(el => {
+            el.addEventListener("click", e => {
+              if (e.target.dataset.removeWish) {
+                this.toggleWishlist(e.target.dataset.removeWish);
+                this.openInfoModal("wishlist");
+                return;
+              }
+              modal.classList.remove("open");
+              this.openProductDetails(el.dataset.openProd);
+            });
+          });
+        } else if (mode === "orders") {
+          title.textContent = `Order History (${this.state.orders.length})`;
+          body.innerHTML = this.state.orders.length ? this.state.orders.map(o => `
+            <div class="adm-info-box">
+              <strong>${o.id} • Rs. ${Number(o.total).toLocaleString()}</strong>
+              <div>${o.itemsCount} item(s) • ${escHtml(o.method)} • ${escHtml(o.date)}</div>
+            </div>
+          `).join("") : `<p style="text-align:center;padding:24px;color:var(--muted);">Abhi tak koi order nahi hua.</p>`;
+        }
+        modal.classList.add("open");
+      },
+
+      triggerInstall: async function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            localStorage.setItem("kk_pwa_installed", "1");
+            hideInstallUI();
+          }
+          deferredInstallPrompt = null;
+        } else {
+          this.showToast("Browser menu (⋮) se 'Add to Home screen / Install App' dabain!");
+        }
+      },
+
+      updateBadges: function () {
+        const cartQty = this.state.cart.reduce((s, x) => s + x.qty, 0);
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt("desktopCartCount", cartQty);
+        setTxt("mobileCartCount", cartQty);
+        setTxt("desktopWishCount", this.state.wishlist.length);
+        setTxt("desktopOrdersCount", this.state.orders.length);
+      },
+
+      showToast: function (msg) {
+        const t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+      },
+
+      bindEvents: function () {
+        const handleSearch = val => {
+          this.state.searchQuery = val.trim();
+          this.renderProducts();
+        };
+        document.getElementById("desktopSearchInput")?.addEventListener("input", e => handleSearch(e.target.value));
+        document.getElementById("mobileSearchInput")?.addEventListener("input", e => handleSearch(e.target.value));
+        document.getElementById("desktopSearchBtn")?.addEventListener("click", () => {
+          handleSearch(document.getElementById("desktopSearchInput").value);
+          document.getElementById("productsSection")?.scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("sortSelect")?.addEventListener("change", e => {
+          this.state.sortBy = e.target.value;
+          this.renderProducts();
+        });
+
+        document.getElementById("heroShopBtn")?.addEventListener("click", () => {
+          document.getElementById("productsSection")?.scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("heroMuteBtn")?.addEventListener("click", () => {
+          const v = document.getElementById("heroPromoVideo");
+          v.muted = !v.muted;
+          document.getElementById("heroMuteBtn").textContent = v.muted ? "🔇" : "🔊";
+        });
+
+        document.getElementById("productsGrid")?.addEventListener("click", e => {
+          const wishId = e.target.closest("[data-wish]")?.dataset.wish;
+          if (wishId) { e.stopPropagation(); this.toggleWishlist(wishId); return; }
+
+          const buyId = e.target.closest("[data-buy]")?.dataset.buy;
+          if (buyId) { e.stopPropagation(); this.addToCart(buyId); this.openCart(); return; }
+
+          const addId = e.target.closest("[data-add]")?.dataset.add;
+          if (addId) { e.stopPropagation(); this.addToCart(addId); return; }
+
+          const cardId = e.target.closest(".product-card")?.dataset.id;
+          if (cardId) this.openProductDetails(cardId);
+        });
+
+        document.getElementById("closeProductModal")?.addEventListener("click", () => {
+          document.getElementById("productModal").classList.remove("open");
+          document.getElementById("detailMediaStage").innerHTML = `<img id="detailImage" src="" alt="" />`;
+        });
+        document.getElementById("detailWishBtn")?.addEventListener("click", () => {
+          if (activeDetailProduct) this.toggleWishlist(activeDetailProduct.id);
+        });
+        document.getElementById("detailAddToCartBtn")?.addEventListener("click", () => {
+          if (activeDetailProduct) this.addToCart(activeDetailProduct.id, selectedColor, selectedSize);
+        });
+        document.getElementById("detailQuickWaBtn")?.addEventListener("click", () => {
+          if (activeDetailProduct) {
+            this.addToCart(activeDetailProduct.id, selectedColor, selectedSize);
+            document.getElementById("productModal").classList.remove("open");
+            this.openCart();
+          }
+        });
+        document.getElementById("shareProductBtn")?.addEventListener("click", () => {
+          if (!activeDetailProduct) return;
+          const text = `${activeDetailProduct.title} - Rs. ${activeDetailProduct.price} on KK.STORE`;
+          if (navigator.share) navigator.share({ title: activeDetailProduct.title, text, url: location.href }).catch(() => {});
+          else { navigator.clipboard?.writeText(`${text} ${location.href}`); this.showToast("Link copied!"); }
+        });
+
+        document.getElementById("desktopCartBtn")?.addEventListener("click", () => this.openCart());
+        document.getElementById("mobileCartBtn")?.addEventListener("click", () => this.openCart());
+        document.getElementById("closeCartModal")?.addEventListener("click", () => document.getElementById("cartModal").classList.remove("open"));
+        document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+          this.state.cart = [];
+          safeLsSet("kk_cart", []);
+          this.updateBadges();
+          this.openCart();
+        });
+        document.getElementById("cartItemsList")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-qty-idx]");
+          if (!btn) return;
+          const idx = Number(btn.dataset.qtyIdx);
+          const diff = Number(btn.dataset.diff);
+          if (!this.state.cart[idx]) return;
+          this.state.cart[idx].qty += diff;
+          if (this.state.cart[idx].qty <= 0) this.state.cart.splice(idx, 1);
+          safeLsSet("kk_cart", this.state.cart);
+          this.updateBadges();
+          this.openCart();
+        });
+        document.querySelectorAll(".copy-num-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.preventDefault();
+            navigator.clipboard?.writeText(btn.dataset.copy);
+            this.showToast(`Copied: ${btn.dataset.copy}`);
+          });
+        });
+        document.getElementById("waSubmitBtn")?.addEventListener("click", () => this.submitOrderWhatsApp());
+
+        document.getElementById("menuToggleBtn")?.addEventListener("click", () => this.openInfoModal("menu"));
+        document.getElementById("desktopWishlistBtn")?.addEventListener("click", () => this.openInfoModal("wishlist"));
+        document.getElementById("desktopOrdersBtn")?.addEventListener("click", () => this.openInfoModal("orders"));
+        document.getElementById("closeInfoModal")?.addEventListener("click", () => document.getElementById("infoModal").classList.remove("open"));
+        document.getElementById("downloadAppBtn")?.addEventListener("click", () => this.triggerInstall());
+        document.getElementById("mobileStripInstallBtn")?.addEventListener("click", () => this.triggerInstall());
+        document.getElementById("heroAppBtn")?.addEventListener("click", () => this.triggerInstall());
+
+        document.querySelectorAll(".mobile-bottom-nav .nav-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".mobile-bottom-nav .nav-item").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const nav = btn.dataset.nav;
+            if (nav === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+            else if (nav === "search") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              setTimeout(() => document.getElementById("mobileSearchInput")?.focus(), 200);
+            } else if (nav === "wishlist") this.openInfoModal("wishlist");
+            else if (nav === "orders") this.openInfoModal("orders");
+          });
+        });
+
+        // Strictly 10-Tap Secret Admin Trigger on "KK.STORE"
+        let taps = 0;
+        let tapTimer = null;
+        document.getElementById("brandLogo")?.addEventListener("click", () => {
+          taps++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { taps = 0; }, 2500);
+          if (taps >= 10) {
+            taps = 0;
+            clearTimeout(tapTimer);
+            window.openAdminPanel?.();
+          }
+        });
+
+        document.querySelectorAll(".modal-overlay").forEach(overlay => {
+          overlay.addEventListener("click", e => {
+            if (e.target === overlay) overlay.classList.remove("open");
+          });
+        });
+      }
+    };
+
+    /* ================= ADMIN MODULE ================= */
+    let adminMedia = { images: [], video: "" };
+    let tempHeroVideo = "";
+    const MAX_EMBED_VIDEO_BYTES = 4 * 1024 * 1024;
+    const MAX_IDB_VIDEO_BYTES = 500 * 1024 * 1024;
+
+    window.openAdminPanel = function () {
+      loadSettingsForm();
+      renderAdminProducts();
+      document.getElementById("adminModal").classList.add("open");
+    };
+
+    function initAdmin() {
+      document.getElementById("closeAdminModal")?.addEventListener("click", () => {
+        document.getElementById("adminModal").classList.remove("open");
+      });
+
+      document.querySelectorAll(".admin-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      document.getElementById("admAddPhotoUrlBtn")?.addEventListener("click", () => {
+        const input = document.getElementById("admPhotoUrlInput");
+        const url = input.value.trim();
+        if (!url) return;
+        adminMedia.images.push(url);
+        input.value = "";
+        renderAdmPhotoThumbs();
+      });
+
+      document.getElementById("admImageFiles")?.addEventListener("change", async e => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        document.getElementById("admUploadStatus").textContent = "Photos tayyar ho rahi hain...";
+        for (const file of files) {
+          adminMedia.images.push(await fileToCompressedBase64(file));
+        }
+        renderAdmPhotoThumbs();
+        document.getElementById("admUploadStatus").textContent = `✓ ${files.length} photo(s) added!`;
+        e.target.value = "";
+      });
+
+      document.getElementById("admVideoUrl")?.addEventListener("input", e => {
+        adminMedia.video = e.target.value.trim();
+      });
+
+      document.getElementById("admVideoFile")?.addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size <= MAX_EMBED_VIDEO_BYTES) {
+          document.getElementById("admVideoStatus").textContent = "Embedding video in products.json...";
+          adminMedia.video = await fileToDataUrl(file);
+          document.getElementById("admVideoUrl").value = "(Embedded Video Ready)";
+          document.getElementById("admVideoStatus").textContent = "✓ Video saved (Download ke sath sab ko dikhegi)!";
+        } else if (file.size <= MAX_IDB_VIDEO_BYTES) {
+          document.getElementById("admVideoStatus").textContent = "Saving large video...";
+          const vidKey = `idb://vid-${Date.now()}`;
+          if (await window.kkApp.idbSet(vidKey, file)) {
+            adminMedia.video = vidKey;
+            const mb = (file.size / (1024 * 1024)).toFixed(1);
+            document.getElementById("admVideoUrl").value = `(Saved ${mb}MB Video)`;
+            document.getElementById("admVideoStatus").textContent = `✓ ${mb}MB saved on this device! Sab ko dikhane ke liye YouTube/MP4 link use karein.`;
+          }
+        } else {
+          document.getElementById("admVideoStatus").textContent = "500MB se bari video ke liye YouTube/MP4 link paste karein.";
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("setHeroVideoUrl")?.addEventListener("input", e => {
+        tempHeroVideo = e.target.value.trim();
+      });
+
+      document.getElementById("setHeroVideoFile")?.addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size <= MAX_EMBED_VIDEO_BYTES) {
+          document.getElementById("settingsStatusMsg").textContent = "Embedding Hero Video...";
+          tempHeroVideo = await fileToDataUrl(file);
+          document.getElementById("setHeroVideoUrl").value = "(Hero Video Ready for Download)";
+          await window.kkApp.saveSettings({ ...window.kkApp.state.settings, heroVideo: tempHeroVideo });
+          document.getElementById("settingsStatusMsg").textContent = "✓ Hero Video saved! Ab Download products.json karke GitHub par daal dein.";
+          window.kkApp.showToast("Hero Video Live!");
+        } else if (file.size <= MAX_IDB_VIDEO_BYTES) {
+          document.getElementById("settingsStatusMsg").textContent = "Saving Large Hero Video...";
+          const vidKey = `idb://hero-${Date.now()}`;
+          if (await window.kkApp.idbSet(vidKey, file)) {
+            tempHeroVideo = vidKey;
+            const mb = (file.size / (1024 * 1024)).toFixed(1);
+            document.getElementById("setHeroVideoUrl").value = `(Saved ${mb}MB Local Video)`;
+            await window.kkApp.saveSettings({ ...window.kkApp.state.settings, heroVideo: tempHeroVideo });
+            document.getElementById("settingsStatusMsg").textContent = `✓ ${mb}MB Hero Video saved on this device! Sab ko dikhane ke liye YouTube/MP4 link paste karein.`;
+            window.kkApp.showToast("Hero Video Live!");
+          }
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("adminProductForm")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const editId = document.getElementById("editProductId").value;
+        const products = [...window.kkApp.state.products];
+        const uniqueImgs = Array.from(new Set(adminMedia.images.filter(Boolean)));
+        const mainImg = uniqueImgs[0] || window.kkApp.DEFAULT_PRODUCTS[0].image;
+
+        const item = cleanProductMedia({
+          id: editId || `kk-${Date.now()}`,
+          title: document.getElementById("admTitle").value.trim(),
+          category: document.getElementById("admCategory").value,
+          price: Number(document.getElementById("admPrice").value),
+          oldPrice: Number(document.getElementById("admOldPrice").value) || null,
+          colors: document.getElementById("admColors").value.split(",").map(s => s.trim()).filter(Boolean),
+          sizes: document.getElementById("admSizes").value.split(",").map(s => s.trim()).filter(Boolean),
+          desc: document.getElementById("admDesc").value.trim(),
+          image: mainImg,
+          images: uniqueImgs.slice(1),
+          video: adminMedia.video || "",
+          rating: 4.9,
+          reviews: 65
+        });
+
+        if (editId) {
+          const idx = products.findIndex(p => p.id === editId);
+          if (idx !== -1) products[idx] = { ...products[idx], ...item };
+        } else {
+          products.unshift(item);
+        }
+
+        await window.kkApp.saveProducts(products);
+        renderAdminProducts();
+        resetAdminForm();
+        document.getElementById("admUploadStatus").textContent = "✓ Product saved! GitHub ke liye Download dabain.";
+        window.kkApp.showToast("Product Saved!");
+      });
+
+      document.getElementById("admResetBtn")?.addEventListener("click", resetAdminForm);
+      document.getElementById("admDownloadJsonBtn")?.addEventListener("click", downloadProductsJson);
+      document.getElementById("admQuickDownloadBtn")?.addEventListener("click", downloadProductsJson);
+
+      document.getElementById("admImportJsonFile")?.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          try {
+            const raw = JSON.parse(ev.target.result);
+            const parsed = parseCatalogPayload(raw);
+            if (parsed.settings) await window.kkApp.saveSettings(parsed.settings);
+            if (parsed.products.length) {
+              await window.kkApp.saveProducts(parsed.products.map(cleanProductMedia));
+              renderAdminProducts();
+              window.kkApp.showToast(`Loaded ${parsed.products.length} products!`);
+            }
+          } catch {
+            window.kkApp.showToast("Invalid JSON file!");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("admRestoreDefaultsBtn")?.addEventListener("click", async () => {
+        if (!confirm("Reset to default sample products?")) return;
+        await window.kkApp.saveProducts([...window.kkApp.DEFAULT_PRODUCTS]);
+        renderAdminProducts();
+        window.kkApp.showToast("Defaults restored!");
+      });
+
+      document.getElementById("storeSettingsForm")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const urlField = document.getElementById("setHeroVideoUrl").value.trim();
+        if (!urlField.startsWith("(Saved") && !urlField.startsWith("(Hero Video") && !urlField.startsWith("(Large")) {
+          tempHeroVideo = urlField;
+        }
+        await window.kkApp.saveSettings({
+          whatsapp: document.getElementById("setWaNumber").value.trim(),
+          easypaisa: document.getElementById("setEasypaisa").value.trim(),
+          jazzcash: document.getElementById("setJazzcash").value.trim(),
+          heroVideo: tempHeroVideo
+        });
+        document.getElementById("settingsStatusMsg").textContent = "✓ Settings & Hero Video Saved! Ab Download products.json kar lein.";
+        window.kkApp.showToast("Settings Updated!");
+      });
+    }
+
+    function loadSettingsForm() {
+      const s = window.kkApp.state.settings;
+      tempHeroVideo = s.heroVideo || "";
+      document.getElementById("setHeroVideoUrl").value =
+        tempHeroVideo.startsWith("idb://") ? "(Saved Local Video)" :
+        tempHeroVideo.startsWith("data:video") ? "(Hero Video Embedded)" : tempHeroVideo;
+      document.getElementById("setWaNumber").value = s.whatsapp || "923297104332";
+      document.getElementById("setEasypaisa").value = s.easypaisa || "03297104332";
+      document.getElementById("setJazzcash").value = s.jazzcash || "03034340995";
+    }
+
+    function cleanProductMedia(p) {
+      const uniqueImgs = Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean)));
+      const cleaned = { ...p, image: uniqueImgs[0] || "" };
+      if (uniqueImgs.length > 1) cleaned.images = uniqueImgs.slice(1);
+      else delete cleaned.images;
+      return cleaned;
+    }
+
+    function downloadProductsJson() {
+      const s = { ...window.kkApp.state.settings };
+      if (s.heroVideo && s.heroVideo.startsWith("idb://")) s.heroVideo = "";
+      const optimizedProducts = window.kkApp.state.products.map(p => {
+        const c = cleanProductMedia(p);
+        if (c.video && c.video.startsWith("idb://")) c.video = "";
+        return c;
+      });
+      const payload = { settings: s, products: optimizedProducts };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      window.kkApp.showToast("products.json (Products + Hero Video) downloaded!");
+    }
+
+    function renderAdmPhotoThumbs() {
+      const wrap = document.getElementById("admPhotosPreviewList");
+      if (!wrap) return;
+      wrap.innerHTML = adminMedia.images.map((src, i) => `
+        <div class="adm-thumb-item">
+          <img src="${src}" alt="" />
+          <button type="button" class="adm-thumb-del" onclick="removeAdmPhoto(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeAdmPhoto = function (idx) {
+      adminMedia.images.splice(idx, 1);
+      renderAdmPhotoThumbs();
+    };
+
+    function resetAdminForm() {
+      document.getElementById("adminProductForm").reset();
+      document.getElementById("editProductId").value = "";
+      adminMedia = { images: [], video: "" };
+      renderAdmPhotoThumbs();
+      document.getElementById("admVideoStatus").textContent = "";
+    }
+
+    function renderAdminProducts() {
+      const list = window.kkApp.state.products;
+      document.getElementById("admProductCount").textContent = list.length;
+      document.getElementById("adminProductsList").innerHTML = list.map(p => {
+        const thumb = p.image || (p.images && p.images[0]) || "";
+        return `
+          <div class="admin-prod-row">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <img src="${thumb}" alt="" />
+              <div style="overflow:hidden;">
+                <strong style="font-size:0.86rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.title)}</strong>
+                <div style="font-size:0.74rem;color:#8eb7a7;">${escHtml(p.category)} • Rs. ${Number(p.price).toLocaleString()}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="admin-sec-btn" type="button" onclick="editAdminProduct('${escHtml(p.id)}')">Edit</button>
+              <button class="admin-sec-btn" type="button" style="color:#ff6b6b;" onclick="deleteAdminProduct('${escHtml(p.id)}')">Del</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.editAdminProduct = function (id) {
+      const p = window.kkApp.state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("admTitle").value = p.title;
+      document.getElementById("admCategory").value = p.category;
+      document.getElementById("admPrice").value = p.price;
+      document.getElementById("admOldPrice").value = p.oldPrice || "";
+      document.getElementById("admColors").value = (p.colors || []).join(", ");
+      document.getElementById("admSizes").value = (p.sizes || []).join(", ");
+      document.getElementById("admDesc").value = p.desc || "";
+      adminMedia.images = Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean)));
+      adminMedia.video = p.video || "";
+      document.getElementById("admVideoUrl").value =
+        adminMedia.video.startsWith("idb://") ? "(Saved Large Video)" :
+        adminMedia.video.startsWith("data:video") ? "(Embedded Video)" : adminMedia.video;
+      renderAdmPhotoThumbs();
+      document.getElementById("admTitle").focus();
+    };
+
+    window.deleteAdminProduct = async function (id) {
+      if (!confirm("Delete this product?")) return;
+      await window.kkApp.saveProducts(window.kkApp.state.products.filter(p => p.id !== id));
+      renderAdminProducts();
+      window.kkApp.showToast("Product Deleted!");
+    };
+
+    function fileToDataUrl(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileToCompressedBase64(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 600;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.kkApp.init();
+      initAdmin();
+    });
+  })();
+  </script>
 </body>
 </html>
