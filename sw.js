@@ -1,10 +1,17 @@
-const CACHE_NAME = "kk-store-v3";
+const CACHE_NAME = "kk-store-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./icon-48.png",
+  "./icon-96.png",
+  "./icon-144.png",
+  "./icon-180.png",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-256.png",
+  "./icon-512.png",
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -26,6 +33,19 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === "navigate") return caches.match("./index.html");
+        return Response.error();
+      })
   );
 });
