@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KK.STORE — Shop Smart • Live Better",
+  "name": "KK.STORE",
   "short_name": "KK.STORE",
-  "description": "Ultra-Luxury Watches, Shoes, Jeans, Kapray & Electronics across Pakistan.",
+  "description": "Shop Smart • Live Better — Ultra-Luxury Watches, Shoes, Jeans, Kapray & Electronics.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
