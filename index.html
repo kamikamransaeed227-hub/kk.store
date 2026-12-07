@@ -19,7 +19,7 @@
     });
   </script>
   <link rel="manifest" href="manifest.json" />
-  <link id="favIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234dff97'/%3E%3Cstop offset='.5' stop-color='%2307a84b'/%3E%3Cstop offset='1' stop-color='%23023d1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='484' height='484' rx='102' fill='none' stroke='%23b5ffd4' stroke-width='8' opacity='.65'/%3E%3Crect x='195' y='64' width='92' height='80' rx='10' fill='%2320eb68' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M222 64c0-28 40-28 40 0' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='275' y='84' width='76' height='66' rx='10' fill='%23fff'/%3E%3Cpath d='M295 84c0-22 36-22 36 0' fill='none' stroke='%23078c3e' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M86 122h58l36 142h202l36-116H160' fill='%23024d22' fill-opacity='.75' stroke='%23fff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M78 168h64M64 196h84M88 224h66' stroke='%23b5ffd4' stroke-width='9' stroke-linecap='round'/%3E%3Ctext x='278' y='244' font-size='108' font-weight='900' font-style='italic' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EKK%3C/text%3E%3Ccircle cx='212' cy='298' r='22' fill='%23023d1b' stroke='%23fff' stroke-width='9'/%3E%3Ccircle cx='350' cy='298' r='22' fill='%23023d1b' stroke='%23fff' stroke-width='9'/%3E%3Ctext x='256' y='390' font-size='82' font-weight='900' font-style='italic' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EKK.STORE%3C/text%3E%3Ctext x='256' y='440' font-size='28' font-weight='700' font-style='italic' text-anchor='middle' fill='%23e8fff2' font-family='Arial,sans-serif'%3EShop Smart • Live Better%3C/text%3E%3C/svg%3E" />
+  <link id="favIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234dff97'/%3E%3Cstop offset='.5' stop-color='%2307a84b'/%3E%3Cstop offset='1' stop-color='%23023d1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='484' height='484' rx='102' fill='none' stroke='%23b5ffd4' stroke-width='8' opacity='.65'/%3E%3Ctext x='256' y='295' font-size='170' font-weight='900' font-style='italic' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EKK%3C/text%3E%3C/svg%3E" />
   <link id="appleIconLink" rel="apple-touch-icon" href="icon.svg" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,52 +34,56 @@
     ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#020b07}::-webkit-scrollbar-thumb{background:#176944;border-radius:999px}
     .top-promo-bar{background:#020c07;border-bottom:1px solid rgba(40,255,135,.16);text-align:center;padding:6px 10px;font-size:.7rem;font-weight:700;letter-spacing:.8px}
     .top-promo-bar span{color:var(--gold)}
-    .site-header{position:sticky;top:0;z-index:50;background:rgba(3,18,11,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.45)}
-    .header-inner{max-width:1320px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .header-left{display:flex;align-items:center;gap:8px}
-    .brand-wrap{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:2px 4px}
-    .brand-icon-svg{width:34px;height:34px;border-radius:10px;filter:drop-shadow(0 0 10px rgba(40,255,135,.7))}
-    .brand-text{font-size:1.34rem;font-weight:900;letter-spacing:.5px;color:#fff}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(3,18,11,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+    .header-inner{max-width:1320px;margin:0 auto;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .header-left{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .brand-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:2px 2px}
+    .brand-icon-svg{width:30px;height:30px;border-radius:9px;filter:drop-shadow(0 0 10px rgba(40,255,135,.7));flex-shrink:0}
+    .brand-text{font-size:1.18rem;font-weight:900;letter-spacing:.4px;color:#fff;white-space:nowrap}
     .brand-text span{color:var(--primary)}
-    .desktop-search{display:none;flex:1;max-width:500px;background:rgba(2,14,9,.9);border:1px solid var(--border);border-radius:999px;overflow:hidden;padding:3px}
+    .desktop-search{display:none;flex:1;max-width:460px;background:rgba(2,14,9,.9);border:1px solid var(--border);border-radius:999px;overflow:hidden;padding:3px}
     .desktop-search input{flex:1;border:none;background:transparent;padding:8px 16px;outline:none;font-size:.9rem;color:var(--text)}
     .desktop-search input::placeholder{color:var(--muted)}
     .desktop-search button{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:8px 20px;border-radius:999px;font-weight:900;cursor:pointer}
-    .header-actions{display:flex;align-items:center;gap:7px}
-    .download-app-btn,.account-pill-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(40,255,135,.12);color:#fff;border:1px solid var(--primary);padding:6px 11px;border-radius:999px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
-    .account-pill-btn{border-color:var(--border);background:var(--surface)}
-    .icon-btn{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:#fff;cursor:pointer}
+    .header-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+    /* Search-button matching style for Install App */
+    .download-app-btn{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 12px;border-radius:999px;font-size:.74rem;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(40,255,135,.35)}
+    .account-pill-btn{display:inline-flex;align-items:center;gap:4px;background:var(--surface);color:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
+    .icon-btn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:#fff;cursor:pointer;flex-shrink:0}
     .icon-btn:hover{border-color:var(--primary);color:var(--primary)}
     .badge-dot{position:absolute;top:-4px;right:-4px;background:var(--primary);color:#021a0d;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center}
     .cart-pill-btn{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:9px 16px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:var(--glow)}
-    .mobile-search-wrap{padding:0 14px 10px}
+    .mobile-search-wrap{padding:0 12px 10px}
     .mobile-search-wrap input{width:100%;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:#020e08;color:var(--text);outline:none;font-size:.88rem}
-    .app-install-strip{max-width:1320px;margin:8px 14px 0;padding:10px 14px;background:linear-gradient(90deg,#062115 0%,#0b3322 100%);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .app-install-strip strong{font-size:.84rem;color:#fff}
-    .app-install-strip small{display:block;color:var(--muted);font-size:.72rem}
-    .strip-btn{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 14px;border-radius:999px;font-weight:900;font-size:.78rem;cursor:pointer;white-space:nowrap}
+    .app-install-strip{max-width:1320px;margin:8px 12px 0;padding:10px 14px;background:linear-gradient(90deg,#062115 0%,#0b3322 100%);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .app-install-strip strong{font-size:.82rem;color:#fff}
+    .app-install-strip small{display:block;color:var(--muted);font-size:.7rem}
+    .strip-btn{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:8px 14px;border-radius:999px;font-weight:900;font-size:.76rem;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(40,255,135,.3)}
 
-    /* Hide Install buttons automatically once installed or inside PWA window */
     body.is-pwa .install-trigger-btn{display:none!important}
 
-    .main-container{max-width:1320px;margin:0 auto;padding:12px 14px}
-    .hero-card{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 58%,rgba(40,255,135,.45) 0%,rgba(14,165,82,.2) 34%,transparent 62%),linear-gradient(118deg,#03150d 0%,#072919 42%,#0a3c24 72%,#04180f 100%);border:1px solid var(--primary);border-radius:24px;padding:18px 16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 28px rgba(40,255,135,.25)}
+    .main-container{max-width:1320px;margin:0 auto;padding:12px 12px}
+    .hero-card{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 58%,rgba(40,255,135,.45) 0%,rgba(14,165,82,.2) 34%,transparent 62%),linear-gradient(118deg,#03150d 0%,#072919 42%,#0a3c24 72%,#04180f 100%);border:1px solid var(--primary);border-radius:24px;padding:18px 14px 22px;display:flex;flex-direction:column;align-items:stretch;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 28px rgba(40,255,135,.25)}
     .hero-card::before{content:"";position:absolute;top:-40%;right:12%;width:260px;height:220%;background:linear-gradient(90deg,transparent,rgba(40,255,135,.14),transparent);transform:rotate(26deg);pointer-events:none}
     .hero-content{position:relative;z-index:2;flex:1;min-width:0}
-    .hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(4,24,15,.78);color:var(--primary);border:1px solid var(--primary);padding:4px 12px;border-radius:999px;font-size:.66rem;font-weight:800;margin-bottom:9px}
-    .hero-content h1{font-size:1.55rem;line-height:1.08;margin-bottom:7px;color:#fff;font-weight:900}
+    .hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(4,24,15,.78);color:var(--primary);border:1px solid var(--primary);padding:4px 12px;border-radius:999px;font-size:.66rem;font-weight:800;margin-bottom:8px}
+    .hero-content h1{font-size:1.55rem;line-height:1.08;margin-bottom:6px;color:#fff;font-weight:900}
     .hero-content h1 span{color:#46ff96;text-shadow:0 0 22px rgba(40,255,135,.55)}
-    .hero-content p{font-size:.8rem;color:#cde8dc;margin-bottom:14px;line-height:1.38}
+    .hero-content p{font-size:.8rem;color:#cde8dc;margin-bottom:12px;line-height:1.38}
     .hero-btns{display:flex;gap:8px;flex-wrap:wrap}
     .hero-shop-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 22px;border-radius:999px;font-weight:900;font-size:.85rem;cursor:pointer;box-shadow:0 0 22px rgba(40,255,135,.55)}
-    .hero-secondary-btn{background:rgba(2,16,10,.65);color:#fff;border:1px solid rgba(255,255,255,.45);padding:9px 14px;border-radius:999px;font-weight:700;font-size:.78rem;cursor:pointer}
-    .hero-stage-wrap{position:relative;z-index:2;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
-    .hero-visual{position:relative;z-index:2;width:118px;height:118px;border-radius:18px;background:radial-gradient(circle at 50% 60%,rgba(40,255,135,.25) 0%,#03120b 82%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
-    .hero-podium-glow{width:112%;height:18px;margin-top:-7px;border-radius:50%;background:radial-gradient(ellipse at center,#4fff9e 0%,#10b85b 55%,transparent 78%);box-shadow:0 0 24px rgba(40,255,135,.85);opacity:.9;pointer-events:none}
+    .hero-secondary-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 18px;border-radius:999px;font-weight:900;font-size:.82rem;cursor:pointer}
+
+    /* Bigger Hero Media Stage on both mobile & desktop */
+    .hero-stage-wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
+    .hero-visual{position:relative;z-index:2;width:100%;max-width:480px;height:215px;border-radius:20px;background:radial-gradient(circle at 50% 60%,rgba(40,255,135,.25) 0%,#03120b 82%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
+    .hero-podium-glow{width:88%;height:20px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at center,#4fff9e 0%,#10b85b 55%,transparent 78%);box-shadow:0 0 24px rgba(40,255,135,.85);opacity:.9;pointer-events:none}
     .hero-visual img{width:100%;height:100%;object-fit:cover}
     .hero-visual img.is-svg{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
     .hero-visual video,.hero-visual iframe{width:100%;height:100%;object-fit:cover;border:none}
-    .hero-mute-btn{position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:rgba(3,15,10,.88);color:#fff;font-size:.76rem;cursor:pointer;z-index:5}
+    .hero-mute-btn{position:absolute;bottom:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:rgba(3,15,10,.88);color:#fff;font-size:.82rem;cursor:pointer;z-index:5}
+
     .categories-section{margin:16px 0 10px;border-bottom:1px solid rgba(40,255,135,.16);padding-bottom:12px}
     .categories-scroll{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none}.categories-scroll::-webkit-scrollbar{display:none}
     .cat-pill{display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#08271a 0%,#04170f 100%);border:1px solid rgba(40,255,135,.28);cursor:pointer;color:#e4f8ee;font-size:.78rem;font-weight:700;white-space:nowrap}
@@ -87,7 +91,7 @@
     .section-header{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:10px;flex-wrap:wrap}
     .section-header h2{font-size:1.18rem;color:#fff;display:flex;align-items:center;gap:7px;font-weight:900}
     .section-header h2 span{color:var(--primary)}
-    .sub-count-wrap{display:inline-flex;align-items:center;gap:8px;margin-top:2px}
+    .sub-count-wrap{display:inline-flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap}
     .sub-count{font-size:.76rem;color:var(--muted)}
     .sync-pill-btn{background:rgba(40,255,135,.14);color:var(--primary);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.7rem;font-weight:800;cursor:pointer}
     .filter-controls select{padding:8px 14px;border-radius:999px;border:1px solid #82ffba;background:linear-gradient(180deg,#5cff9f 0%,#14ce67 100%);color:#021a0d;font-weight:900;font-size:.8rem;outline:none;cursor:pointer}
@@ -95,12 +99,9 @@
     .products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .product-card{background:linear-gradient(180deg,#072217 0%,#03120b 100%);border-radius:var(--radius);border:1px solid rgba(40,255,135,.36);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s,border-color .18s}
     .product-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 24px rgba(40,255,135,.38)}
-
-    /* FULL EDGE-TO-EDGE SQUARE BOX FOR UPLOADED PICS + GLOW FOR SVG */
     .card-media{position:relative;width:100%;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 94%,rgba(45,255,140,.72) 0%,rgba(16,150,75,.35) 45%,#04160e 82%);display:flex;align-items:center;justify-content:center;padding:0;border-bottom:2px solid rgba(40,255,135,.55);overflow:hidden}
     .card-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
     .card-media img.is-svg{padding:14px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
-
     .discount-badge{position:absolute;top:7px;left:7px;background:linear-gradient(180deg,#5cff9f 0%,#14ce67 100%);color:#021a0d;font-size:.66rem;font-weight:900;padding:3px 9px;border-radius:999px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4)}
     .video-tag{position:absolute;bottom:7px;left:7px;background:rgba(2,16,10,.9);border:1px solid var(--primary);color:var(--primary);font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:6px;z-index:2}
     .card-wish-btn{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(3,15,10,.78);color:#fff;cursor:pointer;font-size:.86rem;display:grid;place-items:center;z-index:2}
@@ -132,13 +133,13 @@
     .modal-overlay.open{display:flex}
     .product-detail-sheet{width:100%;max-width:920px;max-height:92dvh;background:#061c14;border:1px solid var(--border);border-radius:22px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
     .detail-top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
-    .circle-icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:#fff;font-weight:700;display:grid;place-items:center;cursor:pointer}
+    .circle-icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:#fff;font-weight:700;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
     .detail-layout{display:grid;grid-template-columns:1fr;flex:1}
     .detail-stage{padding:0 14px 12px;text-align:center}
     .detail-header-text{text-align:left;margin-bottom:8px}.detail-header-text h2{font-size:1.25rem;color:#fff}.detail-header-text p{color:var(--primary);font-size:.84rem;font-weight:700}
-    .detail-media-stage{min-height:190px;max-height:230px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 90%,rgba(40,255,135,.35) 0%,#03100a 75%);border:1px solid var(--border);border-radius:16px;padding:8px;overflow:hidden}
-    .detail-media-stage img{max-width:100%;max-height:210px;width:auto;height:auto;object-fit:contain;border-radius:12px}
-    .detail-media-stage video,.detail-media-stage iframe{width:100%;max-width:360px;height:200px;border-radius:12px;border:1px solid var(--border);background:#000}
+    .detail-media-stage{min-height:210px;max-height:260px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 90%,rgba(40,255,135,.35) 0%,#03100a 75%);border:1px solid var(--border);border-radius:16px;padding:8px;overflow:hidden}
+    .detail-media-stage img{max-width:100%;max-height:240px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+    .detail-media-stage video,.detail-media-stage iframe{width:100%;max-width:440px;height:225px;border-radius:12px;border:1px solid var(--border);background:#000}
     .detail-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
     .thumb-btn{width:48px;height:48px;border-radius:10px;border:1.5px solid var(--border);background:#03100a;padding:3px;cursor:pointer;overflow:hidden;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:var(--primary)}
     .thumb-btn.active{border-color:var(--primary);box-shadow:var(--glow)}.thumb-btn img{width:100%;height:100%;object-fit:cover;border-radius:6px}
@@ -146,20 +147,22 @@
     .price-rating-row{display:flex;justify-content:space-between;align-items:center}.price-label{font-size:.76rem;color:var(--muted)}
     .detail-price{font-size:1.4rem;font-weight:900;color:var(--primary)}.detail-old-price{font-size:.84rem;color:var(--muted);text-decoration:line-through;margin-left:8px}
     .rating-pill{background:rgba(40,255,135,.14);color:var(--gold);border:1px solid var(--border);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
-    .detail-block h4{font-size:.85rem;margin-bottom:5px;color:#fff}.detail-block p{font-size:.83rem;color:var(--muted);line-height:1.45;white-space:pre-line}
+    .detail-block h4{font-size:.85rem;margin-bottom:6px;color:#fff}.detail-block p{font-size:.83rem;color:var(--muted);line-height:1.45;white-space:pre-line}
     .swatch-list,.size-list{display:flex;gap:8px;flex-wrap:wrap}
     .swatch-pill,.size-pill{padding:7px 13px;border-radius:10px;border:1px solid var(--border);background:#03120c;color:var(--text);font-size:.8rem;font-weight:700;cursor:pointer}
     .swatch-pill.active,.size-pill.active{background:var(--primary);color:#021a0d;border-color:var(--primary)}
+    .custom-measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+    .custom-measure-grid input{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#03120c;color:#fff;font-size:.8rem}
     .detail-bottom-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
     .wish-square-btn{width:46px;height:46px;border-radius:14px;border:1px solid var(--border);background:#03120c;color:#fff;font-size:1.25rem;cursor:pointer}
     .add-cart-pill{flex:1;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;font-weight:700;font-size:.88rem;cursor:pointer}
     .wa-quick-btn{flex:1;background:linear-gradient(180deg,#5cff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;border-radius:14px;font-weight:900;font-size:.88rem;cursor:pointer;box-shadow:var(--glow)}
     .cart-drawer,.admin-panel-box,.info-card-modal{width:100%;max-width:500px;max-height:92dvh;background:#071e15;color:var(--text);border:1px solid var(--border);border-radius:22px;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 24px 60px rgba(0,0,0,.75)}
-    .admin-panel-box{max-width:780px}
-    .drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+    .admin-panel-box{max-width:800px}
+    .drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;gap:8px}
     .cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(40,255,135,.12)}
     .cart-item img{width:52px;height:52px;object-fit:cover;background:#03100a;border:1px solid var(--border);border-radius:12px}
-    .cart-item-info{flex:1;min-width:0}.cart-item-info h5{font-size:.88rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cart-item-info small{color:var(--muted);font-size:.75rem}
+    .cart-item-info{flex:1;min-width:0}.cart-item-info h5{font-size:.88rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cart-item-info small{color:var(--muted);font-size:.74rem;display:block}
     .qty-controls{display:flex;align-items:center;gap:5px}
     .qty-controls button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#03120c;color:#fff;cursor:pointer;font-weight:800}
     .remove-item-btn{background:rgba(255,82,82,.18)!important;color:#ff8a80!important;border-color:rgba(255,82,82,.4)!important}
@@ -180,7 +183,7 @@
     .order-card-box{background:#03120c;border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
     .order-del-btn{background:rgba(255,82,82,.18);color:#ff8a80;border:1px solid rgba(255,82,82,.4);padding:6px 10px;border-radius:8px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap}
     .admin-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-    .admin-tab{flex:1;min-width:90px;padding:8px;border-radius:12px;border:1px solid var(--border);background:#03120c;color:var(--muted);font-weight:700;font-size:.78rem;cursor:pointer}
+    .admin-tab{flex:1;min-width:95px;padding:8px;border-radius:12px;border:1px solid var(--border);background:#03120c;color:var(--muted);font-weight:700;font-size:.78rem;cursor:pointer}
     .admin-tab.active{background:var(--primary);color:#021a0d;border-color:var(--primary)}
     .admin-tab-content{display:none}.admin-tab-content.active{display:block}
     .adm-lbl{display:block;font-size:.78rem;font-weight:700;color:var(--primary);margin-bottom:4px}
@@ -202,7 +205,7 @@
     .admin-prod-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:#03120c}
     .admin-prod-row img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:#071e15}
     .status-msg{font-size:.8rem;color:var(--primary);font-weight:700;margin-top:4px}
-    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--primary);color:#021a0d;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:250}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--primary);color:#021a0d;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:250;max-width:92vw;text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .desktop-only{display:none!important}
     @media (min-width:768px){
@@ -210,15 +213,18 @@
       .mobile-only,.mobile-search-wrap,.mobile-bottom-nav{display:none!important}
       .desktop-only{display:flex!important;align-items:center;justify-content:center}
       .desktop-search{display:flex}
-      .hero-card{padding:34px 44px}
+      .header-inner{padding:10px 14px;flex-wrap:nowrap}
+      .brand-text{font-size:1.34rem}
+      .hero-card{flex-direction:row;align-items:center;padding:34px 44px}
       .hero-content h1{font-size:2.85rem}
-      .hero-visual{width:340px;height:215px;border-radius:22px}
+      .hero-stage-wrap{width:auto;flex-shrink:0}
+      .hero-visual{width:460px;max-width:44vw;height:285px;border-radius:22px}
       .hero-podium-glow{height:26px;margin-top:-10px}
       .products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
       .card-title{font-size:.88rem}.card-price{font-size:1.04rem}
       .footer-grid{grid-template-columns:1fr 1fr}
       .detail-layout{grid-template-columns:1fr 1.1fr;align-items:stretch}
-      .detail-media-stage{min-height:240px;max-height:300px}.detail-media-stage img{max-height:270px}
+      .detail-media-stage{min-height:250px;max-height:320px}.detail-media-stage img{max-height:290px}
       .detail-info-card{border-radius:22px 0 0 22px;border-top:none;border-left:1px solid var(--border)}
       .form-grid-2{grid-template-columns:1fr 1fr}
       #cartModal.open{justify-content:flex-end;padding:0}
@@ -234,7 +240,7 @@
     <div class="header-inner">
       <div class="header-left">
         <button class="icon-btn mobile-only" id="menuToggleBtn" type="button" aria-label="Menu">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
@@ -242,7 +248,6 @@
           <svg class="brand-icon-svg" viewBox="0 0 64 64" fill="none">
             <defs><linearGradient id="kkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54ff9f"/><stop offset="1" stop-color="#048a3e"/></linearGradient></defs>
             <rect width="64" height="64" rx="16" fill="url(#kkG)"/>
-            <path d="M10 22h7M8 28h10M11 34h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
             <path d="M16 17h6l4 21h22l4-14H24" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="29" cy="46" r="3.8" fill="#021a0d" stroke="#fff" stroke-width="2"/>
             <circle cx="44" cy="46" r="3.8" fill="#021a0d" stroke="#fff" stroke-width="2"/>
@@ -258,7 +263,7 @@
 
       <div class="header-actions">
         <button id="downloadAppBtn" class="download-app-btn install-trigger-btn" type="button">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
           <span>Install App</span>
@@ -299,7 +304,7 @@
   <div class="app-install-strip mobile-only install-trigger-btn">
     <div>
       <strong>KK.STORE Official App</strong>
-      <small>Install karein — 1-Click luxury shopping</small>
+      <small>One-click install mobile &amp; PC app</small>
     </div>
     <button id="mobileStripInstallBtn" class="strip-btn" type="button">Install App</button>
   </div>
@@ -310,7 +315,7 @@
         <div class="hero-content">
           <span class="hero-tag">👑 ULTRA LUXURY COLLECTION</span>
           <h1>Shop Better.<br><span>Live Smarter.</span></h1>
-          <p>Watches, Shoes, Electronics &amp; Fashion with fast delivery across Pakistan.</p>
+          <p>Watches, Shoes, Jeans, Kapray &amp; Electronics with fast delivery across Pakistan.</p>
           <div class="hero-btns">
             <button type="button" id="heroShopBtn" class="hero-shop-btn">Shop Now &gt;</button>
             <button type="button" id="heroAppBtn" class="hero-secondary-btn mobile-only install-trigger-btn">Install App</button>
@@ -358,7 +363,7 @@
       <div class="footer-grid">
         <div>
           <h3>KK.STORE</h3>
-          <p>Pakistan's luxury multi-category store. Instant WhatsApp checkout &amp; verified quality products.</p>
+          <p>Pakistan's luxury multi-category &amp; custom fit store. Instant WhatsApp checkout &amp; verified quality products.</p>
         </div>
         <div>
           <h4>Accepted Payments</h4>
@@ -418,7 +423,16 @@
           </div>
           <div class="detail-block"><h4>Description</h4><p id="detailDesc"></p></div>
           <div class="detail-block"><h4>Select Color</h4><div class="swatch-list" id="detailColors"></div></div>
-          <div class="detail-block"><h4>Select Size / Variant</h4><div class="size-list" id="detailSizes"></div></div>
+          <div class="detail-block"><h4 id="detailSizeLabel">Select Size / Variant</h4><div class="size-list" id="detailSizes"></div></div>
+          <div class="detail-block" id="detailCustomMeasureBox" style="display:none;">
+            <h4>Custom Naap / Measurement (Optional)</h4>
+            <div class="custom-measure-grid">
+              <input type="text" id="mChest" placeholder="Chest / Kamar (e.g. 38)" />
+              <input type="text" id="mLength" placeholder="Lambai / Length (e.g. 40)" />
+              <input type="text" id="mShoulder" placeholder="Teera / Shoulder" />
+              <input type="text" id="mSleeve" placeholder="Bazu / Sleeve / Fit" />
+            </div>
+          </div>
           <div class="detail-bottom-actions">
             <button class="wish-square-btn" id="detailWishBtn" type="button">♡</button>
             <button class="add-cart-pill" id="detailAddToCartBtn" type="button">Add to Cart</button>
@@ -476,17 +490,33 @@
     </div>
   </div>
 
-  <!-- ADMIN PANEL MODAL (Strictly 10 Taps on "KK.STORE") -->
+  <!-- ADMIN PASSCODE MODAL -->
+  <div class="modal-overlay" id="adminPassModal">
+    <div class="info-card-modal" style="max-width:380px;">
+      <div class="drawer-header">
+        <h3>Admin Security Login</h3>
+        <button class="circle-icon-btn" id="closeAdminPassModal" type="button">✕</button>
+      </div>
+      <form id="adminPassForm" class="admin-form">
+        <label class="adm-lbl">Admin Passcode Enter Karein</label>
+        <input type="password" id="adminPassInput" placeholder="Enter admin passcode..." required />
+        <div id="adminPassError" class="wa-error-msg" style="display:none;">Galat passcode! Dobara try karein.</div>
+        <button type="submit" class="admin-primary-btn">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
   <div class="modal-overlay" id="adminModal">
     <div class="admin-panel-box">
       <div class="drawer-header">
-        <div><h3>KK.STORE Admin Panel</h3><small>Products, Orders, 1GB Videos, Hero Video &amp; Download products.json</small></div>
+        <div><h3>KK.STORE Admin Panel</h3><small>Products, Category/Darzi Hisab, Hero Video &amp; GitHub Sync</small></div>
         <button class="circle-icon-btn" id="closeAdminModal" type="button">✕</button>
       </div>
       <div class="admin-tabs">
         <button class="admin-tab active" data-tab="productsTab" type="button">Products</button>
         <button class="admin-tab" data-tab="admOrdersTab" type="button">Orders</button>
-        <button class="admin-tab" data-tab="exportTab" type="button">Download</button>
+        <button class="admin-tab" data-tab="exportTab" type="button">GitHub &amp; JSON</button>
         <button class="admin-tab" data-tab="settingsTab" type="button">Hero &amp; WA</button>
       </div>
       <div class="admin-tab-content active" id="productsTab">
@@ -495,10 +525,19 @@
           <div class="form-grid-2">
             <div><label class="adm-lbl">Product Name *</label><input type="text" id="admTitle" placeholder="Product name" required /></div>
             <div><label class="adm-lbl">Category *</label><select id="admCategory" required><option value="Shoes">Shoes</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Watches">Watches</option><option value="Home">Home</option><option value="Beauty">Beauty</option><option value="Sports">Sports</option></select></div>
+            <div>
+              <label class="adm-lbl">Product Hisab / Fitting Type</label>
+              <select id="admFitType">
+                <option value="standard">Standard / General (Colors + Sizes)</option>
+                <option value="jeans">Jeans / Trousers (Waist, Length &amp; Fit)</option>
+                <option value="clothes">Kapray / Unstitched / Suit (Suit/Meter &amp; Design)</option>
+                <option value="darzi">Darzi Custom Naap (Chest, Lambai, Teera, Bazu)</option>
+              </select>
+            </div>
             <div><label class="adm-lbl">Sale Price (Rs.) *</label><input type="number" id="admPrice" placeholder="3500" required /></div>
             <div><label class="adm-lbl">Old Price (Rs.)</label><input type="number" id="admOldPrice" placeholder="5000" /></div>
             <div><label class="adm-lbl">Colors</label><input type="text" id="admColors" placeholder="Black, Green, White" /></div>
-            <div><label class="adm-lbl">Sizes / Variants</label><input type="text" id="admSizes" placeholder="7, 8, 9 or S, M, L" /></div>
+            <div><label class="adm-lbl">Sizes / Waist / Suit Options</label><input type="text" id="admSizes" placeholder="e.g. 28,30,32,34 or S,M,L,XL or 1-Piece,2-Piece" /></div>
           </div>
           <div><label class="adm-lbl">Description</label><textarea id="admDesc" rows="2" placeholder="Product details..."></textarea></div>
           <div class="adm-media-box">
@@ -511,7 +550,7 @@
             <div id="admPhotosPreviewList" class="adm-thumbs-grid"></div>
           </div>
           <div class="adm-media-box">
-            <label class="adm-lbl">Product Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Product Video (Gallery Video ya YouTube/MP4 URL)</label>
             <div class="image-upload-row">
               <input type="text" id="admVideoUrl" placeholder="YouTube ya MP4 video link..." />
               <label class="upload-file-btn">🎥 Gallery Video<input type="file" id="admVideoFile" accept="video/*" hidden /></label>
@@ -542,25 +581,35 @@
 
       <div class="admin-tab-content" id="exportTab">
         <div class="adm-info-box">
-          <strong>Sab Products + Hero Video Ek Sath Download Karein:</strong>
-          <p>Is <b>products.json</b> file mein aapke saare products aur Hero Video/Settings shamil honge. Isay GitHub par upload karte hi har mobile aur PC par sab ko dikhega!</p>
+          <strong>Direct GitHub Push (`products.json`):</strong>
+          <p style="margin-top:4px;">Apni repo (e.g. <code>kamikamsaeed227-hub/kk.store</code>) aur GitHub Fine-Grained / Classic Token (Contents: Read &amp; Write) daal kar seedha <b>Push to GitHub</b> dabayein. Token code mein hardcode nahi hoga—sirf push ke waqt istemal hoga.</p>
+        </div>
+        <div class="admin-form" style="margin-bottom:14px;">
+          <div class="form-grid-2">
+            <div><label class="adm-lbl">GitHub Owner / Username</label><input type="text" id="ghOwner" placeholder="kamikamsaeed227-hub" /></div>
+            <div><label class="adm-lbl">Repository Name</label><input type="text" id="ghRepo" placeholder="kk.store" /></div>
+          </div>
+          <div><label class="adm-lbl">GitHub Personal Access Token (Not saved in code)</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" /></div>
+          <button type="button" id="admPushGithubBtn" class="admin-primary-btn">🚀 Direct Push products.json to GitHub</button>
+          <div id="ghPushStatus" class="status-msg"></div>
         </div>
         <div class="admin-form">
-          <button type="button" id="admDownloadJsonBtn" class="admin-primary-btn">⬇ Download Full products.json</button>
+          <button type="button" id="admDownloadJsonBtn" class="admin-sec-btn">⬇ Download Full products.json</button>
           <label class="admin-sec-btn" style="text-align:center;cursor:pointer;">📂 Purani products.json Load Karein<input type="file" id="admImportJsonFile" accept=".json,application/json" hidden /></label>
           <button type="button" id="admRestoreDefaultsBtn" class="admin-sec-btn" style="color:#ff6b6b;">↻ Reset Default Sample Products</button>
         </div>
       </div>
+
       <div class="admin-tab-content" id="settingsTab">
         <form id="storeSettingsForm" class="admin-form">
           <div class="adm-media-box">
-            <label class="adm-lbl">Hero Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Hero Video (Gallery Video ya YouTube/MP4 URL)</label>
             <div class="image-upload-row">
               <input type="text" id="setHeroVideoUrl" placeholder="YouTube ya MP4 video link paste karein..." />
               <label class="upload-file-btn">🎥 Video<input type="file" id="setHeroVideoFile" accept="video/*" hidden /></label>
               <button type="button" id="setHeroClearBtn" class="admin-sec-btn" style="color:#ff6b6b;">✕</button>
             </div>
-            <small style="color:var(--muted);font-size:0.72rem;display:block;margin-top:5px;">Note: 4MB tak clip direct products.json mein save hokar sab ko dikhti hai; bari video sab ko dikhane ke liye YouTube/MP4 link paste karein.</small>
+            <small style="color:var(--muted);font-size:0.72rem;display:block;margin-top:5px;">Note: Sab users ko dikhane ke liye YouTube/MP4 link ya chhota clip save karke products.json push karein.</small>
           </div>
           <label class="adm-lbl">WhatsApp Order Number (92 ke sath)</label><input type="text" id="setWaNumber" value="923297104332" required />
           <label class="adm-lbl">Easypaisa Number</label><input type="text" id="setEasypaisa" value="03297104332" required />
@@ -576,11 +625,12 @@
 
   <script>
   (function () {
+    const ADMIN_PASSCODE = "kamran04332";
     const DEFAULT_PRODUCTS = [
-      { id: "kk-101", title: "Ultra Run Pro Shoes", category: "Shoes", price: 4500, oldPrice: 6200, rating: 4.9, reviews: 128, colors: ["Mint/White", "Jet Black", "Sky Blue"], sizes: ["7", "8", "8.5", "9", "10"], desc: "Built for speed and endurance. Superior cushioning & breathability.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><path d='M30 110 C60 115, 160 115, 210 95 C220 90, 215 118, 195 122 C135 130, 55 128, 25 118 Z' fill='%2328ff87'/><path d='M35 108 L65 65 L98 78 C125 88, 160 68, 195 82 L208 96 C165 112, 75 112, 35 108 Z' fill='%23ffffff' stroke='%230d3b2e' stroke-width='4'/></svg>" },
-      { id: "kk-103", title: "kk Pro ANC Wireless Earbuds", category: "Electronics", price: 2850, oldPrice: 4000, rating: 4.7, reviews: 210, colors: ["Emerald", "White", "Matte Black"], sizes: ["Standard"], desc: "Active noise cancellation, 36-hour battery backup & deep bass.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='50' y='35' width='100' height='90' rx='26' fill='%230d3b2e'/><rect x='50' y='35' width='100' height='30' rx='15' fill='%2328ff87'/><circle cx='100' cy='88' r='6' fill='%23ffffff'/></svg>" },
-      { id: "kk-104", title: "AMOLED Smart Watch Series 9", category: "Watches", price: 5400, oldPrice: 7500, rating: 4.9, reviews: 165, colors: ["Dark Green", "Silver", "Black"], sizes: ["44mm", "46mm"], desc: "Bluetooth calling, heart rate monitor, waterproof IP68.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='80' y='12' width='40' height='136' rx='10' fill='%230d3b2e'/><rect x='62' y='40' width='76' height='80' rx='20' fill='%2318231f' stroke='%2328ff87' stroke-width='4'/><text x='100' y='86' font-size='20' font-weight='bold' text-anchor='middle' fill='%2328ff87'>12:45</text></svg>" },
-      { id: "kk-106", title: "LED Touch Desk Lamp & Organizer", category: "Home", price: 1750, oldPrice: 2400, rating: 4.7, reviews: 53, colors: ["White", "Mint"], sizes: ["Standard"], desc: "Eye-care rechargeable LED lamp with 3 brightness levels.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='60' y='122' width='80' height='16' rx='8' fill='%230d3b2e'/><path d='M95 122 L95 55 L135 45' stroke='%2328ff87' stroke-width='8' fill='none' stroke-linecap='round'/><rect x='115' y='35' width='40' height='14' rx='7' fill='%230d3b2e'/></svg>" }
+      { id: "kk-101", title: "Ultra Run Pro Shoes", category: "Shoes", fitType: "standard", price: 4500, oldPrice: 6200, rating: 4.9, reviews: 128, colors: ["Mint/White", "Jet Black", "Sky Blue"], sizes: ["7", "8", "8.5", "9", "10"], desc: "Built for speed and endurance. Superior cushioning & breathability.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><path d='M30 110 C60 115, 160 115, 210 95 C220 90, 215 118, 195 122 C135 130, 55 128, 25 118 Z' fill='%2328ff87'/><path d='M35 108 L65 65 L98 78 C125 88, 160 68, 195 82 L208 96 C165 112, 75 112, 35 108 Z' fill='%23ffffff' stroke='%230d3b2e' stroke-width='4'/></svg>" },
+      { id: "kk-102", title: "Classic Denim Jeans", category: "Fashion", fitType: "jeans", price: 3200, oldPrice: 4400, rating: 4.8, reviews: 94, colors: ["Indigo Blue", "Charcoal Black", "Ice Wash"], sizes: ["28", "30", "32", "34", "36"], desc: "Stretchable premium denim with clean stitching and comfortable waist fit.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='62' y='22' width='76' height='24' rx='6' fill='%23175c3a'/><path d='M64 46 L96 46 L92 140 L60 140 Z' fill='%2328ff87'/><path d='M104 46 L136 46 L140 140 L108 140 Z' fill='%2314ce67'/></svg>" },
+      { id: "kk-103", title: "kk Pro ANC Wireless Earbuds", category: "Electronics", fitType: "standard", price: 2850, oldPrice: 4000, rating: 4.7, reviews: 210, colors: ["Emerald", "White", "Matte Black"], sizes: ["Standard"], desc: "Active noise cancellation, 36-hour battery backup & deep bass.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='50' y='35' width='100' height='90' rx='26' fill='%230d3b2e'/><rect x='50' y='35' width='100' height='30' rx='15' fill='%2328ff87'/><circle cx='100' cy='88' r='6' fill='%23ffffff'/></svg>" },
+      { id: "kk-104", title: "AMOLED Smart Watch Series 9", category: "Watches", fitType: "standard", price: 5400, oldPrice: 7500, rating: 4.9, reviews: 165, colors: ["Dark Green", "Silver", "Black"], sizes: ["44mm", "46mm"], desc: "Bluetooth calling, heart rate monitor, waterproof IP68.", image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><rect x='80' y='12' width='40' height='136' rx='10' fill='%230d3b2e'/><rect x='62' y='40' width='76' height='80' rx='20' fill='%2318231f' stroke='%2328ff87' stroke-width='4'/><text x='100' y='86' font-size='20' font-weight='bold' text-anchor='middle' fill='%2328ff87'>12:45</text></svg>" }
     ];
 
     const CATEGORIES = [
@@ -730,18 +780,10 @@
           document.body.classList.add("is-pwa");
           this.showToast("✓ KK.STORE App Installed!");
         });
-        if (navigator.getInstalledRelatedApps) {
-          navigator.getInstalledRelatedApps().then(apps => {
-            if (apps && apps.length > 0 && !window.__kkInstallPrompt) {
-              localStorage.setItem("kk_pwa_installed", "1");
-              syncInstallVisibility();
-            }
-          }).catch(() => {});
-        }
       },
 
       loadProductsFast: async function () {
-        const adminEdited = localStorage.getItem("kk_admin_edited") === "v21";
+        const adminEdited = localStorage.getItem("kk_admin_edited") === "v22";
         const cachedIdb = await idbGet("kk_products");
         const cachedLs = safeLsGet("kk_products", null);
         const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
@@ -795,7 +837,7 @@
 
       saveProducts: async function (products) {
         this.state.products = products;
-        localStorage.setItem("kk_admin_edited", "v21");
+        localStorage.setItem("kk_admin_edited", "v22");
         await idbSet("kk_products", products);
         try {
           const j = JSON.stringify(products);
@@ -894,14 +936,24 @@
       openProductDetails: async function (id) {
         const p = this.state.products.find(x => x.id === id); if (!p) return;
         activeDetailProduct = p;
-        const imgs = getProductImages(p), colors = p.colors?.length ? p.colors : ["Standard"], sizes = p.sizes?.length ? p.sizes : ["Standard"];
+        const fit = p.fitType || "standard";
+        const defaultSizes = fit === "jeans" ? ["28", "30", "32", "34", "36"] : fit === "clothes" ? ["2-Piece", "3-Piece", "Unstitched"] : ["Standard"];
+        const imgs = getProductImages(p), colors = p.colors?.length ? p.colors : ["Standard"], sizes = p.sizes?.length ? p.sizes : defaultSizes;
         selectedColor = colors[0]; selectedSize = sizes[0];
+
         document.getElementById("detailTitle").textContent = p.title;
-        document.getElementById("detailCategory").textContent = p.category;
+        document.getElementById("detailCategory").textContent = `${p.category} • ${fit.toUpperCase()}`;
         document.getElementById("detailPrice").textContent = `Rs. ${Number(p.price).toLocaleString()}`;
         document.getElementById("detailOldPrice").textContent = p.oldPrice && Number(p.oldPrice) > Number(p.price) ? `Rs. ${Number(p.oldPrice).toLocaleString()}` : "";
         document.getElementById("detailRating").textContent = `★ ${p.rating || 4.8} (${p.reviews || 45})`;
         document.getElementById("detailDesc").textContent = p.desc || "Premium verified quality product with fast delivery.";
+
+        const sizeLbl = document.getElementById("detailSizeLabel");
+        sizeLbl.textContent = fit === "jeans" ? "Select Waist / Size" : fit === "clothes" ? "Select Suit / Kapra Option" : fit === "darzi" ? "Select Base Fit / Size" : "Select Size / Variant";
+
+        const customBox = document.getElementById("detailCustomMeasureBox");
+        customBox.style.display = (fit === "darzi" || fit === "jeans" || fit === "clothes") ? "block" : "none";
+        ["mChest", "mLength", "mShoulder", "mSleeve"].forEach(k => { const el = document.getElementById(k); if (el) el.value = ""; });
 
         const wb = document.getElementById("detailWishBtn"), w = this.state.wishlist.includes(p.id);
         wb.textContent = w ? "♥" : "♡"; wb.style.color = w ? "#ff5e7e" : "#fff";
@@ -933,13 +985,27 @@
         document.getElementById("productModal").classList.add("open");
       },
 
-      addToCart: function (id, color = "Default", size = "Standard") {
+      getCustomMeasurementNote: function () {
+        const parts = [];
+        const c = document.getElementById("mChest")?.value.trim();
+        const l = document.getElementById("mLength")?.value.trim();
+        const sh = document.getElementById("mShoulder")?.value.trim();
+        const sl = document.getElementById("mSleeve")?.value.trim();
+        if (c) parts.push(`Chest/Kamar:${c}`);
+        if (l) parts.push(`Length:${l}`);
+        if (sh) parts.push(`Teera:${sh}`);
+        if (sl) parts.push(`Bazu/Fit:${sl}`);
+        return parts.join(", ");
+      },
+
+      addToCart: function (id, color = "Default", size = "Standard", note = "") {
         const p = this.state.products.find(x => x.id === id); if (!p) return;
         const cVal = color === "Default" ? (p.colors?.[0] || "Standard") : color;
         const sVal = size === "Default" ? (p.sizes?.[0] || "Standard") : size;
-        const key = `${p.id}|${cVal}|${sVal}`, ex = this.state.cart.find(x => x.key === key);
+        const mVal = note || "";
+        const key = `${p.id}|${cVal}|${sVal}|${mVal}`, ex = this.state.cart.find(x => x.key === key);
         if (ex) ex.qty += 1;
-        else this.state.cart.push({ key, id: p.id, title: p.title, price: Number(p.price), image: getProductImages(p)[0] || "", color: cVal, size: sVal, qty: 1 });
+        else this.state.cart.push({ key, id: p.id, title: p.title, price: Number(p.price), image: getProductImages(p)[0] || "", color: cVal, size: sVal, note: mVal, qty: 1 });
         this.saveUserState(); this.showToast("Added to Cart!");
       },
 
@@ -959,7 +1025,7 @@
           let total = 0;
           list.innerHTML = this.state.cart.map((item, idx) => {
             total += item.price * item.qty;
-            return `<div class="cart-item"><img src="${item.image}" alt="" /><div class="cart-item-info"><h5>${escHtml(item.title)}</h5><small>${escHtml(item.color)} / ${escHtml(item.size)} • Rs. ${item.price.toLocaleString()}</small></div><div class="qty-controls"><button type="button" data-qty-idx="${idx}" data-diff="-1">-</button><span>${item.qty}</span><button type="button" data-qty-idx="${idx}" data-diff="1">+</button><button type="button" class="remove-item-btn" data-qty-idx="${idx}" data-diff="-999">✕</button></div></div>`;
+            return `<div class="cart-item"><img src="${item.image}" alt="" /><div class="cart-item-info"><h5>${escHtml(item.title)}</h5><small>${escHtml(item.color)} / ${escHtml(item.size)} • Rs. ${item.price.toLocaleString()}</small>${item.note ? `<small style="color:var(--gold);">Naap: ${escHtml(item.note)}</small>` : ""}</div><div class="qty-controls"><button type="button" data-qty-idx="${idx}" data-diff="-1">-</button><span>${item.qty}</span><button type="button" data-qty-idx="${idx}" data-diff="1">+</button><button type="button" class="remove-item-btn" data-qty-idx="${idx}" data-diff="-999">✕</button></div></div>`;
           }).join("");
           totalEl.textContent = `Rs. ${total.toLocaleString()}`;
         }
@@ -976,7 +1042,10 @@
         errBox.style.display = "none";
 
         let total = 0;
-        const itemsText = this.state.cart.map((i, idx) => { total += i.price * i.qty; return `${idx + 1}. ${i.title} (${i.color}/${i.size}) x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`; }).join("\n");
+        const itemsText = this.state.cart.map((i, idx) => {
+          total += i.price * i.qty;
+          return `${idx + 1}. ${i.title} (${i.color}/${i.size})${i.note ? ` [Naap: ${i.note}]` : ""} x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`;
+        }).join("\n");
         const msg = `*NEW ORDER — KK.STORE*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Payment:* ${method}${tid ? ` (TID: ${tid})` : ""}\n\n*Products:*\n${itemsText}\n\n*Total Payable:* Rs. ${total.toLocaleString()}`;
         const waNum = (this.state.settings.whatsapp || "923297104332").replace(/\D/g, ""), waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
@@ -986,7 +1055,7 @@
           time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
           name, phone, address, tid, total, method,
           itemsCount: this.state.cart.reduce((s, x) => s + x.qty, 0),
-          summary: this.state.cart.map(x => `${x.title} (${x.color}/${x.size}) x${x.qty}`).join(", ")
+          summary: this.state.cart.map(x => `${x.title} (${x.color}/${x.size})${x.note ? ` [${x.note}]` : ""} x${x.qty}`).join(", ")
         });
         this.state.cart = [];
         this.saveUserState();
@@ -1020,7 +1089,6 @@
             <div class="adm-info-box">
               <strong>✓ Logged In</strong>
               <p><b>Name:</b> ${escHtml(u.name)}<br><b>Phone:</b> ${escHtml(u.phone)}<br><b>Address:</b> ${escHtml(u.address || "Not set")}</p>
-              <small style="color:var(--muted);">Aapka Cart, Wishlist aur Orders is account mein mehfooz hain.</small>
             </div>
             <div class="info-menu-list">
               <button type="button" class="info-menu-btn" id="accOrdersBtn"><span>📦 My Orders (${this.state.orders.length})</span><span>→</span></button>
@@ -1028,11 +1096,11 @@
               <button type="button" class="info-menu-btn" id="accLogoutBtn" style="color:#ff8a80;"><span>🚪 Logout / Switch Account</span><span>→</span></button>
             </div>
           ` : `
-            <div class="adm-info-box">Apna <b>Name aur Mobile Number</b> daal kar Login karein — aapka Cart, Wishlist aur Orders hamesha aapke account mein save rahenge!</div>
+            <div class="adm-info-box">Apna <b>Name aur Mobile Number</b> daal kar Login karein — aapka Cart, Wishlist aur Orders save rahenge!</div>
             <form id="userLoginForm" class="admin-form">
               <input type="text" id="loginName" placeholder="Full Name *" required />
               <input type="tel" id="loginPhone" placeholder="Mobile / WhatsApp Number *" required />
-              <input type="text" id="loginAddress" placeholder="Delivery Address & City" />
+              <input type="text" id="loginAddress" placeholder="Delivery Address &amp; City" />
               <button type="submit" class="admin-primary-btn">Login / Save Account</button>
             </form>
           `;
@@ -1055,10 +1123,6 @@
               users[phone] = loggedUser;
               safeLsSet("kk_users", users);
               safeLsSet("kk_current_user", loggedUser);
-              const gc = safeLsGet("kk_cart", []);
-              if (gc.length && !safeLsGet(`kk_cart_${phone}`, []).length) safeLsSet(`kk_cart_${phone}`, gc);
-              const go = safeLsGet("kk_orders", []);
-              if (go.length && !safeLsGet(`kk_orders_${phone}`, []).length) safeLsSet(`kk_orders_${phone}`, go);
               this.loadUserData(); this.renderProducts(); modal.classList.remove("open");
               this.showToast(`Welcome ${loggedUser.name}!`);
             };
@@ -1139,9 +1203,9 @@
             window.__kkInstallPrompt = null;
           }
         } else if (isIOSSafari()) {
-          this.showToast("iPhone par Share ⬆ → Add to Home Screen dabain!");
+          this.showToast("iPhone Safari: Share (⬆) → 'Add to Home Screen' tap karein!");
         } else {
-          this.showToast("Browser ke ⊕ ya ⋮ menu se 'Install KK.STORE' par tap karein!");
+          this.showToast("Browser menu (⋮) → 'Install app' ya 'Add to Home screen' tap karein!");
         }
       },
 
@@ -1155,7 +1219,7 @@
       showToast: function (msg) {
         const t = document.getElementById("toast"); if (!t) return;
         t.textContent = msg; t.classList.add("show");
-        clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+        clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2800);
       },
 
       bindEvents: function () {
@@ -1176,8 +1240,8 @@
 
         document.getElementById("closeProductModal")?.addEventListener("click", () => { document.getElementById("productModal").classList.remove("open"); document.getElementById("detailMediaStage").innerHTML = `<img id="detailImage" src="" alt="" />`; });
         document.getElementById("detailWishBtn")?.addEventListener("click", () => { if (activeDetailProduct) this.toggleWishlist(activeDetailProduct.id); });
-        document.getElementById("detailAddToCartBtn")?.addEventListener("click", () => { if (activeDetailProduct) this.addToCart(activeDetailProduct.id, selectedColor, selectedSize); });
-        document.getElementById("detailQuickWaBtn")?.addEventListener("click", () => { if (activeDetailProduct) { this.addToCart(activeDetailProduct.id, selectedColor, selectedSize); document.getElementById("productModal").classList.remove("open"); this.openCart(); } });
+        document.getElementById("detailAddToCartBtn")?.addEventListener("click", () => { if (activeDetailProduct) this.addToCart(activeDetailProduct.id, selectedColor, selectedSize, this.getCustomMeasurementNote()); });
+        document.getElementById("detailQuickWaBtn")?.addEventListener("click", () => { if (activeDetailProduct) { this.addToCart(activeDetailProduct.id, selectedColor, selectedSize, this.getCustomMeasurementNote()); document.getElementById("productModal").classList.remove("open"); this.openCart(); } });
         document.getElementById("shareProductBtn")?.addEventListener("click", () => {
           if (!activeDetailProduct) return;
           const text = `${activeDetailProduct.title} - Rs. ${activeDetailProduct.price} on KK.STORE`;
@@ -1219,23 +1283,108 @@
           else if (nav === "orders") this.openInfoModal("orders");
         }));
 
-        // Strictly 10-Tap Secret Admin Trigger on "KK.STORE"
+        // 20 Taps on Logo -> Passcode Modal -> Admin Panel
         let taps = 0, tapTimer = null;
         document.getElementById("brandLogo")?.addEventListener("click", () => {
-          taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 2500);
-          if (taps >= 10) { taps = 0; clearTimeout(tapTimer); window.openAdminPanel?.(); }
+          taps++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { taps = 0; }, 3500);
+          if (taps >= 20) {
+            taps = 0;
+            clearTimeout(tapTimer);
+            openAdminPassModal();
+          }
         });
 
         document.querySelectorAll(".modal-overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o) o.classList.remove("open"); }));
       }
     };
 
-    /* ================= ADMIN MODULE ================= */
+    /* ================= ADMIN & GITHUB MODULE ================= */
     let adminMedia = { images: [], video: "" }, tempHeroVideo = "";
     const MAX_EMBED_VIDEO_BYTES = 4 * 1024 * 1024;
     const MAX_IDB_VIDEO_BYTES = 1024 * 1024 * 1024;
 
-    window.openAdminPanel = function () { loadSettingsForm(); renderAdminProducts(); renderAdminOrders(); document.getElementById("adminModal").classList.add("open"); };
+    function openAdminPassModal() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminPassError").style.display = "none";
+      document.getElementById("adminPassModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminPassInput")?.focus(), 100);
+    }
+
+    window.openAdminPanel = function () {
+      loadSettingsForm();
+      loadGithubMetaForm();
+      renderAdminProducts();
+      renderAdminOrders();
+      document.getElementById("adminModal").classList.add("open");
+    };
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function buildCatalogJsonString() {
+      const s = { ...window.kkApp.state.settings };
+      if (s.heroVideo && s.heroVideo.startsWith("idb://")) s.heroVideo = "";
+      const prods = window.kkApp.state.products.map(p => {
+        const c = cleanProductMedia(p);
+        if (c.video && c.video.startsWith("idb://")) c.video = "";
+        return c;
+      });
+      return JSON.stringify({ settings: s, products: prods }, null, 2);
+    }
+
+    function loadGithubMetaForm() {
+      const gh = safeLsGet("kk_gh_meta", { owner: "kamikamsaeed227-hub", repo: "kk.store" });
+      if (document.getElementById("ghOwner")) document.getElementById("ghOwner").value = gh.owner || "";
+      if (document.getElementById("ghRepo")) document.getElementById("ghRepo").value = gh.repo || "";
+    }
+
+    async function pushProductsJsonToGithub() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const token = document.getElementById("ghToken").value.trim();
+      const statusEl = document.getElementById("ghPushStatus");
+      if (!owner || !repo || !token) {
+        statusEl.textContent = "Owner, Repo aur Token teeno enter karein!";
+        return;
+      }
+      safeLsSet("kk_gh_meta", { owner, repo });
+      statusEl.textContent = "GitHub se connect ho raha hai...";
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/products.json`;
+        const headers = {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+        let sha = "";
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha || "";
+        }
+        const payload = {
+          message: "Update products.json from KK.STORE Admin Panel",
+          content: toBase64Utf8(buildCatalogJsonString()),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(payload) });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+        localStorage.removeItem("kk_admin_edited");
+        statusEl.textContent = "✓ products.json GitHub par push ho gaya! Ab Sync dabane par sab ko naye products dikhenge.";
+        window.kkApp.showToast("✓ Pushed to GitHub!");
+      } catch (err) {
+        statusEl.textContent = `GitHub push error: ${err.message}`;
+      }
+    }
 
     function renderAdminOrders() {
       const list = window.kkApp.state.orders || [];
@@ -1263,6 +1412,18 @@
     };
 
     function initAdmin() {
+      document.getElementById("closeAdminPassModal")?.addEventListener("click", () => document.getElementById("adminPassModal").classList.remove("open"));
+      document.getElementById("adminPassForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const val = document.getElementById("adminPassInput").value.trim();
+        if (val === ADMIN_PASSCODE) {
+          document.getElementById("adminPassModal").classList.remove("open");
+          window.openAdminPanel();
+        } else {
+          document.getElementById("adminPassError").style.display = "block";
+        }
+      });
+
       document.getElementById("closeAdminModal")?.addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
       document.querySelectorAll(".admin-tab").forEach(tab => tab.addEventListener("click", () => {
         document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
@@ -1296,7 +1457,7 @@
           document.getElementById("admVideoStatus").textContent = "Embedding video...";
           adminMedia.video = await fileToDataUrl(file);
           document.getElementById("admVideoUrl").value = "(Embedded Video Ready)";
-          document.getElementById("admVideoStatus").textContent = "✓ Video saved (Download ke sath sab ko dikhegi)!";
+          document.getElementById("admVideoStatus").textContent = "✓ Video saved!";
         } else if (file.size <= MAX_IDB_VIDEO_BYTES) {
           document.getElementById("admVideoStatus").textContent = "Saving large video...";
           const vidKey = `idb://vid-${Date.now()}`;
@@ -1304,7 +1465,7 @@
             adminMedia.video = vidKey;
             const mb = (file.size / (1024 * 1024)).toFixed(1);
             document.getElementById("admVideoUrl").value = `(Saved ${mb}MB Video)`;
-            document.getElementById("admVideoStatus").textContent = `✓ ${mb}MB saved! Sab ko dikhane ke liye YouTube/MP4 link use karein.`;
+            document.getElementById("admVideoStatus").textContent = `✓ ${mb}MB saved locally! Sab ko dikhane ke liye YouTube/MP4 link use karein.`;
           }
         } else { document.getElementById("admVideoStatus").textContent = "1GB se bari video ke liye YouTube/MP4 link paste karein."; }
         e.target.value = "";
@@ -1323,7 +1484,7 @@
           tempHeroVideo = await fileToDataUrl(file);
           document.getElementById("setHeroVideoUrl").value = "(Hero Video Embedded)";
           await window.kkApp.saveSettings({ ...window.kkApp.state.settings, heroVideo: tempHeroVideo });
-          document.getElementById("settingsStatusMsg").textContent = "✓ Hero Video saved! Ab Download products.json karke GitHub par daal dein.";
+          document.getElementById("settingsStatusMsg").textContent = "✓ Hero Video saved!";
           window.kkApp.showToast("Hero Video Live!");
         } else if (file.size <= MAX_IDB_VIDEO_BYTES) {
           document.getElementById("settingsStatusMsg").textContent = "Saving Large Hero Video...";
@@ -1333,7 +1494,7 @@
             const mb = (file.size / (1024 * 1024)).toFixed(1);
             document.getElementById("setHeroVideoUrl").value = `(Saved ${mb}MB Local Video)`;
             await window.kkApp.saveSettings({ ...window.kkApp.state.settings, heroVideo: tempHeroVideo });
-            document.getElementById("settingsStatusMsg").textContent = `✓ ${mb}MB Hero Video saved on device! Sab ko dikhane ke liye YouTube/MP4 link paste karein.`;
+            document.getElementById("settingsStatusMsg").textContent = `✓ ${mb}MB Hero Video saved on device!`;
             window.kkApp.showToast("Hero Video Live!");
           }
         }
@@ -1345,19 +1506,29 @@
         const editId = document.getElementById("editProductId").value, products = [...window.kkApp.state.products];
         const uniqueImgs = Array.from(new Set(adminMedia.images.filter(Boolean))), mainImg = uniqueImgs[0] || window.kkApp.DEFAULT_PRODUCTS[0].image;
         const item = cleanProductMedia({
-          id: editId || `kk-${Date.now()}`, title: document.getElementById("admTitle").value.trim(), category: document.getElementById("admCategory").value,
-          price: Number(document.getElementById("admPrice").value), oldPrice: Number(document.getElementById("admOldPrice").value) || null,
+          id: editId || `kk-${Date.now()}`,
+          title: document.getElementById("admTitle").value.trim(),
+          category: document.getElementById("admCategory").value,
+          fitType: document.getElementById("admFitType").value,
+          price: Number(document.getElementById("admPrice").value),
+          oldPrice: Number(document.getElementById("admOldPrice").value) || null,
           colors: document.getElementById("admColors").value.split(",").map(s => s.trim()).filter(Boolean),
           sizes: document.getElementById("admSizes").value.split(",").map(s => s.trim()).filter(Boolean),
-          desc: document.getElementById("admDesc").value.trim(), image: mainImg, images: uniqueImgs.slice(1), video: adminMedia.video || "", rating: 4.9, reviews: 65
+          desc: document.getElementById("admDesc").value.trim(),
+          image: mainImg,
+          images: uniqueImgs.slice(1),
+          video: adminMedia.video || "",
+          rating: 4.9,
+          reviews: 65
         });
         if (editId) { const idx = products.findIndex(p => p.id === editId); if (idx !== -1) products[idx] = { ...products[idx], ...item }; }
         else products.unshift(item);
         await window.kkApp.saveProducts(products); renderAdminProducts(); resetAdminForm();
-        document.getElementById("admUploadStatus").textContent = "✓ Product saved! GitHub ke liye Download dabain."; window.kkApp.showToast("Product Saved!");
+        document.getElementById("admUploadStatus").textContent = "✓ Product saved! GitHub Push ya Download dabain."; window.kkApp.showToast("Product Saved!");
       });
 
       document.getElementById("admResetBtn")?.addEventListener("click", resetAdminForm);
+      document.getElementById("admPushGithubBtn")?.addEventListener("click", pushProductsJsonToGithub);
       document.getElementById("admDownloadJsonBtn")?.addEventListener("click", downloadProductsJson);
       document.getElementById("admQuickDownloadBtn")?.addEventListener("click", downloadProductsJson);
       document.getElementById("admImportJsonFile")?.addEventListener("change", e => {
@@ -1378,7 +1549,7 @@
         const uv = document.getElementById("setHeroVideoUrl").value.trim();
         if (!uv.startsWith("(Saved") && !uv.startsWith("(Hero Video")) tempHeroVideo = uv;
         await window.kkApp.saveSettings({ whatsapp: document.getElementById("setWaNumber").value.trim(), easypaisa: document.getElementById("setEasypaisa").value.trim(), jazzcash: document.getElementById("setJazzcash").value.trim(), heroVideo: tempHeroVideo });
-        document.getElementById("settingsStatusMsg").textContent = "✓ Settings & Hero Video Saved! Ab Download products.json kar lein."; window.kkApp.showToast("Settings Updated!");
+        document.getElementById("settingsStatusMsg").textContent = "✓ Settings & Hero Video Saved!"; window.kkApp.showToast("Settings Updated!");
       });
     }
 
@@ -1396,9 +1567,7 @@
     }
 
     function downloadProductsJson() {
-      const s = { ...window.kkApp.state.settings }; if (s.heroVideo && s.heroVideo.startsWith("idb://")) s.heroVideo = "";
-      const prods = window.kkApp.state.products.map(p => { const c = cleanProductMedia(p); if (c.video && c.video.startsWith("idb://")) c.video = ""; return c; });
-      const blob = new Blob([JSON.stringify({ settings: s, products: prods }, null, 2)], { type: "application/json" });
+      const blob = new Blob([buildCatalogJsonString()], { type: "application/json" });
       const url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = "products.json"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       window.kkApp.showToast("products.json downloaded!");
@@ -1414,14 +1583,20 @@
     function renderAdminProducts() {
       const list = window.kkApp.state.products;
       document.getElementById("admProductCount").textContent = list.length;
-      document.getElementById("adminProductsList").innerHTML = list.map(p => `<div class="admin-prod-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><img src="${p.image || (p.images && p.images[0]) || ""}" alt="" /><div style="overflow:hidden;"><strong style="font-size:.86rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.title)}</strong><div style="font-size:.74rem;color:#8eb7a7;">${escHtml(p.category)} • Rs. ${Number(p.price).toLocaleString()}</div></div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button class="admin-sec-btn" type="button" onclick="editAdminProduct('${escHtml(p.id)}')">Edit</button><button class="admin-sec-btn" type="button" style="color:#ff6b6b;" onclick="deleteAdminProduct('${escHtml(p.id)}')">Del</button></div></div>`).join("");
+      document.getElementById("adminProductsList").innerHTML = list.map(p => `<div class="admin-prod-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><img src="${p.image || (p.images && p.images[0]) || ""}" alt="" /><div style="overflow:hidden;"><strong style="font-size:.86rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.title)}</strong><div style="font-size:.74rem;color:#8eb7a7;">${escHtml(p.category)} (${escHtml(p.fitType || "standard")}) • Rs. ${Number(p.price).toLocaleString()}</div></div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button class="admin-sec-btn" type="button" onclick="editAdminProduct('${escHtml(p.id)}')">Edit</button><button class="admin-sec-btn" type="button" style="color:#ff6b6b;" onclick="deleteAdminProduct('${escHtml(p.id)}')">Del</button></div></div>`).join("");
     }
 
     window.editAdminProduct = function (id) {
       const p = window.kkApp.state.products.find(x => x.id === id); if (!p) return;
-      document.getElementById("editProductId").value = p.id; document.getElementById("admTitle").value = p.title; document.getElementById("admCategory").value = p.category;
-      document.getElementById("admPrice").value = p.price; document.getElementById("admOldPrice").value = p.oldPrice || "";
-      document.getElementById("admColors").value = (p.colors || []).join(", "); document.getElementById("admSizes").value = (p.sizes || []).join(", "); document.getElementById("admDesc").value = p.desc || "";
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("admTitle").value = p.title;
+      document.getElementById("admCategory").value = p.category;
+      document.getElementById("admFitType").value = p.fitType || "standard";
+      document.getElementById("admPrice").value = p.price;
+      document.getElementById("admOldPrice").value = p.oldPrice || "";
+      document.getElementById("admColors").value = (p.colors || []).join(", ");
+      document.getElementById("admSizes").value = (p.sizes || []).join(", ");
+      document.getElementById("admDesc").value = p.desc || "";
       adminMedia.images = Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean)));
       adminMedia.video = p.video || "";
       document.getElementById("admVideoUrl").value = adminMedia.video.startsWith("idb://") ? "(Saved Large Video)" : adminMedia.video.startsWith("data:video") ? "(Embedded Video)" : adminMedia.video;
@@ -1436,7 +1611,6 @@
 
     function fileToDataUrl(file) { return new Promise(r => { const fr = new FileReader(); fr.onload = e => r(e.target.result); fr.readAsDataURL(file); }); }
 
-    // Auto-adjust ANY portrait/landscape photo cleanly inside a 600x600 square box without cutting the product!
     function fileToCompressedBase64(file) {
       return new Promise(resolve => {
         const fr = new FileReader();
@@ -1447,15 +1621,11 @@
             const c = document.createElement("canvas");
             c.width = size; c.height = size;
             const ctx = c.getContext("2d");
-
-            // Soft blurred backdrop matching photo edges (fills entire square box cleanly)
             const tiny = document.createElement("canvas");
             tiny.width = 16; tiny.height = 16;
             tiny.getContext("2d").drawImage(img, 0, 0, 16, 16);
             ctx.imageSmoothingEnabled = true;
             ctx.drawImage(tiny, 0, 0, size, size);
-
-            // Crisp full product centered inside the 600x600 box
             const scale = Math.min(size / img.width, size / img.height);
             const dw = img.width * scale, dh = img.height * scale;
             ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
