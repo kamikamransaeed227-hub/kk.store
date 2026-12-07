@@ -12,8 +12,9 @@
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       window.__kkInstallPrompt = e;
-      if (document.body && !document.body.classList.contains("is-pwa")) {
-        document.body.classList.add("can-install");
+      try { localStorage.removeItem("kk_pwa_installed"); } catch (err) {}
+      if (document.body && !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)) {
+        document.body.classList.remove("is-pwa");
       }
     });
   </script>
@@ -58,10 +59,7 @@
     .app-install-strip small{display:block;color:var(--muted);font-size:.72rem}
     .strip-btn{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 14px;border-radius:999px;font-weight:900;font-size:.78rem;cursor:pointer;white-space:nowrap}
 
-    /* Install buttons ONLY show when direct 1-click install is ready, and auto-hide once installed */
-    .install-trigger-btn{display:none!important}
-    body.can-install .install-trigger-btn{display:inline-flex!important}
-    body.can-install .app-install-strip.install-trigger-btn{display:flex!important}
+    /* Hide Install buttons automatically once installed or inside PWA window */
     body.is-pwa .install-trigger-btn{display:none!important}
 
     .main-container{max-width:1320px;margin:0 auto;padding:12px 14px}
@@ -78,7 +76,8 @@
     .hero-stage-wrap{position:relative;z-index:2;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
     .hero-visual{position:relative;z-index:2;width:118px;height:118px;border-radius:18px;background:radial-gradient(circle at 50% 60%,rgba(40,255,135,.25) 0%,#03120b 82%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
     .hero-podium-glow{width:112%;height:18px;margin-top:-7px;border-radius:50%;background:radial-gradient(ellipse at center,#4fff9e 0%,#10b85b 55%,transparent 78%);box-shadow:0 0 24px rgba(40,255,135,.85);opacity:.9;pointer-events:none}
-    .hero-visual img{width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+    .hero-visual img{width:100%;height:100%;object-fit:cover}
+    .hero-visual img.is-svg{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
     .hero-visual video,.hero-visual iframe{width:100%;height:100%;object-fit:cover;border:none}
     .hero-mute-btn{position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:rgba(3,15,10,.88);color:#fff;font-size:.76rem;cursor:pointer;z-index:5}
     .categories-section{margin:16px 0 10px;border-bottom:1px solid rgba(40,255,135,.16);padding-bottom:12px}
@@ -96,11 +95,15 @@
     .products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .product-card{background:linear-gradient(180deg,#072217 0%,#03120b 100%);border-radius:var(--radius);border:1px solid rgba(40,255,135,.36);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s,border-color .18s}
     .product-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 24px rgba(40,255,135,.38)}
-    .card-media{position:relative;width:100%;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 94%,rgba(45,255,140,.72) 0%,rgba(16,150,75,.35) 45%,#04160e 82%);display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:2px solid rgba(40,255,135,.55);overflow:hidden}
-    .card-media img{width:100%;height:100%;object-fit:contain;border-radius:10px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
-    .discount-badge{position:absolute;top:7px;left:7px;background:linear-gradient(180deg,#5cff9f 0%,#14ce67 100%);color:#021a0d;font-size:.66rem;font-weight:900;padding:3px 9px;border-radius:999px;z-index:2}
+
+    /* FULL EDGE-TO-EDGE SQUARE BOX FOR UPLOADED PICS + GLOW FOR SVG */
+    .card-media{position:relative;width:100%;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 94%,rgba(45,255,140,.72) 0%,rgba(16,150,75,.35) 45%,#04160e 82%);display:flex;align-items:center;justify-content:center;padding:0;border-bottom:2px solid rgba(40,255,135,.55);overflow:hidden}
+    .card-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .card-media img.is-svg{padding:14px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+
+    .discount-badge{position:absolute;top:7px;left:7px;background:linear-gradient(180deg,#5cff9f 0%,#14ce67 100%);color:#021a0d;font-size:.66rem;font-weight:900;padding:3px 9px;border-radius:999px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4)}
     .video-tag{position:absolute;bottom:7px;left:7px;background:rgba(2,16,10,.9);border:1px solid var(--primary);color:var(--primary);font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:6px;z-index:2}
-    .card-wish-btn{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(3,15,10,.72);color:#fff;cursor:pointer;font-size:.86rem;display:grid;place-items:center;z-index:2}
+    .card-wish-btn{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(3,15,10,.78);color:#fff;cursor:pointer;font-size:.86rem;display:grid;place-items:center;z-index:2}
     .card-wish-btn.wished{color:#ff5e7e;border-color:#ff5e7e}
     .card-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
     .card-title{font-size:.82rem;font-weight:800;color:#fff;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.15em}
@@ -120,8 +123,9 @@
     .store-footer h3,.store-footer h4{color:var(--primary);margin-bottom:6px}
     .store-footer p{font-size:.82rem;color:var(--muted);line-height:1.5}
     .copyright{margin-top:12px;padding-top:10px;border-top:1px solid rgba(40,255,135,.14);text-align:center;font-size:.74rem;color:var(--muted)}
-    .mobile-bottom-nav{position:fixed;bottom:10px;left:12px;right:12px;height:60px;background:#062116;border:1px solid var(--primary);border-radius:26px;display:flex;align-items:center;justify-content:space-around;padding:0 10px;overflow:visible;box-shadow:0 10px 30px rgba(0,0,0,.65),var(--glow);z-index:70}
-    .nav-item{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:12px}.nav-item.active{color:var(--primary)}
+    .mobile-bottom-nav{position:fixed;bottom:10px;left:12px;right:12px;height:62px;background:#062116;border:1px solid var(--primary);border-radius:26px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;overflow:visible;box-shadow:0 10px 30px rgba(0,0,0,.65),var(--glow);z-index:70}
+    .nav-item{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700}
+    .nav-item.active{color:var(--primary)}
     .nav-center-btn{position:relative;width:56px;height:56px;border-radius:50%;border:3px solid #03120c;background:linear-gradient(180deg,#5cff9f 0%,var(--primary-dark) 100%);color:#021a0d;transform:translateY(-13px);display:grid;place-items:center;cursor:pointer;z-index:75;box-shadow:0 6px 20px rgba(40,255,135,.55)}
     .mobile-cart-badge{position:absolute;top:-2px;right:-2px;background:#03120c;color:var(--primary);border:1px solid var(--primary);font-size:10px;font-weight:900;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center}
     .modal-overlay{position:fixed;inset:0;background:rgba(1,8,5,.9);z-index:120;display:none;align-items:center;justify-content:center;padding:8px}
@@ -132,12 +136,12 @@
     .detail-layout{display:grid;grid-template-columns:1fr;flex:1}
     .detail-stage{padding:0 14px 12px;text-align:center}
     .detail-header-text{text-align:left;margin-bottom:8px}.detail-header-text h2{font-size:1.25rem;color:#fff}.detail-header-text p{color:var(--primary);font-size:.84rem;font-weight:700}
-    .detail-media-stage{min-height:180px;max-height:220px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 90%,rgba(40,255,135,.35) 0%,#03100a 75%);border:1px solid var(--border);border-radius:16px;padding:10px;overflow:hidden}
-    .detail-media-stage img{max-width:100%;max-height:195px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+    .detail-media-stage{min-height:190px;max-height:230px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 90%,rgba(40,255,135,.35) 0%,#03100a 75%);border:1px solid var(--border);border-radius:16px;padding:8px;overflow:hidden}
+    .detail-media-stage img{max-width:100%;max-height:210px;width:auto;height:auto;object-fit:contain;border-radius:12px}
     .detail-media-stage video,.detail-media-stage iframe{width:100%;max-width:360px;height:200px;border-radius:12px;border:1px solid var(--border);background:#000}
     .detail-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
     .thumb-btn{width:48px;height:48px;border-radius:10px;border:1.5px solid var(--border);background:#03100a;padding:3px;cursor:pointer;overflow:hidden;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:var(--primary)}
-    .thumb-btn.active{border-color:var(--primary);box-shadow:var(--glow)}.thumb-btn img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+    .thumb-btn.active{border-color:var(--primary);box-shadow:var(--glow)}.thumb-btn img{width:100%;height:100%;object-fit:cover;border-radius:6px}
     .detail-info-card{background:#09241a;border-top:1px solid var(--border);border-radius:22px 22px 0 0;padding:16px;display:flex;flex-direction:column;gap:12px}
     .price-rating-row{display:flex;justify-content:space-between;align-items:center}.price-label{font-size:.76rem;color:var(--muted)}
     .detail-price{font-size:1.4rem;font-weight:900;color:var(--primary)}.detail-old-price{font-size:.84rem;color:var(--muted);text-decoration:line-through;margin-left:8px}
@@ -154,7 +158,7 @@
     .admin-panel-box{max-width:780px}
     .drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px}
     .cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(40,255,135,.12)}
-    .cart-item img{width:52px;height:52px;object-fit:contain;background:#03100a;border:1px solid var(--border);border-radius:12px;padding:4px}
+    .cart-item img{width:52px;height:52px;object-fit:cover;background:#03100a;border:1px solid var(--border);border-radius:12px}
     .cart-item-info{flex:1;min-width:0}.cart-item-info h5{font-size:.88rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cart-item-info small{color:var(--muted);font-size:.75rem}
     .qty-controls{display:flex;align-items:center;gap:5px}
     .qty-controls button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#03120c;color:#fff;cursor:pointer;font-weight:800}
@@ -175,8 +179,8 @@
     .info-menu-btn{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#03120c;color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
     .order-card-box{background:#03120c;border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
     .order-del-btn{background:rgba(255,82,82,.18);color:#ff8a80;border:1px solid rgba(255,82,82,.4);padding:6px 10px;border-radius:8px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap}
-    .admin-tabs{display:flex;gap:8px;margin-bottom:14px}
-    .admin-tab{flex:1;padding:9px;border-radius:12px;border:1px solid var(--border);background:#03120c;color:var(--muted);font-weight:700;cursor:pointer}
+    .admin-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+    .admin-tab{flex:1;min-width:90px;padding:8px;border-radius:12px;border:1px solid var(--border);background:#03120c;color:var(--muted);font-weight:700;font-size:.78rem;cursor:pointer}
     .admin-tab.active{background:var(--primary);color:#021a0d;border-color:var(--primary)}
     .admin-tab-content{display:none}.admin-tab-content.active{display:block}
     .adm-lbl{display:block;font-size:.78rem;font-weight:700;color:var(--primary);margin-bottom:4px}
@@ -187,23 +191,23 @@
     .image-upload-row input{flex:1;min-width:120px}
     .upload-file-btn{background:rgba(40,255,135,.16);color:var(--primary);border:1px solid var(--border);padding:10px 12px;border-radius:12px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .adm-thumbs-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .adm-thumb-item{position:relative;width:62px;height:62px;border-radius:10px;border:1px solid var(--border);background:#03100a;padding:3px}
-    .adm-thumb-item img{width:100%;height:100%;object-fit:contain;border-radius:7px}
-    .adm-thumb-del{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:none;background:#e53935;color:#fff;font-size:11px;cursor:pointer}
+    .adm-thumb-item{position:relative;width:62px;height:62px;border-radius:10px;border:1px solid var(--border);background:#03100a;overflow:hidden}
+    .adm-thumb-item img{width:100%;height:100%;object-fit:cover}
+    .adm-thumb-del{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:none;background:#e53935;color:#fff;font-size:11px;cursor:pointer}
     .admin-form-actions{display:flex;gap:8px}
     .admin-primary-btn{flex:1;background:var(--primary);color:#021a0d;border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
     .admin-sec-btn{background:#03120c;color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:12px;font-weight:700;cursor:pointer}
     .admin-list-header{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;gap:8px;flex-wrap:wrap}
     .admin-products-list{max-height:280px;overflow-y:auto}
     .admin-prod-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:#03120c}
-    .admin-prod-row img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#071e15}
+    .admin-prod-row img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:#071e15}
     .status-msg{font-size:.8rem;color:var(--primary);font-weight:700;margin-top:4px}
     .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--primary);color:#021a0d;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:250}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .desktop-only{display:none!important}
     @media (min-width:768px){
       body{padding-bottom:36px}
-      body.can-install .mobile-only,.mobile-only,.mobile-search-wrap,.mobile-bottom-nav{display:none!important}
+      .mobile-only,.mobile-search-wrap,.mobile-bottom-nav{display:none!important}
       .desktop-only{display:flex!important;align-items:center;justify-content:center}
       .desktop-search{display:flex}
       .hero-card{padding:34px 44px}
@@ -214,7 +218,7 @@
       .card-title{font-size:.88rem}.card-price{font-size:1.04rem}
       .footer-grid{grid-template-columns:1fr 1fr}
       .detail-layout{grid-template-columns:1fr 1.1fr;align-items:stretch}
-      .detail-media-stage{min-height:240px;max-height:300px}.detail-media-stage img{max-height:260px}
+      .detail-media-stage{min-height:240px;max-height:300px}.detail-media-stage img{max-height:270px}
       .detail-info-card{border-radius:22px 0 0 22px;border-top:none;border-left:1px solid var(--border)}
       .form-grid-2{grid-template-columns:1fr 1fr}
       #cartModal.open{justify-content:flex-end;padding:0}
@@ -234,7 +238,6 @@
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
-        <!-- 10-Tap Secret Admin Trigger -->
         <div id="brandLogo" class="brand-wrap" role="button" tabindex="0">
           <svg class="brand-icon-svg" viewBox="0 0 64 64" fill="none">
             <defs><linearGradient id="kkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54ff9f"/><stop offset="1" stop-color="#048a3e"/></linearGradient></defs>
@@ -265,7 +268,7 @@
           <span>👤</span><span id="headerAccountName">Login</span>
         </button>
 
-        <button class="icon-btn desktop-only" id="desktopOrdersBtn" type="button" title="Order History">
+        <button class="icon-btn desktop-only" id="desktopOrdersBtn" type="button" title="My Orders">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>
           </svg>
@@ -369,21 +372,25 @@
   </main>
 
   <nav class="mobile-bottom-nav">
-    <button class="nav-item active" data-nav="home" type="button" aria-label="Home">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <button class="nav-item active" data-nav="home" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
     </button>
-    <button class="nav-item" data-nav="search" type="button" aria-label="Search">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <button class="nav-item" data-nav="search" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
     </button>
     <button class="nav-center-btn" id="mobileCartBtn" type="button" aria-label="Cart">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span class="mobile-cart-badge" id="mobileCartCount">0</span>
     </button>
-    <button class="nav-item" data-nav="wishlist" type="button" aria-label="Wishlist">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <button class="nav-item" data-nav="wishlist" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Wishlist</span>
     </button>
-    <button class="nav-item" data-nav="orders" type="button" aria-label="Orders">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+    <button class="nav-item" data-nav="orders" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span>Orders</span>
     </button>
   </nav>
 
@@ -450,7 +457,7 @@
           <button type="button" id="waSubmitBtn" class="whatsapp-order-btn">Order Now on WhatsApp</button>
         </div>
         <div id="waFallbackBox" class="wa-fallback-box" style="display:none;">
-          <p>Order Ready! Agar WhatsApp khud na khule to neeche tap karein:</p>
+          <p style="color:var(--primary);font-weight:800;">✓ Order Saved in My Orders! Agar WhatsApp khud na khule to neeche tap karein:</p>
           <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="wa-direct-btn">Open WhatsApp Now</a>
           <button type="button" id="waCopyOrderBtn" class="admin-sec-btn" style="width:100%;margin-top:6px;">Copy Order Message</button>
         </div>
@@ -473,13 +480,14 @@
   <div class="modal-overlay" id="adminModal">
     <div class="admin-panel-box">
       <div class="drawer-header">
-        <div><h3>KK.STORE Admin Panel</h3><small>Unlimited Photos, Large Videos (1GB), Hero Video &amp; Download products.json</small></div>
+        <div><h3>KK.STORE Admin Panel</h3><small>Products, Orders, 1GB Videos, Hero Video &amp; Download products.json</small></div>
         <button class="circle-icon-btn" id="closeAdminModal" type="button">✕</button>
       </div>
       <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="productsTab" type="button">Products &amp; Media</button>
-        <button class="admin-tab" data-tab="exportTab" type="button">Download / Upload</button>
-        <button class="admin-tab" data-tab="settingsTab" type="button">Hero Video &amp; WA</button>
+        <button class="admin-tab active" data-tab="productsTab" type="button">Products</button>
+        <button class="admin-tab" data-tab="admOrdersTab" type="button">Orders</button>
+        <button class="admin-tab" data-tab="exportTab" type="button">Download</button>
+        <button class="admin-tab" data-tab="settingsTab" type="button">Hero &amp; WA</button>
       </div>
       <div class="admin-tab-content active" id="productsTab">
         <form id="adminProductForm" class="admin-form">
@@ -494,7 +502,7 @@
           </div>
           <div><label class="adm-lbl">Description</label><textarea id="admDesc" rows="2" placeholder="Product details..."></textarea></div>
           <div class="adm-media-box">
-            <label class="adm-lbl">Photos (Jitni marzi gallery photos lagayein)</label>
+            <label class="adm-lbl">Photos (Jitni marzi gallery photos lagayein — khud square fit hongi)</label>
             <div class="image-upload-row">
               <input type="url" id="admPhotoUrlInput" placeholder="Photo URL paste karein..." />
               <button type="button" id="admAddPhotoUrlBtn" class="admin-sec-btn">+ URL</button>
@@ -523,6 +531,15 @@
         </div>
         <div id="adminProductsList" class="admin-products-list"></div>
       </div>
+
+      <div class="admin-tab-content" id="admOrdersTab">
+        <div class="admin-list-header" style="margin-top:0;">
+          <h4>Saved Orders (<span id="admOrderCount">0</span>)</h4>
+          <button type="button" id="admClearOrdersBtn" class="order-del-btn">🗑 Clear All</button>
+        </div>
+        <div id="adminOrdersList"></div>
+      </div>
+
       <div class="admin-tab-content" id="exportTab">
         <div class="adm-info-box">
           <strong>Sab Products + Hero Video Ek Sath Download Karein:</strong>
@@ -574,7 +591,7 @@
     ];
 
     const DB_NAME = "kk_store_db", STORE_NAME = "kv";
-    let dbPromise = null, activeDetailProduct = null, selectedColor = "", selectedSize = "";
+    let dbPromise = null, activeDetailProduct = null, selectedColor = "", selectedSize = "", clearConfirmTimer = null;
 
     function openDB() {
       if (dbPromise) return dbPromise;
@@ -623,19 +640,19 @@
     }
 
     function getProductImages(p) { return Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean))); }
+    function isSvgImg(src) { return src && (src.startsWith("data:image/svg+xml") || /\.svg(\?|$)/i.test(src)); }
     function escHtml(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-    function isRunningPWA() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+    function isRunningPWA() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || document.referrer.includes("android-app://"); }
     function isIOSSafari() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone; }
+
     function syncInstallVisibility() {
-      if (isRunningPWA()) {
+      if (isRunningPWA() || localStorage.getItem("kk_pwa_installed") === "1") {
         document.body.classList.add("is-pwa");
-        document.body.classList.remove("can-install");
-      } else if (window.__kkInstallPrompt || isIOSSafari()) {
-        document.body.classList.add("can-install");
       } else {
-        document.body.classList.remove("can-install");
+        document.body.classList.remove("is-pwa");
       }
     }
+
     function parseCatalogPayload(data) {
       if (Array.isArray(data)) return { products: data, settings: null };
       if (data && Array.isArray(data.products)) return { products: data.products, settings: data.settings || null };
@@ -644,8 +661,7 @@
 
     function initAppIconPNG() {
       try {
-        const link = document.getElementById("favIconLink");
-        if (!link) return;
+        const link = document.getElementById("favIconLink"); if (!link) return;
         const img = new Image();
         img.onload = () => {
           const c = document.createElement("canvas"); c.width = 512; c.height = 512;
@@ -710,14 +726,22 @@
         window.addEventListener("beforeinstallprompt", () => syncInstallVisibility());
         window.addEventListener("appinstalled", () => {
           window.__kkInstallPrompt = null;
+          localStorage.setItem("kk_pwa_installed", "1");
           document.body.classList.add("is-pwa");
-          document.body.classList.remove("can-install");
           this.showToast("✓ KK.STORE App Installed!");
         });
+        if (navigator.getInstalledRelatedApps) {
+          navigator.getInstalledRelatedApps().then(apps => {
+            if (apps && apps.length > 0 && !window.__kkInstallPrompt) {
+              localStorage.setItem("kk_pwa_installed", "1");
+              syncInstallVisibility();
+            }
+          }).catch(() => {});
+        }
       },
 
       loadProductsFast: async function () {
-        const adminEdited = localStorage.getItem("kk_admin_edited") === "v19";
+        const adminEdited = localStorage.getItem("kk_admin_edited") === "v21";
         const cachedIdb = await idbGet("kk_products");
         const cachedLs = safeLsGet("kk_products", null);
         const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
@@ -771,7 +795,7 @@
 
       saveProducts: async function (products) {
         this.state.products = products;
-        localStorage.setItem("kk_admin_edited", "v19");
+        localStorage.setItem("kk_admin_edited", "v21");
         await idbSet("kk_products", products);
         try {
           const j = JSON.stringify(products);
@@ -816,7 +840,11 @@
           }
         }
         const first = this.state.products[0], imgs = first ? getProductImages(first) : [];
-        if (imgs[0]) { img.src = imgs[0]; img.style.display = "block"; }
+        if (imgs[0]) {
+          img.className = isSvgImg(imgs[0]) ? "is-svg" : "";
+          img.src = imgs[0];
+          img.style.display = "block";
+        }
       },
 
       renderCategories: function () {
@@ -850,8 +878,9 @@
         grid.innerHTML = list.map(p => {
           const price = Number(p.price) || 0, oldP = Number(p.oldPrice) || 0, disc = oldP > price ? Math.round(((oldP - price) / oldP) * 100) : 0;
           const img = getProductImages(p)[0] || DEFAULT_PRODUCTS[0].image, wished = this.state.wishlist.includes(p.id);
+          const svgCls = isSvgImg(img) ? "is-svg" : "";
           return `<article class="product-card" data-id="${escHtml(p.id)}">
-            <div class="card-media">${disc ? `<span class="discount-badge">-${disc}%</span>` : ""}${p.video ? `<span class="video-tag">▶ Video</span>` : ""}<img src="${img}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" /><button type="button" class="card-wish-btn ${wished ? "wished" : ""}" data-wish="${escHtml(p.id)}">${wished ? "♥" : "♡"}</button></div>
+            <div class="card-media">${disc ? `<span class="discount-badge">-${disc}%</span>` : ""}${p.video ? `<span class="video-tag">▶ Video</span>` : ""}<img class="${svgCls}" src="${img}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" /><button type="button" class="card-wish-btn ${wished ? "wished" : ""}" data-wish="${escHtml(p.id)}">${wished ? "♥" : "♡"}</button></div>
             <div class="card-body">
               <div class="card-title">${escHtml(p.title)}</div>
               <div class="card-price-row"><span class="card-price">Rs. ${price.toLocaleString()}</span>${oldP > price ? `<span class="card-old-price">Rs. ${oldP.toLocaleString()}</span>` : ""}</div>
@@ -951,12 +980,23 @@
         const msg = `*NEW ORDER — KK.STORE*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Payment:* ${method}${tid ? ` (TID: ${tid})` : ""}\n\n*Products:*\n${itemsText}\n\n*Total Payable:* Rs. ${total.toLocaleString()}`;
         const waNum = (this.state.settings.whatsapp || "923297104332").replace(/\D/g, ""), waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
-        this.state.orders.unshift({ id: `ORD-${Date.now().toString().slice(-5)}`, date: new Date().toLocaleDateString(), total, method, itemsCount: this.state.cart.reduce((s, x) => s + x.qty, 0), summary: this.state.cart.map(x => `${x.title} x${x.qty}`).join(", ") });
+        this.state.orders.unshift({
+          id: `ORD-${Date.now().toString().slice(-5)}`,
+          date: new Date().toLocaleDateString(),
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          name, phone, address, tid, total, method,
+          itemsCount: this.state.cart.reduce((s, x) => s + x.qty, 0),
+          summary: this.state.cart.map(x => `${x.title} (${x.color}/${x.size}) x${x.qty}`).join(", ")
+        });
+        this.state.cart = [];
         this.saveUserState();
+        document.getElementById("cartItemsList").innerHTML = `<p style="text-align:center;padding:18px;color:var(--primary);font-weight:800;">✓ Order Placed! My Orders mein save ho gaya hai.</p>`;
+        document.getElementById("cartTotalAmount").textContent = "Rs. 0";
 
         document.getElementById("waDirectLink").href = waUrl;
         document.getElementById("waFallbackBox").style.display = "block";
         document.getElementById("waCopyOrderBtn").onclick = () => { navigator.clipboard?.writeText(msg); this.showToast("Order message copied!"); };
+        this.showToast("✓ Order Saved in My Orders!");
         window.open(waUrl, "_blank");
       },
 
@@ -1001,10 +1041,7 @@
             document.getElementById("accWishBtn").onclick = () => this.openInfoModal("wishlist");
             document.getElementById("accLogoutBtn").onclick = () => {
               localStorage.removeItem("kk_current_user");
-              this.loadUserData();
-              this.renderProducts();
-              this.openInfoModal("account");
-              this.showToast("Logged out!");
+              this.loadUserData(); this.renderProducts(); this.openInfoModal("account"); this.showToast("Logged out!");
             };
           } else {
             document.getElementById("userLoginForm").onsubmit = e => {
@@ -1013,19 +1050,16 @@
               const name = document.getElementById("loginName").value.trim();
               const address = document.getElementById("loginAddress").value.trim();
               if (!phone || !name) return;
-              const users = safeLsGet("kk_users", {});
-              const existing = users[phone] || {};
+              const users = safeLsGet("kk_users", {}), existing = users[phone] || {};
               const loggedUser = { name: name || existing.name, phone, address: address || existing.address || "" };
               users[phone] = loggedUser;
               safeLsSet("kk_users", users);
               safeLsSet("kk_current_user", loggedUser);
-              const guestCart = safeLsGet("kk_cart", []);
-              if (guestCart.length && !safeLsGet(`kk_cart_${phone}`, []).length) safeLsSet(`kk_cart_${phone}`, guestCart);
-              const guestOrders = safeLsGet("kk_orders", []);
-              if (guestOrders.length && !safeLsGet(`kk_orders_${phone}`, []).length) safeLsSet(`kk_orders_${phone}`, guestOrders);
-              this.loadUserData();
-              this.renderProducts();
-              modal.classList.remove("open");
+              const gc = safeLsGet("kk_cart", []);
+              if (gc.length && !safeLsGet(`kk_cart_${phone}`, []).length) safeLsSet(`kk_cart_${phone}`, gc);
+              const go = safeLsGet("kk_orders", []);
+              if (go.length && !safeLsGet(`kk_orders_${phone}`, []).length) safeLsSet(`kk_orders_${phone}`, go);
+              this.loadUserData(); this.renderProducts(); modal.classList.remove("open");
               this.showToast(`Welcome ${loggedUser.name}!`);
             };
           }
@@ -1059,26 +1093,33 @@
             </div>
             ${this.state.orders.map((o, idx) => `
               <div class="order-card-box">
-                <div>
+                <div style="flex:1;min-width:0;">
                   <strong style="color:var(--primary);">${escHtml(o.id)} • Rs. ${Number(o.total).toLocaleString()}</strong>
-                  <div style="font-size:0.8rem;color:#fff;margin-top:2px;">${escHtml(o.summary || `${o.itemsCount} item(s)`)}</div>
-                  <small style="color:var(--muted);">${escHtml(o.method)} • ${escHtml(o.date)}</small>
+                  <div style="font-size:0.8rem;color:#fff;margin-top:3px;">${escHtml(o.summary || `${o.itemsCount} item(s)`)}</div>
+                  ${o.name ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">${escHtml(o.name)} (${escHtml(o.phone)}) • ${escHtml(o.address || "")}</div>` : ""}
+                  <small style="color:var(--gold);display:block;margin-top:3px;">${escHtml(o.method)} ${o.tid ? `• TID: ${escHtml(o.tid)}` : ""} • ${escHtml(o.date)} ${escHtml(o.time || "")}</small>
                 </div>
                 <button type="button" class="order-del-btn" data-del-order="${idx}">🗑 Delete</button>
               </div>
             `).join("")}
           ` : `<p style="text-align:center;padding:24px;color:var(--muted);">Abhi tak koi order nahi hua.</p>`;
 
-          document.getElementById("clearAllOrdersBtn")?.addEventListener("click", () => {
-            if (!confirm("Saare orders delete karein?")) return;
+          const clearBtn = document.getElementById("clearAllOrdersBtn");
+          clearBtn?.addEventListener("click", () => {
+            if (clearBtn.dataset.armed !== "1") {
+              clearBtn.dataset.armed = "1";
+              clearBtn.textContent = "Tap again to Delete All";
+              clearTimeout(clearConfirmTimer);
+              clearConfirmTimer = setTimeout(() => { clearBtn.dataset.armed = ""; clearBtn.textContent = "🗑 Clear All Orders"; }, 3000);
+              return;
+            }
             this.state.orders = [];
             this.saveUserState();
             this.openInfoModal("orders");
             this.showToast("All orders deleted!");
           });
           body.querySelectorAll("[data-del-order]").forEach(btn => btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.delOrder);
-            this.state.orders.splice(idx, 1);
+            this.state.orders.splice(Number(btn.dataset.delOrder), 1);
             this.saveUserState();
             this.openInfoModal("orders");
             this.showToast("Order deleted!");
@@ -1093,12 +1134,14 @@
           promptEvt.prompt();
           const choice = await promptEvt.userChoice;
           if (choice && choice.outcome === "accepted") {
-            document.body.classList.remove("can-install");
+            localStorage.setItem("kk_pwa_installed", "1");
             document.body.classList.add("is-pwa");
             window.__kkInstallPrompt = null;
           }
         } else if (isIOSSafari()) {
           this.showToast("iPhone par Share ⬆ → Add to Home Screen dabain!");
+        } else {
+          this.showToast("Browser ke ⊕ ya ⋮ menu se 'Install KK.STORE' par tap karein!");
         }
       },
 
@@ -1112,7 +1155,7 @@
       showToast: function (msg) {
         const t = document.getElementById("toast"); if (!t) return;
         t.textContent = msg; t.classList.add("show");
-        clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+        clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2600);
       },
 
       bindEvents: function () {
@@ -1192,7 +1235,32 @@
     const MAX_EMBED_VIDEO_BYTES = 4 * 1024 * 1024;
     const MAX_IDB_VIDEO_BYTES = 1024 * 1024 * 1024;
 
-    window.openAdminPanel = function () { loadSettingsForm(); renderAdminProducts(); document.getElementById("adminModal").classList.add("open"); };
+    window.openAdminPanel = function () { loadSettingsForm(); renderAdminProducts(); renderAdminOrders(); document.getElementById("adminModal").classList.add("open"); };
+
+    function renderAdminOrders() {
+      const list = window.kkApp.state.orders || [];
+      document.getElementById("admOrderCount").textContent = list.length;
+      const box = document.getElementById("adminOrdersList");
+      if (!box) return;
+      box.innerHTML = list.length ? list.map((o, idx) => `
+        <div class="order-card-box">
+          <div style="flex:1;min-width:0;">
+            <strong style="color:var(--primary);">${escHtml(o.id)} • Rs. ${Number(o.total).toLocaleString()}</strong>
+            <div style="font-size:0.8rem;color:#fff;">${escHtml(o.summary || `${o.itemsCount} item(s)`)}</div>
+            ${o.name ? `<div style="font-size:0.74rem;color:var(--muted);">${escHtml(o.name)} (${escHtml(o.phone)}) • ${escHtml(o.address || "")}</div>` : ""}
+            <small style="color:var(--gold);">${escHtml(o.method)} • ${escHtml(o.date)} ${escHtml(o.time || "")}</small>
+          </div>
+          <button type="button" class="order-del-btn" onclick="deleteAdminOrder(${idx})">🗑 Del</button>
+        </div>
+      `).join("") : `<p style="text-align:center;padding:24px;color:var(--muted);">Koi order nahi hai.</p>`;
+    }
+
+    window.deleteAdminOrder = function (idx) {
+      window.kkApp.state.orders.splice(idx, 1);
+      window.kkApp.saveUserState();
+      renderAdminOrders();
+      window.kkApp.showToast("Order Deleted!");
+    };
 
     function initAdmin() {
       document.getElementById("closeAdminModal")?.addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
@@ -1200,7 +1268,15 @@
         document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
         document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
         tab.classList.add("active"); document.getElementById(tab.dataset.tab).classList.add("active");
+        if (tab.dataset.tab === "admOrdersTab") renderAdminOrders();
       }));
+
+      document.getElementById("admClearOrdersBtn")?.addEventListener("click", () => {
+        window.kkApp.state.orders = [];
+        window.kkApp.saveUserState();
+        renderAdminOrders();
+        window.kkApp.showToast("All orders deleted!");
+      });
 
       document.getElementById("admAddPhotoUrlBtn")?.addEventListener("click", () => {
         const inp = document.getElementById("admPhotoUrlInput"), u = inp.value.trim(); if (!u) return;
@@ -1210,7 +1286,7 @@
         const files = Array.from(e.target.files || []); if (!files.length) return;
         document.getElementById("admUploadStatus").textContent = "Photos tayyar ho rahi hain...";
         for (const f of files) adminMedia.images.push(await fileToCompressedBase64(f));
-        renderAdmPhotoThumbs(); document.getElementById("admUploadStatus").textContent = `✓ ${files.length} photo(s) added!`; e.target.value = "";
+        renderAdmPhotoThumbs(); document.getElementById("admUploadStatus").textContent = `✓ ${files.length} photo(s) square fit ho gayin!`; e.target.value = "";
       });
       document.getElementById("admVideoUrl")?.addEventListener("input", e => { adminMedia.video = e.target.value.trim(); });
       document.getElementById("admClearVideoBtn")?.addEventListener("click", () => { adminMedia.video = ""; document.getElementById("admVideoUrl").value = ""; document.getElementById("admVideoStatus").textContent = "Video cleared"; });
@@ -1359,16 +1435,31 @@
     };
 
     function fileToDataUrl(file) { return new Promise(r => { const fr = new FileReader(); fr.onload = e => r(e.target.result); fr.readAsDataURL(file); }); }
+
+    // Auto-adjust ANY portrait/landscape photo cleanly inside a 600x600 square box without cutting the product!
     function fileToCompressedBase64(file) {
       return new Promise(resolve => {
         const fr = new FileReader();
         fr.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const c = document.createElement("canvas"), scale = Math.min(1, 600 / img.width);
-            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", 0.72));
+            const size = 600;
+            const c = document.createElement("canvas");
+            c.width = size; c.height = size;
+            const ctx = c.getContext("2d");
+
+            // Soft blurred backdrop matching photo edges (fills entire square box cleanly)
+            const tiny = document.createElement("canvas");
+            tiny.width = 16; tiny.height = 16;
+            tiny.getContext("2d").drawImage(img, 0, 0, 16, 16);
+            ctx.imageSmoothingEnabled = true;
+            ctx.drawImage(tiny, 0, 0, size, size);
+
+            // Crisp full product centered inside the 600x600 box
+            const scale = Math.min(size / img.width, size / img.height);
+            const dw = img.width * scale, dh = img.height * scale;
+            ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+            resolve(c.toDataURL("image/jpeg", 0.74));
           };
           img.src = e.target.result;
         };
