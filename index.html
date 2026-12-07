@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#03120c" />
   <title>KK.STORE — Shop Smart • Live Better</title>
+  
   <script>
     window.__kkInstallPrompt = null;
     window.addEventListener("beforeinstallprompt", function (e) {
@@ -18,13 +19,15 @@
       }
     });
   </script>
-  <link rel="manifest" href="manifest.json" />
-  <link id="favIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234dff97'/%3E%3Cstop offset='.5' stop-color='%2307a84b'/%3E%3Cstop offset='1' stop-color='%23023d1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='484' height='484' rx='102' fill='none' stroke='%23b5ffd4' stroke-width='8' opacity='.65'/%3E%3Ctext x='256' y='295' font-size='170' font-weight='900' font-style='italic' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EKK%3C/text%3E%3C/svg%3E" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="icon.svg" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link id="favIconLink" rel="icon" type="image/png" href="./icon-192.png" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KK.STORE" />
+
   <style>
     :root{--bg:#02110a;--bg-deep:#010704;--surface:#061d14;--surface-2:#0a2a1d;--primary:#28ff87;--primary-dark:#0ec966;--gold:#f0d77d;--text:#f4fdf8;--muted:#93bfb0;--border:rgba(40,255,135,.34);--glow:0 0 24px rgba(40,255,135,.35);--radius:16px}
     *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -47,7 +50,6 @@
     .desktop-search button{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:8px 20px;border-radius:999px;font-weight:900;cursor:pointer}
     .header-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-    /* Search-button matching style for Install App */
     .download-app-btn{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 12px;border-radius:999px;font-size:.74rem;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(40,255,135,.35)}
     .account-pill-btn{display:inline-flex;align-items:center;gap:4px;background:var(--surface);color:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
     .icon-btn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:#fff;cursor:pointer;flex-shrink:0}
@@ -75,7 +77,6 @@
     .hero-shop-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 22px;border-radius:999px;font-weight:900;font-size:.85rem;cursor:pointer;box-shadow:0 0 22px rgba(40,255,135,.55)}
     .hero-secondary-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 18px;border-radius:999px;font-weight:900;font-size:.82rem;cursor:pointer}
 
-    /* Bigger Hero Media Stage on both mobile & desktop */
     .hero-stage-wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
     .hero-visual{position:relative;z-index:2;width:100%;max-width:480px;height:215px;border-radius:20px;background:radial-gradient(circle at 50% 60%,rgba(40,255,135,.25) 0%,#03120b 82%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
     .hero-podium-glow{width:88%;height:20px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at center,#4fff9e 0%,#10b85b 55%,transparent 78%);box-shadow:0 0 24px rgba(40,255,135,.85);opacity:.9;pointer-events:none}
@@ -550,7 +551,7 @@
             <div id="admPhotosPreviewList" class="adm-thumbs-grid"></div>
           </div>
           <div class="adm-media-box">
-            <label class="adm-lbl">Product Video (Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Product Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
             <div class="image-upload-row">
               <input type="text" id="admVideoUrl" placeholder="YouTube ya MP4 video link..." />
               <label class="upload-file-btn">🎥 Gallery Video<input type="file" id="admVideoFile" accept="video/*" hidden /></label>
@@ -582,14 +583,14 @@
       <div class="admin-tab-content" id="exportTab">
         <div class="adm-info-box">
           <strong>Direct GitHub Push (`products.json`):</strong>
-          <p style="margin-top:4px;">Apni repo (e.g. <code>kamikamsaeed227-hub/kk.store</code>) aur GitHub Fine-Grained / Classic Token (Contents: Read &amp; Write) daal kar seedha <b>Push to GitHub</b> dabayein. Token code mein hardcode nahi hoga—sirf push ke waqt istemal hoga.</p>
+          <p style="margin-top:4px;">Apni repo aur GitHub Personal Access Token daal kar seedha <b>Push to GitHub</b> dabayein.</p>
         </div>
         <div class="admin-form" style="margin-bottom:14px;">
           <div class="form-grid-2">
-            <div><label class="adm-lbl">GitHub Owner / Username</label><input type="text" id="ghOwner" placeholder="kamikamsaeed227-hub" /></div>
+            <div><label class="adm-lbl">GitHub Owner / Username</label><input type="text" id="ghOwner" placeholder="kamikamransaeed227-hub" /></div>
             <div><label class="adm-lbl">Repository Name</label><input type="text" id="ghRepo" placeholder="kk.store" /></div>
           </div>
-          <div><label class="adm-lbl">GitHub Personal Access Token (Not saved in code)</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" /></div>
+          <div><label class="adm-lbl">GitHub Personal Access Token</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" /></div>
           <button type="button" id="admPushGithubBtn" class="admin-primary-btn">🚀 Direct Push products.json to GitHub</button>
           <div id="ghPushStatus" class="status-msg"></div>
         </div>
@@ -603,7 +604,7 @@
       <div class="admin-tab-content" id="settingsTab">
         <form id="storeSettingsForm" class="admin-form">
           <div class="adm-media-box">
-            <label class="adm-lbl">Hero Video (Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Hero Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
             <div class="image-upload-row">
               <input type="text" id="setHeroVideoUrl" placeholder="YouTube ya MP4 video link paste karein..." />
               <label class="upload-file-btn">🎥 Video<input type="file" id="setHeroVideoFile" accept="video/*" hidden /></label>
@@ -709,20 +710,6 @@
       return { products: [], settings: null };
     }
 
-    function initAppIconPNG() {
-      try {
-        const link = document.getElementById("favIconLink"); if (!link) return;
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas"); c.width = 512; c.height = 512;
-          c.getContext("2d").drawImage(img, 0, 0, 512, 512);
-          const apple = document.getElementById("appleIconLink");
-          if (apple) apple.href = c.toDataURL("image/png");
-        };
-        img.src = link.href;
-      } catch {}
-    }
-
     window.kkApp = {
       DEFAULT_PRODUCTS, idbGet, idbSet,
       state: {
@@ -759,7 +746,6 @@
       },
 
       init: async function () {
-        initAppIconPNG();
         this.registerPWA();
         syncInstallVisibility();
         this.state.settings = { ...this.state.settings, ...safeLsGet("kk_settings", {}) };
@@ -772,7 +758,7 @@
       },
 
       registerPWA: function () {
-        if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+        if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
         window.addEventListener("beforeinstallprompt", () => syncInstallVisibility());
         window.addEventListener("appinstalled", () => {
           window.__kkInstallPrompt = null;
@@ -783,7 +769,7 @@
       },
 
       loadProductsFast: async function () {
-        const adminEdited = localStorage.getItem("kk_admin_edited") === "v22";
+        const adminEdited = localStorage.getItem("kk_admin_edited") === "v23";
         const cachedIdb = await idbGet("kk_products");
         const cachedLs = safeLsGet("kk_products", null);
         const localData = (Array.isArray(cachedIdb) && cachedIdb.length) ? cachedIdb : cachedLs;
@@ -837,7 +823,7 @@
 
       saveProducts: async function (products) {
         this.state.products = products;
-        localStorage.setItem("kk_admin_edited", "v22");
+        localStorage.setItem("kk_admin_edited", "v23");
         await idbSet("kk_products", products);
         try {
           const j = JSON.stringify(products);
@@ -1195,12 +1181,17 @@
       triggerInstall: async function () {
         const promptEvt = window.__kkInstallPrompt;
         if (promptEvt) {
-          promptEvt.prompt();
-          const choice = await promptEvt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            localStorage.setItem("kk_pwa_installed", "1");
-            document.body.classList.add("is-pwa");
-            window.__kkInstallPrompt = null;
+          try {
+            promptEvt.prompt();
+            const choice = await promptEvt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              localStorage.setItem("kk_pwa_installed", "1");
+              document.body.classList.add("is-pwa");
+              window.__kkInstallPrompt = null;
+              this.showToast("✓ KK.STORE App Installed!");
+            }
+          } catch {
+            this.showToast("Browser menu (⋮) → 'Install app' ya 'Add to Home screen' tap karein!");
           }
         } else if (isIOSSafari()) {
           this.showToast("iPhone Safari: Share (⬆) → 'Add to Home Screen' tap karein!");
@@ -1283,7 +1274,6 @@
           else if (nav === "orders") this.openInfoModal("orders");
         }));
 
-        // 20 Taps on Logo -> Passcode Modal -> Admin Panel
         let taps = 0, tapTimer = null;
         document.getElementById("brandLogo")?.addEventListener("click", () => {
           taps++;
@@ -1300,7 +1290,6 @@
       }
     };
 
-    /* ================= ADMIN & GITHUB MODULE ================= */
     let adminMedia = { images: [], video: "" }, tempHeroVideo = "";
     const MAX_EMBED_VIDEO_BYTES = 4 * 1024 * 1024;
     const MAX_IDB_VIDEO_BYTES = 1024 * 1024 * 1024;
@@ -1339,7 +1328,7 @@
     }
 
     function loadGithubMetaForm() {
-      const gh = safeLsGet("kk_gh_meta", { owner: "kamikamsaeed227-hub", repo: "kk.store" });
+      const gh = safeLsGet("kk_gh_meta", { owner: "kamikamransaeed227-hub", repo: "kk.store" });
       if (document.getElementById("ghOwner")) document.getElementById("ghOwner").value = gh.owner || "";
       if (document.getElementById("ghRepo")) document.getElementById("ghRepo").value = gh.repo || "";
     }
@@ -1379,7 +1368,7 @@
           throw new Error(errData.message || `HTTP ${putRes.status}`);
         }
         localStorage.removeItem("kk_admin_edited");
-        statusEl.textContent = "✓ products.json GitHub par push ho gaya! Ab Sync dabane par sab ko naye products dikhenge.";
+        statusEl.textContent = "✓ products.json GitHub par push ho gaya!";
         window.kkApp.showToast("✓ Pushed to GitHub!");
       } catch (err) {
         statusEl.textContent = `GitHub push error: ${err.message}`;
@@ -1465,7 +1454,7 @@
             adminMedia.video = vidKey;
             const mb = (file.size / (1024 * 1024)).toFixed(1);
             document.getElementById("admVideoUrl").value = `(Saved ${mb}MB Video)`;
-            document.getElementById("admVideoStatus").textContent = `✓ ${mb}MB saved locally! Sab ko dikhane ke liye YouTube/MP4 link use karein.`;
+            document.getElementById("admVideoStatus").textContent = `✓ ${mb}MB saved locally!`;
           }
         } else { document.getElementById("admVideoStatus").textContent = "1GB se bari video ke liye YouTube/MP4 link paste karein."; }
         e.target.value = "";
