@@ -1,4 +1,4 @@
-const CACHE_NAME = "kk-store-v4";
+const CACHE_NAME = "kk-store-v5";
 const ASSETS = [
   "./",
   "./index.html",
