@@ -7,13 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#03120c" />
   <title>KK.STORE — Shop Smart • Live Better</title>
-  
+
   <script>
     window.__kkInstallPrompt = null;
+    try { localStorage.removeItem("kk_pwa_installed"); } catch (err) {}
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       window.__kkInstallPrompt = e;
-      try { localStorage.removeItem("kk_pwa_installed"); } catch (err) {}
       if (document.body && !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)) {
         document.body.classList.remove("is-pwa");
       }
@@ -21,8 +21,14 @@
   </script>
 
   <link rel="manifest" href="./manifest.json" />
-  <link id="favIconLink" rel="icon" type="image/png" href="./icon-192.png" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="./icon-192.png" />
+  <link id="favIconLink" rel="icon" type="image/png" sizes="48x48" href="./icon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./icon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png" />
+  <meta name="msapplication-TileImage" content="./icon-144.png" />
+  <meta name="msapplication-TileColor" content="#03120c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -697,7 +703,7 @@
     function isIOSSafari() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone; }
 
     function syncInstallVisibility() {
-      if (isRunningPWA() || localStorage.getItem("kk_pwa_installed") === "1") {
+      if (isRunningPWA()) {
         document.body.classList.add("is-pwa");
       } else {
         document.body.classList.remove("is-pwa");
@@ -762,7 +768,6 @@
         window.addEventListener("beforeinstallprompt", () => syncInstallVisibility());
         window.addEventListener("appinstalled", () => {
           window.__kkInstallPrompt = null;
-          localStorage.setItem("kk_pwa_installed", "1");
           document.body.classList.add("is-pwa");
           this.showToast("✓ KK.STORE App Installed!");
         });
@@ -1185,7 +1190,6 @@
             promptEvt.prompt();
             const choice = await promptEvt.userChoice;
             if (choice && choice.outcome === "accepted") {
-              localStorage.setItem("kk_pwa_installed", "1");
               document.body.classList.add("is-pwa");
               window.__kkInstallPrompt = null;
               this.showToast("✓ KK.STORE App Installed!");
