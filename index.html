@@ -55,7 +55,6 @@
     .desktop-search input::placeholder{color:var(--muted)}
     .desktop-search button{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:8px 20px;border-radius:999px;font-weight:900;cursor:pointer}
     .header-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-
     .download-app-btn{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:7px 12px;border-radius:999px;font-size:.74rem;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(40,255,135,.35)}
     .account-pill-btn{display:inline-flex;align-items:center;gap:4px;background:var(--surface);color:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
     .icon-btn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:#fff;cursor:pointer;flex-shrink:0}
@@ -68,9 +67,7 @@
     .app-install-strip strong{font-size:.82rem;color:#fff}
     .app-install-strip small{display:block;color:var(--muted);font-size:.7rem}
     .strip-btn{background:linear-gradient(180deg,#54ff9f 0%,var(--primary-dark) 100%);color:#021a0d;border:none;padding:8px 14px;border-radius:999px;font-weight:900;font-size:.76rem;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(40,255,135,.3)}
-
     body.is-pwa .install-trigger-btn{display:none!important}
-
     .main-container{max-width:1320px;margin:0 auto;padding:12px 12px}
     .hero-card{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 58%,rgba(40,255,135,.45) 0%,rgba(14,165,82,.2) 34%,transparent 62%),linear-gradient(118deg,#03150d 0%,#072919 42%,#0a3c24 72%,#04180f 100%);border:1px solid var(--primary);border-radius:24px;padding:18px 14px 22px;display:flex;flex-direction:column;align-items:stretch;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 28px rgba(40,255,135,.25)}
     .hero-card::before{content:"";position:absolute;top:-40%;right:12%;width:260px;height:220%;background:linear-gradient(90deg,transparent,rgba(40,255,135,.14),transparent);transform:rotate(26deg);pointer-events:none}
@@ -82,17 +79,12 @@
     .hero-btns{display:flex;gap:8px;flex-wrap:wrap}
     .hero-shop-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 22px;border-radius:999px;font-weight:900;font-size:.85rem;cursor:pointer;box-shadow:0 0 22px rgba(40,255,135,.55)}
     .hero-secondary-btn{background:linear-gradient(180deg,#5cff9f 0%,#16cf68 100%);color:#021a0d;border:none;padding:10px 18px;border-radius:999px;font-weight:900;font-size:.82rem;cursor:pointer}
-
     .hero-stage-wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
-    .hero-visual{position:relative;z-index:2;width:100%;max-width:480px;height:225px;border-radius:20px;background:radial-gradient(circle at 50% 55%,rgba(40,255,135,.28) 0%,#041a10 84%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
+    .hero-visual{position:relative;z-index:2;width:100%;max-width:480px;height:225px;padding:0;border-radius:20px;background:radial-gradient(circle at 50% 60%,rgba(40,255,135,.25) 0%,#03120b 82%);border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 24px rgba(40,255,135,.35)}
     .hero-podium-glow{width:88%;height:20px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at center,#4fff9e 0%,#10b85b 55%,transparent 78%);box-shadow:0 0 24px rgba(40,255,135,.85);opacity:.9;pointer-events:none}
-    .hero-visual img{width:100%;height:100%;object-fit:contain;padding:8px;border-radius:16px}
+    .hero-visual img,.hero-visual video,.hero-visual iframe{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border:none}
     .hero-visual img.is-svg{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
-    .hero-visual video{width:100%;height:100%;object-fit:cover;display:block;border:none}
-    .hero-visual video.is-portrait{object-fit:contain;background:radial-gradient(circle at 50% 50%,rgba(40,255,135,.2) 0%,#03120b 85%)}
-    .hero-visual iframe{width:100%;height:100%;border:none}
     .hero-mute-btn{position:absolute;bottom:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:rgba(3,15,10,.88);color:#fff;font-size:.86rem;cursor:pointer;z-index:5}
-
     .categories-section{margin:16px 0 10px;border-bottom:1px solid rgba(40,255,135,.16);padding-bottom:12px}
     .categories-scroll{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none}.categories-scroll::-webkit-scrollbar{display:none}
     .cat-pill{display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#08271a 0%,#04170f 100%);border:1px solid rgba(40,255,135,.28);cursor:pointer;color:#e4f8ee;font-size:.78rem;font-weight:700;white-space:nowrap}
@@ -146,11 +138,9 @@
     .detail-layout{display:grid;grid-template-columns:1fr;flex:1}
     .detail-stage{padding:0 14px 12px;text-align:center}
     .detail-header-text{text-align:left;margin-bottom:8px}.detail-header-text h2{font-size:1.22rem;color:#fff}.detail-header-text p{color:var(--primary);font-size:.82rem;font-weight:700}
-    .detail-media-stage{min-height:190px;max-height:270px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,rgba(40,255,135,.22) 0%,#03100a 80%);border:1px solid var(--border);border-radius:16px;padding:8px;overflow:hidden}
-    .detail-media-stage img{max-width:100%;max-height:250px;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-    .detail-media-stage video{max-width:100%;max-height:250px;width:auto;height:auto;object-fit:contain;border-radius:12px;background:transparent;display:block;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-    .detail-media-stage iframe{width:100%;max-width:440px;aspect-ratio:16/9;max-height:250px;border-radius:12px;border:1px solid var(--border);background:#03100a}
-    .detail-media-stage iframe.is-short{max-width:190px;aspect-ratio:9/16;max-height:252px}
+    .detail-media-stage{width:100%;height:260px;padding:0;display:flex;align-items:center;justify-content:center;background:#03100a;border:1.5px solid var(--primary);border-radius:16px;overflow:hidden}
+    .detail-media-stage img,.detail-media-stage video,.detail-media-stage iframe{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border:none;border-radius:0}
+    .detail-media-stage img.is-svg{width:85%;height:85%;object-fit:contain;padding:14px}
     .detail-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
     .thumb-btn{width:48px;height:48px;border-radius:10px;border:1.5px solid var(--border);background:#03100a;padding:3px;cursor:pointer;overflow:hidden;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:var(--primary)}
     .thumb-btn.active{border-color:var(--primary);box-shadow:var(--glow)}.thumb-btn img{width:100%;height:100%;object-fit:cover;border-radius:6px}
@@ -235,7 +225,7 @@
       .card-title{font-size:.88rem}.card-price{font-size:1.04rem}
       .footer-grid{grid-template-columns:1fr 1fr}
       .detail-layout{grid-template-columns:1fr 1.1fr;align-items:stretch}
-      .detail-media-stage{min-height:250px;max-height:330px}.detail-media-stage img,.detail-media-stage video{max-height:300px}
+      .detail-media-stage{height:320px}
       .detail-info-card{border-radius:22px 0 0 22px;border-top:none;border-left:1px solid var(--border)}
       .form-grid-2{grid-template-columns:1fr 1fr}
       #cartModal.open{justify-content:flex-end;padding:0}
@@ -279,25 +269,21 @@
           </svg>
           <span>Install App</span>
         </button>
-
         <button id="headerAccountBtn" class="account-pill-btn" type="button">
           <span>👤</span><span id="headerAccountName">Login</span>
         </button>
-
         <button class="icon-btn desktop-only" id="desktopOrdersBtn" type="button" title="My Orders">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>
           </svg>
           <span class="badge-dot" id="desktopOrdersCount">0</span>
         </button>
-
         <button class="icon-btn desktop-only" id="desktopWishlistBtn" type="button" title="Wishlist">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
           <span class="badge-dot" id="desktopWishCount">0</span>
         </button>
-
         <button class="cart-pill-btn desktop-only" id="desktopCartBtn" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
@@ -306,7 +292,6 @@
         </button>
       </div>
     </div>
-
     <div class="mobile-search-wrap">
       <input type="text" id="mobileSearchInput" placeholder="Search watches, shoes, electronics..." />
     </div>
@@ -410,7 +395,6 @@
     </button>
   </nav>
 
-  <!-- PRODUCT DETAIL MODAL -->
   <div class="modal-overlay" id="productModal">
     <div class="product-detail-sheet">
       <div class="detail-top-bar">
@@ -454,7 +438,6 @@
     </div>
   </div>
 
-  <!-- CART & WHATSAPP CHECKOUT -->
   <div class="modal-overlay" id="cartModal">
     <div class="cart-drawer">
       <div class="drawer-header">
@@ -490,7 +473,6 @@
     </div>
   </div>
 
-  <!-- INFO / LOGIN / WISHLIST / ORDER HISTORY MODAL -->
   <div class="modal-overlay" id="infoModal">
     <div class="info-card-modal">
       <div class="drawer-header">
@@ -501,7 +483,6 @@
     </div>
   </div>
 
-  <!-- ADMIN PASSCODE MODAL -->
   <div class="modal-overlay" id="adminPassModal">
     <div class="info-card-modal" style="max-width:380px;">
       <div class="drawer-header">
@@ -517,7 +498,6 @@
     </div>
   </div>
 
-  <!-- ADMIN PANEL MODAL -->
   <div class="modal-overlay" id="adminModal">
     <div class="admin-panel-box">
       <div class="drawer-header">
@@ -696,10 +676,7 @@
 
     function simpleHash(str) {
       let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
       return (h >>> 0).toString(36);
     }
 
@@ -708,7 +685,6 @@
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&rel=0` : "";
     }
-    function isYoutubeShort(url) { return /youtube\.com\/shorts\//i.test(url || ""); }
 
     function getProductImages(p) { return Array.from(new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean))); }
     function isSvgImg(src) { return src && (src.startsWith("data:image/svg+xml") || /\.svg(\?|$)/i.test(src)); }
@@ -731,9 +707,7 @@
       const localMap = new Map((localProducts || []).map(p => [p.id, p]));
       return remoteProducts.map(rp => {
         const lp = localMap.get(rp.id);
-        if (lp && !rp.video && lp.video && lp.video.startsWith("idb://")) {
-          return { ...rp, video: lp.video };
-        }
+        if (lp && !rp.video && lp.video && lp.video.startsWith("idb://")) return { ...rp, video: lp.video };
         return rp;
       });
     }
@@ -746,9 +720,7 @@
         settings: { whatsapp: "923297104332", easypaisa: "03297104332", jazzcash: "03034340995", heroVideo: "" }
       },
 
-      getUserKey: function (base) {
-        return this.state.user && this.state.user.phone ? `${base}_${this.state.user.phone}` : base;
-      },
+      getUserKey: function (base) { return this.state.user && this.state.user.phone ? `${base}_${this.state.user.phone}` : base; },
 
       loadUserData: function () {
         this.state.user = safeLsGet("kk_current_user", null);
@@ -814,16 +786,11 @@
             const parsed = parseCatalogPayload(JSON.parse(rawText));
 
             if (adminEdited && localData && localData.length) {
-              // Agar GitHub par push kiya tha to check karo ke nayi products.json live hui ya nahi
-              const remoteClean = JSON.stringify({
-                settings: parsed.settings || {},
-                products: parsed.products || []
-              });
+              const remoteClean = JSON.stringify({ settings: parsed.settings || {}, products: parsed.products || [] });
               if (pushedSig && simpleHash(remoteClean) === pushedSig) {
                 localStorage.removeItem("kk_admin_edited");
                 localStorage.removeItem("kk_pushed_sig");
               } else {
-                // Local products safe rakho taake refresh par ghaib na hon!
                 return;
               }
             }
@@ -831,9 +798,7 @@
             if (parsed.settings) {
               const localHero = this.state.settings.heroVideo || "";
               const mergedSettings = { ...this.state.settings, ...parsed.settings };
-              if (!parsed.settings.heroVideo && localHero.startsWith("idb://")) {
-                mergedSettings.heroVideo = localHero;
-              }
+              if (!parsed.settings.heroVideo && localHero.startsWith("idb://")) mergedSettings.heroVideo = localHero;
               this.state.settings = mergedSettings;
               safeLsSet("kk_settings", this.state.settings);
               this.applySettingsUI();
@@ -925,7 +890,6 @@
         const v = document.getElementById("heroPromoVideo"), ifr = document.getElementById("heroPromoIframe"), img = document.getElementById("heroShowcaseImg"), mute = document.getElementById("heroMuteBtn");
         if (!v || !ifr || !img) return;
         v.style.display = "none"; ifr.style.display = "none"; img.style.display = "none";
-        v.classList.remove("is-portrait");
         if (mute) mute.style.display = "none";
 
         const showFallbackImg = () => {
@@ -965,10 +929,6 @@
             v.loop = true;
             v.setAttribute("muted", "");
             v.setAttribute("playsinline", "");
-            v.onloadedmetadata = () => {
-              if (v.videoHeight > v.videoWidth) v.classList.add("is-portrait");
-              else v.classList.remove("is-portrait");
-            };
             v.onerror = showFallbackImg;
             v.src = src;
             v.style.display = "block";
@@ -1060,12 +1020,14 @@
         sw.querySelectorAll(".size-pill").forEach(b => b.addEventListener("click", () => { sw.querySelectorAll(".size-pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); selectedSize = b.textContent; }));
 
         const stage = document.getElementById("detailMediaStage"), thumbs = document.getElementById("detailThumbs");
-        const showImg = s => { stage.innerHTML = `<img id="detailImage" src="${s}" alt="${escHtml(p.title)}" />`; };
+        const showImg = s => {
+          const cls = isSvgImg(s) ? 'class="is-svg"' : '';
+          stage.innerHTML = `<img id="detailImage" ${cls} src="${s}" alt="${escHtml(p.title)}" />`;
+        };
         const showVid = async vid => {
           const yt = getYoutubeEmbed(vid);
           if (yt) {
-            const shortCls = isYoutubeShort(vid) ? "is-short" : "";
-            stage.innerHTML = `<iframe class="${shortCls}" src="${yt}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            stage.innerHTML = `<iframe src="${yt}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
           } else {
             let s = vid;
             if (vid.startsWith("idb://")) {
@@ -1403,11 +1365,7 @@
           taps++;
           clearTimeout(tapTimer);
           tapTimer = setTimeout(() => { taps = 0; }, 3500);
-          if (taps >= 20) {
-            taps = 0;
-            clearTimeout(tapTimer);
-            openAdminPassModal();
-          }
+          if (taps >= 20) { taps = 0; clearTimeout(tapTimer); openAdminPassModal(); }
         });
 
         document.querySelectorAll(".modal-overlay").forEach(o => o.addEventListener("click", e => {
@@ -1456,9 +1414,7 @@
       return { settings: s, products: prods };
     }
 
-    function buildCatalogJsonString() {
-      return JSON.stringify(buildCatalogPayloadObj(), null, 2);
-    }
+    function buildCatalogJsonString() { return JSON.stringify(buildCatalogPayloadObj(), null, 2); }
 
     function loadGithubMetaForm() {
       const gh = safeLsGet("kk_gh_meta", { owner: "kamikamransaeed227-hub", repo: "kk.store" });
@@ -1471,39 +1427,21 @@
       const repo = document.getElementById("ghRepo").value.trim();
       const token = document.getElementById("ghToken").value.trim();
       const statusEl = document.getElementById("ghPushStatus");
-      if (!owner || !repo || !token) {
-        statusEl.textContent = "Owner, Repo aur Token teeno enter karein!";
-        return;
-      }
+      if (!owner || !repo || !token) { statusEl.textContent = "Owner, Repo aur Token teeno enter karein!"; return; }
       safeLsSet("kk_gh_meta", { owner, repo });
       statusEl.textContent = "GitHub se connect ho raha hai...";
       try {
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/products.json`;
-        const headers = {
-          "Authorization": `Bearer ${token}`,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json"
-        };
+        const headers = { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
         let sha = "";
         const getRes = await fetch(apiUrl, { headers });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha || "";
-        }
+        if (getRes.ok) { const existing = await getRes.json(); sha = existing.sha || ""; }
         const jsonStr = buildCatalogJsonString();
-        const payload = {
-          message: "Update products.json from KK.STORE Admin Panel",
-          content: toBase64Utf8(jsonStr),
-          ...(sha ? { sha } : {})
-        };
+        const payload = { message: "Update products.json from KK.STORE Admin Panel", content: toBase64Utf8(jsonStr), ...(sha ? { sha } : {}) };
         const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(payload) });
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `HTTP ${putRes.status}`);
-        }
-        // Signature save karo taake GitHub Pages live hone tak refresh par products ghaib na hon
+        if (!putRes.ok) { const errData = await putRes.json().catch(() => ({})); throw new Error(errData.message || `HTTP ${putRes.status}`); }
         localStorage.setItem("kk_pushed_sig", simpleHash(JSON.stringify(buildCatalogPayloadObj())));
-        statusEl.textContent = "✓ products.json GitHub par push ho gaya! (1-2 min mein sab users par live hoga)";
+        statusEl.textContent = "✓ products.json GitHub par push ho gaya!";
         window.kkApp.showToast("✓ Pushed to GitHub!");
       } catch (err) {
         statusEl.textContent = `GitHub push error: ${err.message}`;
@@ -1540,12 +1478,8 @@
       document.getElementById("adminPassForm")?.addEventListener("submit", e => {
         e.preventDefault();
         const val = document.getElementById("adminPassInput").value.trim();
-        if (val === ADMIN_PASSCODE) {
-          document.getElementById("adminPassModal").classList.remove("open");
-          window.openAdminPanel();
-        } else {
-          document.getElementById("adminPassError").style.display = "block";
-        }
+        if (val === ADMIN_PASSCODE) { document.getElementById("adminPassModal").classList.remove("open"); window.openAdminPanel(); }
+        else { document.getElementById("adminPassError").style.display = "block"; }
       });
 
       document.getElementById("closeAdminModal")?.addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
