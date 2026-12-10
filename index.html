@@ -336,7 +336,7 @@
     <section class="section-header" id="productsSection">
       <div>
         <h2 id="currentCategoryTitle"><span>★</span> Featured Collection</h2>
-        <span class="sub-count" id="productCountText">Loading...</span>
+        <span class="sub-count" id="productCountText">Loading products...</span>
       </div>
       <div class="filter-controls">
         <select id="sortSelect" aria-label="Sort products">
@@ -541,7 +541,7 @@
             <div id="admPhotosPreviewList" class="adm-thumbs-grid"></div>
           </div>
           <div class="adm-media-box">
-            <label class="adm-lbl">Product Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Product Video (Fast loading ke liye YouTube/Shorts link lagayein)</label>
             <div class="image-upload-row">
               <input type="text" id="admVideoUrl" placeholder="YouTube ya MP4 video link..." />
               <label class="upload-file-btn">🎥 Gallery Video<input type="file" id="admVideoFile" accept="video/*" hidden /></label>
@@ -556,7 +556,7 @@
           </div>
         </form>
         <div class="admin-list-header">
-          <h4>All Products (<span id="admProductCount">0</span>)</h4>
+          <h4>All Products (<span id="admProductCount">0</span>) <small id="admCatalogSize" style="color:var(--muted);font-weight:500;"></small></h4>
           <button id="admQuickDownloadBtn" class="admin-primary-btn" style="flex:none;padding:8px 14px;" type="button">⬇ Download products.json</button>
         </div>
         <div id="adminProductsList" class="admin-products-list"></div>
@@ -594,13 +594,13 @@
       <div class="admin-tab-content" id="settingsTab">
         <form id="storeSettingsForm" class="admin-form">
           <div class="adm-media-box">
-            <label class="adm-lbl">Hero Video (1GB tak Gallery Video ya YouTube/MP4 URL)</label>
+            <label class="adm-lbl">Hero Video (Fast mobile loading ke liye YouTube/MP4 link best hai)</label>
             <div class="image-upload-row">
               <input type="text" id="setHeroVideoUrl" placeholder="YouTube ya MP4 video link paste karein..." />
               <label class="upload-file-btn">🎥 Video<input type="file" id="setHeroVideoFile" accept="video/*" hidden /></label>
               <button type="button" id="setHeroClearBtn" class="admin-sec-btn" style="color:#ff6b6b;">✕</button>
             </div>
-            <small style="color:var(--muted);font-size:0.72rem;display:block;margin-top:5px;">Note: Sab users ko dikhane ke liye YouTube/MP4 link ya chhota clip save karke products.json push karein.</small>
+            <small style="color:var(--muted);font-size:0.72rem;display:block;margin-top:5px;">Note: Gallery video embed karne se file bhari hoti hai aur slow mobile net par der se khulti hai.</small>
           </div>
           <label class="adm-lbl">WhatsApp Order Number (92 ke sath)</label><input type="text" id="setWaNumber" value="923297104332" required />
           <label class="adm-lbl">Easypaisa Number</label><input type="text" id="setEasypaisa" value="03297104332" required />
@@ -712,6 +712,16 @@
       });
     }
 
+    async function fetchWithTimeout(url, opts, ms) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     window.kkApp = {
       DEFAULT_PRODUCTS, idbGet, idbSet,
       state: {
@@ -754,7 +764,6 @@
         this.renderCategories();
         this.bindEvents();
         await this.loadProductsFast();
-        this.renderHeroMedia();
       },
 
       registerPWA: function () {
@@ -777,10 +786,15 @@
         if (localData && localData.length) {
           this.state.products = localData;
           this.renderProducts();
+          this.renderHeroMedia();
+        } else {
+          const countEl = document.getElementById("productCountText");
+          if (countEl) countEl.innerHTML = `<span class="sub-count-wrap"><span>Downloading store catalog...</span> <button type="button" id="syncProductsBtn" class="sync-pill-btn">↻ Retry</button></span>`;
+          document.getElementById("syncProductsBtn")?.addEventListener("click", () => this.syncFromGitHub());
         }
 
         try {
-          const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+          const res = await fetchWithTimeout("./products.json", { cache: "no-cache" }, 60000);
           if (res.ok) {
             const rawText = await res.text();
             const parsed = parseCatalogPayload(JSON.parse(rawText));
@@ -822,13 +836,15 @@
         if (!this.state.products.length) {
           this.state.products = [...DEFAULT_PRODUCTS];
           this.renderProducts();
+          this.renderHeroMedia();
+          this.showToast("Internet slow hai — ↻ Sync dabakar refresh karein");
         }
       },
 
       syncFromGitHub: async function () {
         this.showToast("Syncing store...");
         try {
-          const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+          const res = await fetchWithTimeout(`./products.json?v=${Date.now()}`, { cache: "no-store" }, 60000);
           if (!res.ok) throw new Error();
           const parsed = parseCatalogPayload(await res.json());
           if (parsed.products.length) {
@@ -1641,6 +1657,11 @@
     function renderAdminProducts() {
       const list = window.kkApp.state.products;
       document.getElementById("admProductCount").textContent = list.length;
+      const sizeEl = document.getElementById("admCatalogSize");
+      if (sizeEl) {
+        const mb = (new Blob([buildCatalogJsonString()]).size / (1024 * 1024)).toFixed(2);
+        sizeEl.textContent = `• ${mb} MB${Number(mb) > 4 ? " (Heavy — YouTube links use karein)" : ""}`;
+      }
       document.getElementById("adminProductsList").innerHTML = list.map(p => `<div class="admin-prod-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><img src="${p.image || (p.images && p.images[0]) || ""}" alt="" /><div style="overflow:hidden;"><strong style="font-size:.86rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.title)}</strong><div style="font-size:.74rem;color:#8eb7a7;">${escHtml(p.category)} (${escHtml(p.fitType || "standard")}) • Rs. ${Number(p.price).toLocaleString()}</div></div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button class="admin-sec-btn" type="button" onclick="editAdminProduct('${escHtml(p.id)}')">Edit</button><button class="admin-sec-btn" type="button" style="color:#ff6b6b;" onclick="deleteAdminProduct('${escHtml(p.id)}')">Del</button></div></div>`).join("");
     }
 
