@@ -1,4 +1,4 @@
-const CACHE_NAME = "kk-store-v7";
+const CACHE_NAME = "kk-store-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -34,7 +34,17 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = event.request.url || "";
   if (url.includes("products.json")) {
-    event.respondWith(fetch(event.request));
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put("./products.json", clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match("./products.json"))
+    );
     return;
   }
   event.respondWith(
